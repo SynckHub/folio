@@ -6,13 +6,17 @@ use std::{
     ffi::OsString,
     io,
     path::{Path, PathBuf},
-    process::{Command, Stdio},
+    process::Stdio,
     time::{Duration, Instant},
 };
 
 use folio_package::write_file;
 use gpui_kit::{App, AppContext as _, Context, Entity, EntityId, Global, Window};
 use sheet_format::Package;
+use shell::{
+    apart::apart,
+    program::{self, NOT_RUNNING, SIGNED_OUT, TOO_OLD, command},
+};
 
 use crate::{
     books::OpenBook,
@@ -22,16 +26,8 @@ use crate::{
     workspace::{CloseTarget, Workspace},
 };
 
-/// SynckHub Desktop answers within ten seconds, unless it hangs.
-const PATIENCE: Duration = Duration::from_secs(15);
-
 /// How long SynckHub Desktop may take to start.
 const START: Duration = Duration::from_secs(20);
-/// What its command says when nobody is signed in, and when it does not run.
-const SIGNED_OUT: i32 = 3;
-const NOT_RUNNING: i32 = 7;
-/// What it says when it does not know what it is asked.
-const TOO_OLD: i32 = 2;
 
 /// Whether the file is in a folder that SynckHub Desktop keeps, by the name of the folder.
 fn is_synced(path: &Path) -> bool {
@@ -57,7 +53,7 @@ impl Global for Program {}
 /// Somebody may install it or remove it while Folio is open. Tests never find that of a person.
 pub(crate) fn look_for(cx: &mut App) {
     if !cfg!(test) {
-        cx.set_global(Program(program()));
+        cx.set_global(Program(program::find()));
     }
 }
 
@@ -69,45 +65,13 @@ pub(crate) fn is_installed(cx: &App) -> bool {
     installed(cx).is_some()
 }
 
-#[cfg(target_os = "macos")]
-const APP: &str = "com.synckhub.desktop.business";
-
-#[cfg(target_os = "macos")]
-fn program() -> Option<PathBuf> {
-    use objc2_app_kit::NSWorkspace;
-    use objc2_foundation::NSString;
-
-    let app = NSWorkspace::sharedWorkspace()
-        .URLForApplicationWithBundleIdentifier(&NSString::from_str(APP))?;
-    Some(PathBuf::from(app.path()?.to_string()).join("Contents/MacOS/synckhub"))
-}
-
-#[cfg(target_os = "windows")]
-fn program() -> Option<PathBuf> {
-    let key = windows_registry::CURRENT_USER
-        .open(r"Software\SynckHub\Desktop\Business")
-        .ok()?;
-    Some(PathBuf::from(key.get_string("InstallPath").ok()?).join("synckhub.exe"))
-}
-
-fn command(program: &Path) -> Command {
-    let mut command = Command::new(program);
-    command
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null());
-    #[cfg(target_os = "windows")]
-    std::os::windows::process::CommandExt::creation_flags(&mut command, 0x0800_0000); // CREATE_NO_WINDOW
-    command
-}
-
 /// Opens SynckHub Desktop, or brings it forward.
 fn start(program: &Path) {
     #[cfg(target_os = "macos")]
     let mut app = {
         _ = program;
         let mut open = command(Path::new("/usr/bin/open"));
-        open.args(["-b", APP]);
+        open.args(["-b", program::APP]);
         open
     };
     #[cfg(target_os = "windows")]
@@ -166,13 +130,6 @@ fn choose_folio(program: &Path) -> Result<Answer, Option<i32>> {
     answer
 }
 
-/// Does it in a thread of its own, since a person may take long.
-async fn apart<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'static) -> Option<T> {
-    let (done, answer) = async_channel::bounded(1);
-    std::thread::spawn(move || _ = done.send_blocking(work()));
-    answer.recv().await.ok()
-}
-
 /// The system lets another app come forward only if this one agrees.
 fn let_synckhub_come_forward() {
     #[cfg(target_os = "macos")]
@@ -183,7 +140,7 @@ fn let_synckhub_come_forward() {
         // Since macOS 14.
         if app.respondsToSelector(objc2::sel!(yieldActivationToApplicationWithBundleIdentifier:)) {
             app.yieldActivationToApplicationWithBundleIdentifier(
-                &objc2_foundation::NSString::from_str(APP),
+                &objc2_foundation::NSString::from_str(program::APP),
             );
         }
     }
@@ -235,20 +192,7 @@ impl Copy {
 fn opens_room(program: &Path, path: &Path) -> bool {
     let mut command = command(program);
     command.args(["files", "open-folio", "--path"]).arg(path);
-    let Ok(mut child) = command.spawn() else {
-        return false;
-    };
-    let started = Instant::now();
-    while started.elapsed() < PATIENCE {
-        match child.try_wait() {
-            Ok(Some(status)) => return status.success(),
-            Ok(None) => std::thread::sleep(Duration::from_millis(20)),
-            Err(_) => break,
-        }
-    }
-    _ = child.kill();
-    _ = child.wait();
-    false
+    program::answer(&mut command).is_some()
 }
 
 impl Workspace {
@@ -303,12 +247,10 @@ impl Workspace {
         // To ask again brings the window forward. Only the last one is waited for.
         self.opening_from_synckhub = Some(cx.spawn_in(window, async move |workspace, cx| {
             let answer = apart(move || choose_folio(&program)).await;
-            _ = workspace.update_in(cx, |workspace, window, cx| {
-                match answer.unwrap_or(Err(None)) {
-                    Ok(Answer::Cancelled) => come_back(window, cx),
-                    Ok(_) => {}
-                    Err(code) => workspace.say_why_not(code, cx),
-                }
+            _ = workspace.update_in(cx, |workspace, window, cx| match answer {
+                Ok(Answer::Cancelled) => come_back(window, cx),
+                Ok(_) => {}
+                Err(code) => workspace.say_why_not(code, cx),
             });
         }));
     }
@@ -324,11 +266,9 @@ impl Workspace {
         let words = ["share-folio".into(), "--room".into(), room.into()];
         self.sharing = Some(cx.spawn_in(window, async move |workspace, cx| {
             let answer = apart(move || ask(&program, &words)).await;
-            _ = workspace.update_in(cx, |workspace, window, cx| {
-                match answer.unwrap_or(Err(None)) {
-                    Ok(_) => come_back(window, cx),
-                    Err(code) => workspace.say_why_not(code, cx),
-                }
+            _ = workspace.update_in(cx, |workspace, window, cx| match answer {
+                Ok(_) => come_back(window, cx),
+                Err(code) => workspace.say_why_not(code, cx),
             });
         }));
     }
@@ -393,7 +333,7 @@ impl Workspace {
             let answer = apart(move || ask(&program, &words)).await;
             _ = workspace.update_in(cx, |workspace, window, cx| {
                 workspace.closing = false;
-                match answer.unwrap_or(Err(None)) {
+                match answer {
                     Ok(Answer::Cancelled) => come_back(window, cx),
                     Ok(Answer::OnComputer) => {
                         come_back(window, cx);
@@ -554,7 +494,7 @@ echo '{{"ok":true,"data":{{"answer":"{answer}"}}}}'
         let wait = |cx: &mut gpui_kit::TestAppContext, is_so: &dyn Fn() -> bool| {
             let began = Instant::now();
             while !is_so() {
-                assert!(began.elapsed() < PATIENCE);
+                assert!(began.elapsed() < program::PATIENCE);
                 std::thread::sleep(Duration::from_millis(5));
                 cx.run_until_parked();
             }
@@ -584,7 +524,7 @@ echo '{{"ok":true,"data":{{"answer":"{answer}"}}}}'
             std::fs::write(folder.path().join("go"), "").unwrap();
             let began = Instant::now();
             while is_asking(cx) && !cx.did_prompt_for_new_path() {
-                assert!(began.elapsed() < PATIENCE);
+                assert!(began.elapsed() < program::PATIENCE);
                 std::thread::sleep(Duration::from_millis(5));
                 cx.run_until_parked();
             }
