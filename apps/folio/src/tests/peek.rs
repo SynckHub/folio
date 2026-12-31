@@ -143,3 +143,23 @@ fn a_new_folio_that_is_nowhere_yet_is_not_lost_by_looking_at_others(cx: &mut Tes
     assert_eq!(titles(cx, &workspace).len(), 2);
     assert!(root.exists());
 }
+
+#[gpui_kit::test]
+fn an_office_file_that_is_nowhere_yet_is_not_lost_by_looking_at_others(cx: &mut TestAppContext) {
+    let directory = tempfile::tempdir().unwrap();
+    let folder = dunce::canonicalize(directory.path()).unwrap();
+    let other = folder.join("Other.folio");
+    Folio::create(&other, "Other\n").unwrap();
+    let word = fixture(&folder, "Contract.docx", &office_files::word_file());
+    let (window, workspace) = open_workspace(cx, &folder.join("data"));
+    open_document(cx, window, &workspace, &word);
+    cx.run_until_parked();
+
+    update(cx, window, &workspace, |workspace, window, cx| {
+        workspace.browse(window, cx, |workspace, window, cx| {
+            assert!(workspace.show_part(&other, "text.fdoc", window, cx));
+        });
+    });
+    cx.run_until_parked();
+    assert_eq!(titles(cx, &workspace), ["Contract", "~Other"]);
+}

@@ -6,7 +6,7 @@ use folio_package::Folio;
 use super::{tracking::replace, *};
 
 /// A Word file with a hidden sentence, which Folio does not take.
-fn word_file() -> Vec<u8> {
+pub(super) fn word_file() -> Vec<u8> {
     let directory = tempfile::tempdir().unwrap();
     let empty = Folio::create(&directory.path().join("Empty.folio"), "").unwrap();
     let text = folio_format::parse("The seller delivers.\n");

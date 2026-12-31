@@ -1886,11 +1886,11 @@ impl Workspace {
         root.is_some() && others.any(|other| self.root_of(other, cx) == root)
     }
 
-    /// Whether it is the last that is open of a folio from a template, which is nowhere yet.
+    /// Whether it is the last that is open of a folio from a template or an Office file,
+    /// which is nowhere yet.
     pub(crate) fn is_last_of_new(&self, id: EntityId, cx: &App) -> bool {
         let stage = self.stage_and_source(id, cx).and_then(|(stage, _)| stage);
-        stage.is_some_and(|stage| stage.is_untitled() && stage.template_directory().is_some())
-            && !self.has_others(id, cx)
+        stage.is_some_and(|stage| stage.template_directory().is_some()) && !self.has_others(id, cx)
     }
 
     /// The first of what closes that has something to lose.
