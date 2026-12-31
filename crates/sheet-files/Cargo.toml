@@ -11,7 +11,7 @@ license.workspace = true
 folio-docx = { path = "../folio-docx" }
 folio-format = { path = "../folio-format" }
 folio-package = { path = "../folio-package" }
-pdfcraft-render = { git = "https://github.com/storytold/pdfcraft", rev = "8778116e1c3861c8e5f0a4448ae739941ef7b6c8" }
+pdfcraft-render = { git = "https://github.com/storytold/pdfcraft", rev = "04ca55ba5130260adc25934746d8f6a14d93fc09" }
 sha2 = "0.10"
 unicode-normalization = "0.1"
 

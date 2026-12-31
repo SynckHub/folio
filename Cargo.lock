@@ -79,7 +79,7 @@ dependencies = [
 [[package]]
 name = "accesskit_macos"
 version = "0.26.3"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "accesskit 0.24.1",
  "accesskit_consumer 0.38.0",
@@ -207,7 +207,7 @@ dependencies = [
 [[package]]
 name = "agent"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "async-channel",
  "futures-lite",
@@ -1700,12 +1700,12 @@ dependencies = [
 [[package]]
 name = "craft-codepage"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 
 [[package]]
 name = "craft-flow"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 dependencies = [
  "craft-wordmodel",
  "image",
@@ -1715,12 +1715,12 @@ dependencies = [
 [[package]]
 name = "craft-fonts-build"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 
 [[package]]
 name = "craft-math"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 dependencies = [
  "craft-xml",
  "roxmltree 0.21.2",
@@ -1730,7 +1730,7 @@ dependencies = [
 [[package]]
 name = "craft-metafile"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 dependencies = [
  "encoding_rs",
  "image",
@@ -1741,7 +1741,7 @@ dependencies = [
 [[package]]
 name = "craft-pdf"
 version = "0.1.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "aes",
  "bytemuck",
@@ -1764,7 +1764,7 @@ dependencies = [
 [[package]]
 name = "craft-rtf"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 dependencies = [
  "craft-codepage",
  "craft-flow",
@@ -1777,18 +1777,18 @@ dependencies = [
 [[package]]
 name = "craft-stream-codecs"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 dependencies = [
  "fax",
  "hayro-ccitt 0.3.0",
- "hayro-jbig2 0.3.0 (git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26)",
+ "hayro-jbig2 0.3.0 (git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df)",
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "craft-wordmodel"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 dependencies = [
  "base64 0.23.1",
  "craft-math",
@@ -1802,7 +1802,7 @@ dependencies = [
 [[package]]
 name = "craft-xml"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 dependencies = [
  "quick-xml 0.41.0",
  "serde",
@@ -2053,7 +2053,7 @@ dependencies = [
 [[package]]
 name = "dictation"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "async-channel",
  "fetch",
@@ -2489,7 +2489,7 @@ checksum = "6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599"
 [[package]]
 name = "fetch"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "block2 0.6.2",
  "objc2 0.6.5",
@@ -3539,7 +3539,7 @@ dependencies = [
 [[package]]
 name = "gpui-fast"
 version = "0.1.24"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 
 [[package]]
 name = "gpui-fast-apple"
@@ -4116,7 +4116,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_windows"
 version = "0.3.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "accesskit 0.24.1",
  "accesskit_windows 0.34.0",
@@ -4405,7 +4405,7 @@ dependencies = [
 [[package]]
 name = "hayro"
 version = "0.7.1"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "bytemuck",
  "hayro-interpret 0.7.0",
@@ -4448,7 +4448,7 @@ checksum = "adbed896e99325bc312778bb9c9c289d795d51c12775c44dd5e4352f679c7e46"
 [[package]]
 name = "hayro-cmap"
 version = "0.1.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "brotli",
  "hayro-postscript 0.1.0",
@@ -4482,7 +4482,7 @@ dependencies = [
 [[package]]
 name = "hayro-interpret"
 version = "0.7.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "bitflags 2.13.2",
  "encoding_rs",
@@ -4520,7 +4520,7 @@ dependencies = [
 [[package]]
 name = "hayro-jbig2"
 version = "0.3.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "fearless_simd 0.4.1",
  "hayro-ccitt 0.3.0",
@@ -4529,7 +4529,7 @@ dependencies = [
 [[package]]
 name = "hayro-jbig2"
 version = "0.3.0"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 dependencies = [
  "hayro-ccitt 0.3.0",
 ]
@@ -4565,7 +4565,7 @@ dependencies = [
 [[package]]
 name = "hayro-postscript"
 version = "0.1.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 
 [[package]]
 name = "hayro-postscript"
@@ -4576,11 +4576,11 @@ checksum = "bc2d80da85f31c3fdc0366431f44cfd645a9da1e242ed1f4a61f213d9765660f"
 [[package]]
 name = "hayro-syntax"
 version = "0.7.2"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "flate2",
  "hayro-ccitt 0.3.0",
- "hayro-jbig2 0.3.0 (git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d)",
+ "hayro-jbig2 0.3.0 (git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56)",
  "hayro-jpeg2000 0.3.5",
  "memchr",
  "rustc-hash 2.1.3",
@@ -5444,7 +5444,7 @@ dependencies = [
 [[package]]
 name = "krilla"
 version = "0.8.2"
-source = "git+https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613bb36839aa0d4a471174e29d14babd4b26"
+source = "git+https://github.com/storytold/craft-libs?rev=6dc4623c5cd93888bba2a22743e715eee46ae3df#6dc4623c5cd93888bba2a22743e715eee46ae3df"
 dependencies = [
  "base64 0.22.1",
  "bumpalo",
@@ -5482,7 +5482,7 @@ dependencies = [
 [[package]]
 name = "languages"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "objc2-foundation 0.3.2",
  "windows 0.62.2",
@@ -5618,7 +5618,7 @@ dependencies = [
 [[package]]
 name = "lopdf"
 version = "0.45.0"
-source = "git+https://github.com/storytold/pdfcraft?rev=8778116e1c3861c8e5f0a4448ae739941ef7b6c8#8778116e1c3861c8e5f0a4448ae739941ef7b6c8"
+source = "git+https://github.com/storytold/pdfcraft?rev=04ca55ba5130260adc25934746d8f6a14d93fc09#04ca55ba5130260adc25934746d8f6a14d93fc09"
 dependencies = [
  "aes",
  "bitflags 2.13.2",
@@ -6906,16 +6906,16 @@ dependencies = [
 
 [[package]]
 name = "pdfcraft-cos"
-version = "0.23.1"
-source = "git+https://github.com/storytold/pdfcraft?rev=8778116e1c3861c8e5f0a4448ae739941ef7b6c8#8778116e1c3861c8e5f0a4448ae739941ef7b6c8"
+version = "0.24.0"
+source = "git+https://github.com/storytold/pdfcraft?rev=04ca55ba5130260adc25934746d8f6a14d93fc09#04ca55ba5130260adc25934746d8f6a14d93fc09"
 dependencies = [
  "craft-pdf",
 ]
 
 [[package]]
 name = "pdfcraft-fonts"
-version = "0.23.1"
-source = "git+https://github.com/storytold/pdfcraft?rev=8778116e1c3861c8e5f0a4448ae739941ef7b6c8#8778116e1c3861c8e5f0a4448ae739941ef7b6c8"
+version = "0.24.0"
+source = "git+https://github.com/storytold/pdfcraft?rev=04ca55ba5130260adc25934746d8f6a14d93fc09#04ca55ba5130260adc25934746d8f6a14d93fc09"
 dependencies = [
  "craft-fonts-build",
  "craft-pdf",
@@ -6927,13 +6927,13 @@ dependencies = [
 
 [[package]]
 name = "pdfcraft-geom"
-version = "0.23.1"
-source = "git+https://github.com/storytold/pdfcraft?rev=8778116e1c3861c8e5f0a4448ae739941ef7b6c8#8778116e1c3861c8e5f0a4448ae739941ef7b6c8"
+version = "0.24.0"
+source = "git+https://github.com/storytold/pdfcraft?rev=04ca55ba5130260adc25934746d8f6a14d93fc09#04ca55ba5130260adc25934746d8f6a14d93fc09"
 
 [[package]]
 name = "pdfcraft-render"
-version = "0.23.1"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+version = "0.24.0"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "bytemuck",
  "craft-pdf",
@@ -7433,7 +7433,7 @@ dependencies = [
 [[package]]
 name = "publish"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "chrono",
  "fluent-bundle",
@@ -8694,7 +8694,7 @@ dependencies = [
 [[package]]
 name = "shell"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "agent",
  "async-channel",
@@ -9413,7 +9413,7 @@ dependencies = [
 [[package]]
 name = "tinyasr"
 version = "0.1.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 
 [[package]]
 name = "tinystr"
@@ -10071,7 +10071,7 @@ checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
 [[package]]
 name = "vello_common"
 version = "0.0.8"
-source = "git+https://github.com/storytold/pdfcraft?rev=8778116e1c3861c8e5f0a4448ae739941ef7b6c8#8778116e1c3861c8e5f0a4448ae739941ef7b6c8"
+source = "git+https://github.com/storytold/pdfcraft?rev=04ca55ba5130260adc25934746d8f6a14d93fc09#04ca55ba5130260adc25934746d8f6a14d93fc09"
 dependencies = [
  "bytemuck",
  "fearless_simd 0.4.1",
@@ -10120,7 +10120,7 @@ dependencies = [
 [[package]]
 name = "vello_cpu"
 version = "0.0.8"
-source = "git+https://github.com/storytold/pdfcraft?rev=8778116e1c3861c8e5f0a4448ae739941ef7b6c8#8778116e1c3861c8e5f0a4448ae739941ef7b6c8"
+source = "git+https://github.com/storytold/pdfcraft?rev=04ca55ba5130260adc25934746d8f6a14d93fc09#04ca55ba5130260adc25934746d8f6a14d93fc09"
 dependencies = [
  "bytemuck",
  "glifo 0.1.1",
@@ -10922,7 +10922,7 @@ dependencies = [
 [[package]]
 name = "windows-resources"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=0ea151595218201698f0bc7a37d29c09c038471d#0ea151595218201698f0bc7a37d29c09c038471d"
+source = "git+https://github.com/synckhub/shared?rev=1bc63f8d7414a3f96a891edefaf41e8c8190cf56#1bc63f8d7414a3f96a891edefaf41e8c8190cf56"
 dependencies = [
  "embed-resource",
 ]
