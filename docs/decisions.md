@@ -30,3 +30,11 @@ earlier one says so. Those before 1.0.0 are in the format and the code itself.
 - **Sheets have the letters of Excel, documents those of Word and presentations those of PowerPoint,** also where
   the same letters do different things: Alt H L is the styles in a document and the layout in a presentation.
 - **What has them and how is in `shared`** (its decision 3).
+
+## 5 · Folio can have the person's SynckHub account (2 Jan 2027)
+
+- **Whoever signs in, and whose company has an Assistant in SynckHub, has it in the pane of Folio,** with the same
+  conversations. [How that works](https://github.com/synckhub/shared/blob/main/docs/decisions.md) is the same in
+  each app. Without an account Folio does all that it did before.
+- **What the Assistant changes comes back as suggestions,** in SynckHub's conversations too. The first tool that it
+  uses for an answer makes a copy of the open folio, and the end of the answer removes it.
