@@ -1,0 +1,70 @@
+Document 0..170
+  Paragraph 0..60
+    Bold 0..28
+      Markup 0..2 "**"
+      Formula 2..26
+        Markup 2..5 "{{="
+        FormulaBody 5..24 " a.b - 0.1 | number"
+        Markup 24..26 "}}"
+      Markup 26..28 "**"
+    Text 28..33 " and "
+    Link 33..58
+      Markup 33..34 "["
+      LinkText 34..54
+        Formula 34..54
+          Markup 34..37 "{{="
+          FormulaBody 37..52 " 0.25 | percent"
+          Markup 52..54 "}}"
+      Markup 54..56 "]("
+      Target 56..57 "x"
+      Markup 57..58 ")"
+    Text 58..59 "."
+    Markup 59..60 "\n"
+  Blank 60..61 "\n"
+  Table 61..145
+    HeaderRow 61..97
+      Markup 61..62 "|"
+      HeaderCell 62..71
+        Markup 62..64 "= "
+        Text 64..70 "Amount"
+        Markup 70..71 " "
+      Markup 71..72 "|"
+      HeaderCell 72..95
+        Markup 72..74 "= "
+        Text 74..80 "Result"
+        Attributes 80..94
+          Markup 80..88 " {align="
+          Alignment(Some(Right)) 88..93 "right"
+          Markup 93..94 "}"
+        Markup 94..95 " "
+      Markup 95..97 "|\n"
+    Row 97..145
+      Markup 97..98 "|"
+      Cell 98..107
+        Markup 98..99 " "
+        Field 99..106
+          Markup 99..101 "{{"
+          FieldName 101..104 "a.b"
+          Markup 104..106 "}}"
+        Markup 106..107 " "
+      Markup 107..108 "|"
+      Cell 108..143
+        Markup 108..109 " "
+        Formula 109..142
+          Markup 109..112 "{{="
+          FormulaBody 112..140 " a.b * 3 | words_and_figures"
+          Markup 140..142 "}}"
+        Markup 142..143 " "
+      Markup 143..145 "|\n"
+  Blank 145..146 "\n"
+  Paragraph 146..170
+    Code 146..159
+      Markup 146..147 "`"
+      CodeText 147..158 "{{= 1 + 2}}"
+      Markup 158..159 "`"
+    Text 159..160 " "
+    Formula 160..169
+      Markup 160..163 "{{="
+      FormulaBody 163..167 " 1 +"
+      Markup 167..169 "}}"
+    Markup 169..170 "\n"

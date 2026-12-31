@@ -1,0 +1,6 @@
+# Schedule 1 · Fees {#fee-schedule}
+
+Amounts are in {{fees.currency}} and are subject to clause [](#fees).
+
+|= Service or milestone |= Fee {align=right} |= Invoice trigger |
+| {{fees.item}} | {{fees.amount}} | {{fees.invoice_trigger}} |

@@ -1,0 +1,8 @@
+|= Item {fill=accent color=white align=center} |= 2026 {width=20% bottom="double accent" align=right} |
+| Total {fill=#eee top=thin bottom=none} | 12 {border="thin #888888" left=thick} |
+| {fill=accent-20} | [red]{color=red} {color=gray} |
+
+| Twice {top=thin top=thick} | Style {top=wavy} | Colour {fill="light blue"} |
+| Tone in words [x]{color=accent} | Size {size=12} | Quote {top=thin red} |
+
+Not a cell {fill=red}

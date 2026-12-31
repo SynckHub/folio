@@ -1,0 +1,56 @@
+::: text Welcome
+# The numbers
+
+Every number of this example lives here. Change one, and the text and the slides follow.
+:::
+
+::: grid Offer {rows=3 columns=2}
+A {width=190}
+B {width=130}
+B1 {money=GBP fill=#fdeec7}
+A3:B3 {bold color=#ffffff fill=#14524a}
+B3 {money=GBP}
+
+name Rate = B1
+name Fee = B3
+check Fee = SUM(Steps[Fee])
+
+| Price of a day | 850
+| Days that we charge | =SUMIFS(Steps[Days],Steps[Charged],TRUE)
+| Fee | =B1*B2
+:::
+
+::: text Try it
+Try it: write 900 in the yellow cell. Then open **Start Here** and **The Slides**.
+
+## The steps
+
+Each line is one step. Write below the last one to add another.
+:::
+
+::: table Steps
+Step {bold color=#14524a width=150}
+Days {number scale="bar #f4b942" total=sum}
+Charged {yesno}
+Fee {money=GBP total=sum} = IF(Charged,Days*Rate,0)
+
+| Plan | 1 | no
+| Review | 4 | yes
+| Training | 2 | yes
+| Follow-up | 1 | no
+:::
+
+::: text About the report
+## A question about them
+
+A report answers a question about a table, and it is always up to date.
+:::
+
+::: report Days of work
+select Step, Days
+from Steps
+:::
+
+::: chart The days
+[window Days of work] {show=bar title="Days of work, step by step"}
+:::

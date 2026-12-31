@@ -1,0 +1,16 @@
+Document 0..26
+  Quote 0..16
+    Paragraph 0..10
+      Markup 0..2 "> "
+      Bold 2..9
+        Markup 2..4 "**"
+        Text 4..7 "One"
+        Markup 7..9 "**"
+      Markup 9..10 "\n"
+    Paragraph 10..16
+      Markup 10..12 "> "
+      Text 12..15 "Two"
+      Markup 15..16 "\n"
+  Paragraph 16..26
+    Text 16..25 "Body line"
+    Markup 25..26 "\n"

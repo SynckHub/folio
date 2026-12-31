@@ -1,0 +1,12 @@
+Document 0..29
+  Figure 0..18
+    Markup 0..2 "!["
+    Alt 2..5
+      Text 2..5 "Alt"
+    Markup 5..7 "]("
+    Target 7..16 "image.png"
+    Markup 16..17 ")"
+    Markup 17..18 "\n"
+  Paragraph 18..29
+    Text 18..28 "More prose"
+    Markup 28..29 "\n"

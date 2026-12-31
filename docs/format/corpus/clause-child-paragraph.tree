@@ -1,0 +1,19 @@
+Document 0..74
+  Clause 0..62
+    LiteralNumber 0..2 "1."
+    Text 2..3 " "
+    Text 3..10 "Payment"
+    Markup 10..11 "\n"
+    Paragraph 11..36
+      Markup 11..14 "   "
+      Text 14..35 "First child paragraph"
+      Markup 35..36 "\n"
+    Paragraph 36..62
+      Markup 36..39 "   "
+      Text 39..61 "Second child paragraph"
+      Markup 61..62 "\n"
+  Clause 62..74
+    LiteralNumber 62..64 "2."
+    Text 64..65 " "
+    Text 65..73 "Deadline"
+    Markup 73..74 "\n"

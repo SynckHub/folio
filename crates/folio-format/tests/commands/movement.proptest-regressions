@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc e7edddaaa4549de13cd2410013fdaa6732fa2f429ad218619e854d04748b0218 # shrinks to bodies = ["a", "a", "a", "a"], gaps = [1, 1, 1, 2, 1, 1, 1, 1], moved = Index(13835058055282163712), target = Index(0), before = false, final_ending = false
+cc 964ddc39a84e5ea624ee0e4e504a1372130d3ad4c573a50ec64217d61fa7dfba # shrinks to bodies = ["a", "a", "a"], gaps = [1, 1, 1, 1, 1, 1, 1, 1], moved = Index(12297829382473034411), target = Index(0), before = false, final_ending = false
+cc 80bb1d4bd58330ee66f7356de092ad78402c0808426b7c1cf00dcaadefe45c3b # shrinks to bodies = ["β", "β"], selected = Index(0), blank_lines = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], crlf = false, bom = false, final_ending = false, literal = false

@@ -1,0 +1,12 @@
+::: slide {transition="fade left" next=soon}
+[text] {enter="fade"}
+  No turn
+[text] {enter="1 fly up"}
+  No such way
+[text] {emphasis="1 fill"}
+  No colour
+[text] {move="1 1s"}
+  No place
+[text] {enter="1 fade" exit="1.1 shrink"}
+  One is right and one is not
+:::

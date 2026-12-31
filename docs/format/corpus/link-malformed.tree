@@ -1,0 +1,4 @@
+Document 0..68
+  Paragraph 0..68
+    Text 0..67 "[x](has space) [](/target) [nested [text]](/target) [x](bad \"title)"
+    Markup 67..68 "\n"

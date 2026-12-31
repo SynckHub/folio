@@ -1,0 +1,41 @@
+Document 0..55
+  Paragraph 0..18
+    Text 0..17 "A | B stays prose"
+    Markup 17..18 "\n"
+  Table 18..55
+    HeaderRow 18..28
+      Markup 18..19 "|"
+      HeaderCell 19..23
+        Markup 19..21 "= "
+        Text 21..22 "A"
+        Markup 22..23 " "
+      Markup 23..24 "|"
+      HeaderCell 24..27
+        Markup 24..26 "= "
+        Text 26..27 "B"
+      Markup 27..28 "\n"
+    Row 28..40
+      Markup 28..29 "|"
+      Cell 29..36
+        Markup 29..30 " "
+        Bold 30..35
+          Markup 30..32 "**"
+          Text 32..33 "a"
+          Markup 33..35 "**"
+        Markup 35..36 " "
+      Markup 36..37 "|"
+      Cell 37..39
+        Markup 37..38 " "
+        Text 38..39 "b"
+      Markup 39..40 "\n"
+    Row 40..55
+      Markup 40..41 "|"
+      Cell 41..48
+        Markup 41..42 " "
+        Text 42..47 "first"
+        Markup 47..48 " "
+      Markup 48..49 "|"
+      Cell 49..54
+        Markup 49..50 " "
+        Text 50..54 "last"
+      Markup 54..55 "\n"

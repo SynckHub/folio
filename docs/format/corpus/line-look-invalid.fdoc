@@ -1,0 +1,5 @@
+Not known {above=-1 below=9.19 indent=1.275 below=300 line-spacing=9 indent=x weight=bold bold=yes caps=all}
+Twice {fill=red fill=blue}
+[a piece]{above=2} and [another]{fill=yellow caps=small}
+No tabs {tabs="4 left"}
+> A quote has none {fill=red}

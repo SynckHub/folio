@@ -1,0 +1,35 @@
+Document 0..82
+  Clause 0..74
+    AutomaticNumber 0..2 "#."
+    Markup 2..3 " "
+    Text 3..8 "First"
+    Attributes 8..25
+      Markup 8..11 " {#"
+      Label 11..16 "first"
+      Markup 16..23 " start="
+      Start(5) 23..24 "5"
+      Markup 24..25 "}"
+    Markup 25..26 "\n"
+    Clause 26..74
+      Markup 26..29 "   "
+      AutomaticNumber 29..31 "#."
+      Markup 31..32 " "
+      Text 32..37 "child"
+      Markup 37..38 "\n"
+      Clause 38..74
+        Markup 38..44 "      "
+        AutomaticNumber 44..46 "#."
+        Markup 46..47 " "
+        Text 47..53 "deeper"
+        Markup 53..54 "\n"
+        Clause 54..74
+          Markup 54..63 "         "
+          AutomaticNumber 63..65 "#."
+          Markup 65..66 " "
+          Text 66..73 "another"
+          Markup 73..74 "\n"
+  Clause 74..82
+    AutomaticNumber 74..76 "#."
+    Markup 76..77 " "
+    Text 77..81 "Next"
+    Markup 81..82 "\n"

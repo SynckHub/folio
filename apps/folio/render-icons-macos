@@ -1,0 +1,22 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+set -eu
+
+cd "$(dirname "$0")/../.."
+icon=apps/folio/icon
+staging=$(mktemp -d)
+trap 'rm -rf "$staging"' EXIT
+trap 'exit 1' HUP INT TERM
+
+script/shared render-icon-macos $icon/folio.svg $icon/Folio
+# A folio in Finder and Explorer is on white, so its icon has a border.
+python3 - "$staging/folio-file.svg" <<'END'
+import pathlib, re, sys
+
+drawing = pathlib.Path("apps/folio/icon/folio.svg").read_text()
+page = re.search(r'<path (d="[^"]*")/>\s*</clipPath>', drawing)[1]
+border = f'<path {page} fill="none" stroke="#b4bbc6" stroke-width="1.5"/>'
+before, after = drawing.rsplit("</g>", 1)
+pathlib.Path(sys.argv[1]).write_text(f"{before}{border}</g>{after}")
+END
+script/shared render-icon-macos "$staging/folio-file.svg" "$icon/Folio File" $icon/folio-small.svg

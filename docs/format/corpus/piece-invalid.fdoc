@@ -1,0 +1,9 @@
+Empty []{color=red}
+[a]{}
+[a]{align=center}
+[a]{color=red color=blue}
+[a]{color=red
+\[a]{color=red}
+[a](b){color=red}
+[a [b]{color=red} c]{color=blue}
+**[a**]{color=red}

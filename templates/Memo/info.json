@@ -1,0 +1,14 @@
+{
+  "com.synckhub.folio": {
+    "version": 1,
+    "description": "Internal legal memorandum.",
+    "license": "CC0-1.0",
+    "parts": [
+      {
+        "id": "27c6dffaeed65646a54e634f1de419aa",
+        "file": "text.fdoc",
+        "name": "Memo"
+      }
+    ]
+  }
+}

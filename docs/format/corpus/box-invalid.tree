@@ -1,0 +1,41 @@
+Document 0..155
+  Paragraph 0..7
+    Text 0..6 ":::box"
+    Markup 6..7 "\n"
+  Paragraph 7..17
+    Text 7..16 "::: boxes"
+    Markup 16..17 "\n"
+  Paragraph 17..34
+    Text 17..33 "::: box of tools"
+    Markup 33..34 "\n"
+  Paragraph 34..52
+    Text 34..51 "::: box{fill=red}"
+    Markup 51..52 "\n"
+  Paragraph 52..67
+    Text 52..66 "::: box {this}"
+    Markup 66..67 "\n"
+  Box 67..142
+    Markup 67..74 "::: box"
+    Attributes 74..141
+      Markup 74..76 " {"
+      Unknown 76..86 "fill=cloud"
+      Markup 86..87 " "
+      Unknown 87..95 "corner=x"
+      Markup 95..96 " "
+      Unknown 96..109 "padding=1,2,3"
+      Markup 109..110 " "
+      Unknown 110..119 "width=40%"
+      Markup 119..120 " "
+      Unknown 120..126 "#label"
+      Markup 126..127 " "
+      Unknown 127..140 "border=double"
+      Markup 140..141 "}"
+    Markup 141..142 "\n"
+  BlockEnd 142..146
+    Markup 142..146 ":::\n"
+  Paragraph 146..155
+    Escape 146..148
+      Markup 146..147 "\\"
+      Text 147..148 ":"
+    Text 148..154 ":: box"
+    Markup 154..155 "\n"

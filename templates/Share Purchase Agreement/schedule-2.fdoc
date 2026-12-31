@@ -1,0 +1,30 @@
+# Schedule 2 · Completion Deliverables {#completion-deliverables}
+
+The parties will exchange the following under clause [](#completion) on {{completion.date}}.
+
+## Conditions and consents
+
+- Written approval from the board of {{parties.buyer.name}}.
+- Written waivers of any restrictions on transfer of the Sale Shares.
+- Is third-party consent required? {{completion.consent_required}}.
+- Any third-party consent identified before signing: {{completion.third_party_consent}}.
+
+## Sellers’ deliveries
+
+- Executed transfer forms for all {{parties.company.total_shares}} Sale Shares.
+- Original share certificates, or agreed indemnities for missing certificates.
+- The current register of members and a copy of the Company’s constitution.
+- Signed minutes approving registration of the Buyer once the transfer formalities are complete.
+- The agreed director resignations, if any: {{completion.director_resignations}}.
+- An executed copy of the [Disclosure Letter](#disclosure-letter).
+
+## Buyer’s deliveries
+
+- Evidence of payment of {{price.total}} in accordance with clause [](#sale).
+- Signed copies of the agreement and any transfer forms requiring the Buyer’s signature.
+- Contact and registration details for entry in the Company’s register of members.
+
+## After Completion
+
+- Arrange any required transfer filings and register updates.
+- Deliver the replacement share certificate to the Buyer.

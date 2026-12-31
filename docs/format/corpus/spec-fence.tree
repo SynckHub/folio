@@ -1,0 +1,7 @@
+Document 0..29
+  CodeFence 0..29
+    Markup 0..4 "````"
+    CodeInfo 4..7 "txt"
+    Markup 7..8 "\n"
+    CodeText 8..24 "```\n**literal**\n"
+    Markup 24..29 "````\n"

@@ -1,0 +1,13 @@
+::: slide
+# Three steps to completion
+[row]
+  [text] {shape=pentagon fill=accent align=center vertical=middle}
+    Sign the letter
+  [text] {shape=chevron fill=accent align=center vertical=middle}
+    Pay the price
+[text] {shape=rounded fill=#fdf3d7 at=0.5,3 box=6x2 layer=-1 name=letter}
+[line] {at=7,6 to=10,4.5 border="medium accent" arrow}
+[text] {shape=rounded corner=6 fill=accent-20 border="dashed accent" at=11,3 box=4x2 turn=-15 name=seal}
+  Signed and sealed
+[line] {at=letter.right to=seal.left border="medium accent" arrow}
+:::

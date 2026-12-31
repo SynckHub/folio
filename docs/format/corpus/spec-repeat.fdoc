@@ -1,0 +1,5 @@
+# Sellers
+
+::: for each seller in Sellers
+#. **[[seller.Name]]** sells [[seller.Share count]] shares.
+:::

@@ -1,0 +1,14 @@
+[header]
+  - One
+    
+  Two
+
+  | a | b |
+
+[footer]
+
+[footer] {pages=even}
+  Even
+Text
+  not in it
+Next

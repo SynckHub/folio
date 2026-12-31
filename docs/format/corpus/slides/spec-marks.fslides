@@ -1,0 +1,8 @@
+::: slide
+[window Valuation]
+  [circle] {on=C4}
+  [frame] {on=E1:G9}
+[window Buyers]
+  [note] {on="Alder[Price]" at=9,1 box=3x1}
+    Has raised its offer twice
+:::

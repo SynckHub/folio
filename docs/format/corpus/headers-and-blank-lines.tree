@@ -1,0 +1,53 @@
+Document 0..103
+  Header 0..41
+    Markup 0..8 "[header]"
+    Markup 8..9 "\n"
+    Bullet 9..17
+      Markup 9..13 "  - "
+      Text 13..16 "One"
+      Markup 16..17 "\n"
+    Blank 17..22 "    \n"
+    Paragraph 22..28
+      Markup 22..24 "  "
+      Text 24..27 "Two"
+      Markup 27..28 "\n"
+    Blank 28..29 "\n"
+    Table 29..41
+      Row 29..41
+        Markup 29..32 "  |"
+        Cell 32..35
+          Markup 32..33 " "
+          Text 33..34 "a"
+          Markup 34..35 " "
+        Markup 35..36 "|"
+        Cell 36..39
+          Markup 36..37 " "
+          Text 37..38 "b"
+          Markup 38..39 " "
+        Markup 39..41 "|\n"
+  Blank 41..42 "\n"
+  Footer 42..51
+    Markup 42..50 "[footer]"
+    Markup 50..51 "\n"
+  Blank 51..52 "\n"
+  Footer 52..81
+    Markup 52..60 "[footer]"
+    Attributes 60..73
+      Markup 60..68 " {pages="
+      Pages(Even) 68..72 "even"
+      Markup 72..73 "}"
+    Markup 73..74 "\n"
+    Paragraph 74..81
+      Markup 74..76 "  "
+      Text 76..80 "Even"
+      Markup 80..81 "\n"
+  Paragraph 81..86
+    Text 81..85 "Text"
+    Markup 85..86 "\n"
+  Paragraph 86..98
+    Markup 86..88 "  "
+    Text 88..97 "not in it"
+    Markup 97..98 "\n"
+  Paragraph 98..103
+    Text 98..102 "Next"
+    Markup 102..103 "\n"

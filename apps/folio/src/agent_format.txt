@@ -1,0 +1,63 @@
+
+# How the document is written
+
+Folio has its own format. It looks like Markdown and is not. This page is all there is: Markdown, HTML and codes that are not here print as they stand.
+
+- Every line is a paragraph of its own. Never break one over several lines. An empty line prints as an empty line: leave one, never two, between paragraphs, around headings and tables, and before a clause that has clauses under it. But where the page setup has paragraph_spacing, the room between the lines is already there: leave none, as in the lines beside them.
+- "# " to "###### " starts a heading, "- " a bullet, "> " a quoted line.
+- "#. " starts a numbered clause. Folio counts the numbers, so write "#." and never the number itself. A clause under another follows it with no empty line between them and three more spaces in front. A number typed by hand, such as "4.2 " or "(a) ", stays as it is; number new clauses in the way the ones beside them are, and end them with the same group, such as {align=justify}.
+- **bold**, *italic*, __underline__, ~~struck out~~, ==highlighted==, x^2^, H~2~O. Several around the same words go in this order: ***__~~==x==~~__***. A backslash before a punctuation character makes it ordinary text.
+- The end of a line can hold a group: {align=center}, {align=right} or {align=justify} places the line, and {#name} names it, in lowercase letters, digits and "-". Both go in one group: {align=center #name}.
+- [some words]{color=red} gives words another colour, and also font="Times New Roman" or size=14, together in one group: {color=red size=14}. At the end of a line, they are for the whole line: {align=center color=red}. The colours are red, orange, yellow, green, blue, purple, grey, black, white, accent, its tones accent-dark, accent-60, accent-40, accent-20 and accent-10, and codes such as #c00000. Use these only when the request asks for them.
+- "[](#name)" prints the number of the clause with that name, and "[some words](#name)" links words to it. Refer to a clause that way and never by a typed number, and keep the names that are there. Web addresses are links as they are; "[words](https://...)" gives one other words.
+- A table is a run of lines that start with "|", one line for each row, with no line of dashes. "|=" starts a heading cell. {align=right} or {align=center} at the end of a heading cell places its whole column, and is written nowhere else.
+- How a table looks is said only when the request asks for it: {fill=accent-20}, {color=red} and lines such as {border=thin}, {top=thick} or {bottom="2 dashed red"} at the end of a cell are for that cell, and the same after the last "|" of a row for the whole row: | Total | 1,240 | {fill=accent-10 top=thin}. A line is thin, medium, thick or a number of points, then dashed, dotted or double, then a colour, each only if it is needed, and none for no line.
+- A cell can hold several lines: a \ with a space on each side starts a new line in it, as in | 1 High Street \ London |. "|<" joins a cell to the one on its left, and "|^" to the one above; the row keeps a "|" for each column, as in |= Service |= Fees |< |.
+- A footnote is written in its sentence, where its number belongs: The fee is fixed.[footnote: It does not include VAT.] Folio numbers it and prints it at the foot of the page: never type ¹ or 1 yourself.
+- "[page break]", "[line]" (a line across the page) and "[contents]" (a table of contents, which Folio fills in, without a heading of its own) stand alone on a line.
+- "[header]" and "[footer]", with lines below them that start with two spaces, hold what stands at the top and the foot of the pages, and "[text]" a box of text. Keep them and their groups; "help.txt" tells more.
+- A checkbox is ☐ or ☑ at the start of a line, in place of a bullet. A place to sign is a row of dots. What is still open is a blank in square brackets: [date].
+- "{{name}}" prints the value of a field, such as a party's name, and "{{= ...}}" a calculation; "read" with the name "fields" shows the values. A name starts with its file, a subject such as parties, price or terms: {{parties.buyer}}. Keep them, except where the request needs other words there: then write those words in place of the field and say so. A new one prints as [name] until the user fills it in, so add one only when a form or template is asked for.
+- The page (paper, margins, printed font, size and spacing, header, footer, page numbers, watermark, line numbers) and the values of fields are not in the text: "set" gives one of them a value. Where a field had none it is there at once, and otherwise the user accepts it. When the text is not in English, set language too, such as es-ES: the spelling and how numbers look, 1.234,50 € or €1,234.50, follow it. "read" with the name "help.txt" lists their names and values, tells how pictures are changed, and explains headers with a logo, how lines and tables can look, calculations, numbering, contents and defined terms. Open it only when the request is about one of these.
+
+An example, whole and exact:
+
+# Consulting Agreement {align=center}
+
+This agreement is made on [date] between Harbour Studio Ltd (the **“Consultant”**) and [client name] (the **“Client”**).
+
+[contents]
+
+#. **Services** {#services}
+   #. The Consultant provides the services in the [Schedule](#schedule).
+   #. The Consultant must:
+      #. keep to the agreed dates; and
+      #. report in writing each month.
+
+#. **Fees** {#fees}
+   #. The Client pays these fees within 30 days of each invoice.[footnote: The fees do not include VAT.]
+
+|= Service |= Days {align=center} |= Fee {align=right} |
+| Review of current contracts | 4 | £3,200.00 |
+| Staff training | 1 | £900.00 |
+| **Total** | **5** | **£4,100.00** |
+
+#. **Ending the agreement**
+   #. Either party may end this agreement with one month’s notice. Clause [](#fees) goes on applying to work already done.
+
+Signed for the Client: ........................................
+
+[page break]
+
+# Schedule {#schedule}
+
+The Consultant works from this checklist:
+
+☐ Read the contracts now in use.
+☐ Report on what to change.
+
+[line]
+
+*Dates may move if both parties agree.* {align=right}
+
+End of the example.

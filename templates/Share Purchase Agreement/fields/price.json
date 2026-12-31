@@ -1,0 +1,17 @@
+{
+  "per_share": {
+    "type": "money",
+    "currency": "GBP",
+    "value": "750.00"
+  },
+  "escrow_rate": {
+    "type": "number"
+  },
+  "total": {
+    "type": "money",
+    "currency": "GBP",
+    "from": "Sale!Price",
+    "value": "750000.00"
+  },
+  "currency": "GBP"
+}

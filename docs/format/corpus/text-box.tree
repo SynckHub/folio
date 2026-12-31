@@ -1,0 +1,76 @@
+Document 0..222
+  Bullet 0..52
+    Markup 0..2 "- "
+    Text 2..6 "Item"
+    Markup 6..7 "\n"
+    TextBox 7..52
+      Markup 7..15 "  [text]"
+      Attributes 15..36
+        Markup 15..17 " {"
+        Look 17..23 "at=0,0"
+        Markup 23..24 " "
+        Look 24..35 "border=thin"
+        Markup 35..36 "}"
+      Markup 36..37 "\n"
+      Paragraph 37..52
+        Markup 37..41 "    "
+        Text 41..51 "In the box"
+        Markup 51..52 "\n"
+  Blank 52..53 "\n"
+  Paragraph 53..67
+    Markup 53..57 "    "
+    Text 57..66 "not in it"
+    Markup 66..67 "\n"
+  TextBox 67..146
+    Markup 67..73 "[text]"
+    Attributes 73..130
+      Markup 73..75 " {"
+      Look 75..82 "box=4x2"
+      Markup 82..83 " "
+      Look 83..89 "at=1,1"
+      Markup 89..90 " "
+      Look 90..98 "fill=red"
+      Markup 98..99 " "
+      Look 99..109 "shape=oval"
+      Markup 109..110 " "
+      Look 110..118 "layer=-2"
+      Markup 118..119 " "
+      Look 119..129 "place=page"
+      Markup 129..130 "}"
+    Markup 130..131 "\n"
+    Paragraph 131..137
+      Markup 131..133 "  "
+      Text 133..136 "One"
+      Markup 136..137 "\n"
+    Blank 137..138 "\n"
+    Bullet 138..146
+      Markup 138..142 "  - "
+      Text 142..145 "Two"
+      Markup 145..146 "\n"
+  HorizontalLine 146..179
+    Markup 146..152 "[line]"
+    Attributes 152..178
+      Markup 152..154 " {"
+      Look 154..160 "at=1,2"
+      Markup 160..161 " "
+      Look 161..167 "to=3,2"
+      Markup 167..168 " "
+      Look 168..177 "arrow=end"
+      Markup 177..178 "}"
+    Markup 178..179 "\n"
+  Figure 179..222
+    Markup 179..181 "!["
+    Alt 181..182
+      Text 181..182 "x"
+    Markup 182..184 "]("
+    Target 184..189 "a.png"
+    Markup 189..190 ")"
+    Attributes 190..221
+      Markup 190..192 " {"
+      Look 192..198 "at=1,2"
+      Markup 198..199 " "
+      Look 199..210 "wrap=around"
+      Markup 210..217 " width="
+      Width(20) 217..220 "20%"
+      Markup 220..221 "}"
+    Markup 221..222 "\n"

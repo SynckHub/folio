@@ -1,0 +1,10 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 05e2dfe088b8181b6498f8382aaef51fc74eb53a6a32889524f1cee0a3630388 # shrinks to clauses = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], edits = [(2687116507767293274, 0, false), (618411208951, 0, false), (1206356836608495961, 0, false), (0, 0, true), (0, 0, true)], decisions = [(913805368271154879, false)], nested = false
+cc 6e9012867b1d2fe04662cb07018bc553ba280b4f345c72b0c70f112c594d58ad # shrinks to clauses = [0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 2, 2, 1, 2, 2], edits = [(16691092993882634514, 0, false), (8309189977286476152, 0, false), (2959963718183204536, 0, true), (14345222464580460315, 2, true), (2029517050512852088, 0, false)], decisions = [(7950584335835106446, true)], nested = true
+cc 6e811a65fe03197582bbaadb9bbbdcc79749907e8bb8e27a73704b4f1f2ad2a1 # shrinks to clauses = [0, 0, 0, 0, 0, 0, 0, 1, 1, 2], edits = [(8088057960077436992, 2, 2), (7127697774111116274, 0, 1)], decisions = [(6409388068375564304, true), (16301500053105949072, true)], nested = true
+cc 4a4bde8b3e57d49114a6c41cb9941538297cdbfd7caa7a060286ce15057facd9 # shrinks to clauses = [0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 2, 1, 0], edits = [(4614715454229112849, 0, 0), (14710602827237679232, 0, 2), (15225162244768375021, 0, 3), (9526583076364720044, 0, 0), (8038824106994213933, 0, 1), (1133113129168955712, 0, 2)], decisions = [(14321743224555631875, true), (1613027243137886290, false), (90528304041021751, false)], nested = true

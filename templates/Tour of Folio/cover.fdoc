@@ -1,0 +1,5 @@
+AN EXAMPLE TO PLAY WITH {color=#c2452a size=11 below=10}
+# A Tour of Folio {size=46 below=10}
+Text, numbers and slides, together in one file {color=#3f5a54 size=18 below=28}
+Prepared for **{{offer.client}}** {color=#3f5a54}
+![Hills, a lake and trees in the evening sun](assets/hills.png) {at=0,17.6 box=22x12.38 place=page layer=-1}

@@ -1,0 +1,5 @@
+[text] {at=11,0 box=5x2 fill=#eef3f8 border="thin accent" margin=6 wrap=around}
+  **Reply by 30 June**
+  to legal@alder.example
+[line] {at=0,4 to=16,4 border="medium accent"}
+Dear Ms Smith,

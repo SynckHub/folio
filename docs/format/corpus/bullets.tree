@@ -1,0 +1,13 @@
+Document 0..26
+  Bullet 0..17
+    Markup 0..2 "- "
+    Text 2..8 "First "
+    Bold 8..16
+      Markup 8..10 "**"
+      Text 10..14 "item"
+      Markup 14..16 "**"
+    Markup 16..17 "\n"
+  Bullet 17..26
+    Markup 17..19 "- "
+    Text 19..25 "Second"
+    Markup 25..26 "\n"

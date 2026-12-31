@@ -1,0 +1,18 @@
+Document 0..47
+  Bullet 0..9
+    Markup 0..2 "- "
+    Text 2..8 "Parent"
+    Markup 8..9 "\n"
+  Paragraph 9..20
+    Markup 9..10 " "
+    Text 10..19 "one space"
+    Markup 19..20 "\n"
+  Clause 20..31
+    LiteralNumber 20..23 "4.2"
+    Text 23..24 " "
+    Text 24..30 "Clause"
+    Markup 30..31 "\n"
+  Paragraph 31..47
+    Markup 31..34 "   "
+    Text 34..46 "three spaces"
+    Markup 46..47 "\n"

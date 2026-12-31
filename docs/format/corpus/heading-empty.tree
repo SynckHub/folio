@@ -1,0 +1,4 @@
+Document 0..3
+  Heading(1) 0..3
+    Markup 0..2 "# "
+    Markup 2..3 "\n"

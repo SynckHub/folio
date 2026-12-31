@@ -1,0 +1,25 @@
+# Disclosure Letter {#disclosure-letter}
+
+**Date:** {{disclosure.date}}
+**To:** {{parties.buyer.name}}, {{parties.buyer.notice_address}}
+**From:** the Sellers
+::: for each seller in Sellers
+- [[seller.Name]]
+:::
+
+Dear Buyer,
+
+We refer to the Share Purchase Agreement dated {{terms.date}} for the sale of the shares in {{parties.company.name}}. This letter qualifies the warranties in [Schedule 1](#warranties) to the extent described in clause [](#warranty-clause).
+
+|= Warranty |= Specific disclosure |
+| Company records | {{disclosure.records}} |
+| Accounts and liabilities | {{disclosure.accounts}} |
+| Material contracts and disputes | {{disclosure.contracts}} |
+
+Please acknowledge receipt by signing the copy below.
+
+::: for each seller in Sellers
+Signed by **[[seller.Name]]**: ........................................
+
+:::
+Acknowledged for **{{parties.buyer.name}}** by {{parties.buyer.signatory}}: ........................................

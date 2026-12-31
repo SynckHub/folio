@@ -1,0 +1,20 @@
+Document 0..56
+  Paragraph 0..21
+    Text 0..5 "First"
+    Attributes 5..20
+      Markup 5..7 " {"
+      Unknown 7..12 "#left"
+      Markup 12..14 " #"
+      Label 14..19 "right"
+      Markup 19..20 "}"
+    Markup 20..21 "\n"
+  Blank 21..22 "\n"
+  Paragraph 22..56
+    Text 22..28 "Second"
+    Attributes 28..55
+      Markup 28..30 " {"
+      Unknown 30..42 "align=center"
+      Markup 42..49 " align="
+      Alignment(Some(Right)) 49..54 "right"
+      Markup 54..55 "}"
+    Markup 55..56 "\n"

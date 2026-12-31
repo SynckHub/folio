@@ -1,0 +1,30 @@
+Document 0..45
+  Table 0..45
+    Row 0..14
+      Markup 0..1 "|"
+      Cell 1..6
+        Markup 1..2 " "
+        Text 2..5 "one"
+        Markup 5..6 " "
+      Markup 6..7 "|"
+      Cell 7..12
+        Markup 7..8 " "
+        Text 8..11 "two"
+        Markup 11..12 " "
+      Markup 12..14 "|\n"
+    Row 14..45
+      Markup 14..15 "|"
+      Cell 15..22
+        Markup 15..16 " "
+        Text 16..21 "three"
+        Markup 21..22 " "
+      Markup 22..23 "|"
+      Cell 23..43
+        Markup 23..24 " "
+        Text 24..28 "four"
+        Attributes 28..42
+          Markup 28..36 " {align="
+          Alignment(Some(Right)) 36..41 "right"
+          Markup 41..42 "}"
+        Markup 42..43 " "
+      Markup 43..45 "|\n"

@@ -1,0 +1,2 @@
+|= Item |= [Price]{color=red} {align=right} |
+| [a \ b]{size=9} | [a | b]{color=red} |

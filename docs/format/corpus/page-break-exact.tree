@@ -1,0 +1,11 @@
+Document 0..41
+  Paragraph 0..14
+    Markup 0..1 " "
+    Text 1..13 "[page break]"
+    Markup 13..14 "\n"
+  Paragraph 14..28
+    Text 14..27 "[page break] "
+    Markup 27..28 "\n"
+  Paragraph 28..41
+    Text 28..40 "[Page break]"
+    Markup 40..41 "\n"

@@ -1,0 +1,136 @@
+::: text About this project
+# Solar farm
+
+Two years to build and twenty to run, in thousands of pounds. The loan is sized so that the cash of the farm covers the debt service 1.30 times, and the interest during construction is part of the cost: the cost depends on the loan, and the loan on the cost.
+:::
+
+::: grid Terms {rows=16 columns=2}
+A {width=300}
+B {width=110 color=#0000ff}
+A1:B1 {bold fill=#eef3f8 bottom=thin color=none}
+B2 {format="#,##0"}
+B3 {format="0.0%"}
+B4 {format="#,##0"}
+B5 {format="£0.00"}
+B6:B7 {format="0.0%"}
+B8 {format="#,##0"}
+B9:B10 {format="0.0%"}
+B11 {format="0.00x"}
+B13 {format="0.0%"}
+B14 {format="0.0%"}
+
+name Power = B2
+name Loss = B3
+name Cost = B4
+name Price = B5
+name Inflation = B6
+name Fee = B7
+name Running = B8
+name Interest = B9
+name Tax = B10
+name Cover = B11
+name LoanYears = B12
+name FirstYear = B13
+name MostDebt = B14
+name BuiltYears = B15
+name RunYears = B16
+
+| Terms
+| Generation in the first year, MWh | 52000
+| Degradation, each year | 0.004
+| Construction cost | 30000
+| Price per MWh | 62
+| Inflation | 0.02
+| Bank fee, % of loan | 0.015
+| Operating costs, each year | 640
+| Interest rate | 0.058
+| Tax | 0.25
+| Minimum debt service cover (DSCR) | 1.3
+| Loan term, years | 16
+| Built in the first year | 0.4
+| Maximum debt, % of cost | 0.8
+| Years to build | 2
+| Years to run | 20
+:::
+
+::: grid Years {rows=23 columns=23 freeze=B2}
+A {width=270}
+B:W {width=76 format="#,##0;(#,##0);-"}
+1:1 {bold fill=#eef3f8 bottom=thin format="0" align=right}
+8:8 {bold top=thin}
+19:19 {bold top=thin}
+11:11 {format="0.0000"}
+23:23 {bold top=thin format="0.00x;-0.00x;-"}
+
+C1:W1 = B1+1
+B2:W2 = IF(B1>BuiltYears,B1-BuiltYears,0)
+B3:W3 = IF(B2>0,Power*(1-Loss)^(B2-1),0)
+B4:W4 = B3*Price*(1+Inflation)^MAX(B2-1,0)/1000
+B5:W5 = IF(B2>0,-Running*(1+Inflation)^(B2-1),0)
+B6:W6 = IF(B2>0,Funding!$B$6/RunYears,0)
+B7:W7 = -MAX(B4+B5-B6-B16,0)*Tax
+B8:W8 = B4+B5+B7
+B10:W10 = IF(AND(B2>0,B2<=LoanYears),B8/Cover,0)
+B11:W11 = IF(B2>0,1/(1+Interest)^B2,0)
+B12:W12 = B10*B11
+B14:W14 = IF(B2=0,Funding!$B$8,0)
+C15:W15 = B18
+B16:W16 = (B15+B14/2)*Interest
+B17:W17 = IF(AND(B2>0,B2<=LoanYears),B10*Funding!$B$9-B16,0)
+B18:W18 = B15+B14-B17
+B20:W20 = IF(B2=0,-Funding!$B$7*IF(BuiltYears=1,1,IF(B1=1,FirstYear,(1-FirstYear)/(BuiltYears-1))),0)
+B21:W21 = IF(B2>0,B8-B16-B17,0)
+B22:W22 = B20+B21
+B23:W23 = IF(AND(B2>0,B2<=LoanYears),B8/(B16+B17),0)
+loop B7:W7
+
+| Year | 1
+| Year of operation
+| Generation, MWh
+| Revenue
+| Operating costs
+| Depreciation
+| Tax
+| Cash available for debt service (CFADS)
+|
+| Maximum debt service
+| Discount factor
+| Present value at start of operation
+|
+| Loan drawn
+| Opening loan | 0
+| Interest
+| Repayment
+| Closing loan
+|
+| Equity paid in
+| Distributions
+| Cash flow to equity
+| DSCR
+:::
+
+::: grid Funding {rows=13 columns=2}
+A {width=300}
+B {width=110 format="#,##0"}
+A1:B1 {bold fill=#eef3f8 bottom=thin}
+B6 {bold top=thin}
+B9:B10 {format="0.0%"}
+B11 {format="0.0%" bold}
+B12 {format="0.00x"}
+
+loop B5
+
+| Funding
+| Construction | =Cost
+| Bank fee | =B5*Fee
+| Interest during construction | =SUMIF(Years!B2:W2,0,Years!B16:W16)
+| Loan | =MIN(SUM(Years!B12:W12),MostDebt*B6)
+| Total cost | =B2+B3+B4
+| Equity paid in | =B6-B5
+| Loan drawn, each year of construction | =B5/BuiltYears
+| Loan, % of debt capacity | =B5/SUM(Years!B12:W12)
+| Loan, % of cost | =B5/B6
+| Equity IRR | =IRR(Years!B22:W22)
+| Minimum DSCR | =MINIFS(Years!B23:W23,Years!B23:W23,">0")
+| Loan left at the end | =Years!W18
+:::

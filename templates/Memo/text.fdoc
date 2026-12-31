@@ -1,0 +1,26 @@
+# Legal Memorandum
+
+**To:** {{memo.recipient}}
+**From:** {{memo.sender}}
+**Date:** {{memo.date}}
+**Re:** {{memo.subject}}
+
+## Question Presented
+
+*State the legal question in a single sentence. Identify the governing jurisdiction and the facts that make the question material.*
+
+## Short Answer
+
+*Give the likely answer and the main reason for it. Flag any uncertainty that could change the result.*
+
+## Facts
+
+*Set out the relevant facts and dates. Identify their sources, distinguish assumptions from verified facts, and note anything still to confirm.*
+
+## Discussion
+
+*State the governing rule and cite the controlling authorities. Apply the rule to the material facts, address the strongest contrary argument, and explain how any factual or legal uncertainty affects the analysis.*
+
+## Conclusion
+
+*State the recommended course of action and any deadline, decision, or further work it requires.*

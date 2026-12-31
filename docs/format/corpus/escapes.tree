@@ -1,0 +1,43 @@
+Document 0..57
+  Paragraph 0..57
+    Escape 0..2
+      Markup 0..1 "\\"
+      Text 1..2 "*"
+    Text 2..7 "stars"
+    Escape 7..9
+      Markup 7..8 "\\"
+      Text 8..9 "*"
+    Text 9..10 " "
+    Escape 10..12
+      Markup 10..11 "\\"
+      Text 11..12 "_"
+    Text 12..13 " "
+    Escape 13..15
+      Markup 13..14 "\\"
+      Text 14..15 "~"
+    Text 15..16 " "
+    Escape 16..18
+      Markup 16..17 "\\"
+      Text 17..18 "="
+    Text 18..19 " "
+    Escape 19..21
+      Markup 19..20 "\\"
+      Text 20..21 "`"
+    Text 21..22 " "
+    Escape 22..24
+      Markup 22..23 "\\"
+      Text 23..24 "["
+    Text 24..31 "x](/y) "
+    Escape 31..33
+      Markup 31..32 "\\"
+      Text 32..33 "{"
+    Text 33..42 "{field}} "
+    Escape 42..44
+      Markup 42..43 "\\"
+      Text 43..44 "!"
+    Text 44..48 " \\a "
+    Escape 48..50
+      Markup 48..49 "\\"
+      Text 49..50 "\\"
+    Text 50..56 " \\🧑"
+    Markup 56..57 "\n"

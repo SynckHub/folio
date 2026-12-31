@@ -1,0 +1,11 @@
+Document 0..20
+  Paragraph 0..15
+    Text 0..5 "First"
+    Attributes 5..14
+      Markup 5..8 " {#"
+      Label 8..13 "early"
+      Markup 13..14 "}"
+    Markup 14..15 "\n"
+  Paragraph 15..20
+    Text 15..19 "last"
+    Markup 19..20 "\n"

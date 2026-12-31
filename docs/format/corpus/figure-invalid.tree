@@ -1,0 +1,4 @@
+Document 0..22
+  Paragraph 0..22
+    Text 0..21 "![Alt](has space.png)"
+    Markup 21..22 "\n"

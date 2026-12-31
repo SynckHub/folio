@@ -1,0 +1,16 @@
+Document 0..46
+  Paragraph 0..14
+    Text 0..13 "####### Seven"
+    Markup 13..14 "\n"
+  Paragraph 14..24
+    Text 14..23 "#No space"
+    Markup 23..24 "\n"
+  Paragraph 24..30
+    Text 24..29 "#\tTab"
+    Markup 29..30 "\n"
+  Paragraph 30..41
+    Text 30..40 "Underlined"
+    Markup 40..41 "\n"
+  Paragraph 41..46
+    Text 41..45 "===="
+    Markup 45..46 "\n"

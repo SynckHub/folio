@@ -1,0 +1,9 @@
+Document 0..15
+  Paragraph 0..4
+    Text 0..3 "One"
+    Markup 3..4 "\n"
+  HorizontalLine 4..11
+    Markup 4..11 "[line]\n"
+  Paragraph 11..15
+    Text 11..14 "Two"
+    Markup 14..15 "\n"

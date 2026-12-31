@@ -1,0 +1,20 @@
+Document 0..89
+  Figure 0..89
+    Markup 0..2 "!["
+    Alt 2..18
+      Text 2..18 "Payment schedule"
+    Markup 18..20 "]("
+    Target 20..39 "assets/schedule.png"
+    Markup 39..41 " \""
+    Caption 41..51
+      Text 41..51 "Schedule A"
+    Markup 51..53 "\")"
+    Attributes 53..88
+      Markup 53..61 " {width="
+      Width(60) 61..64 "60%"
+      Markup 64..71 " align="
+      Alignment(Some(Center)) 71..77 "center"
+      Markup 77..79 " #"
+      Label 79..87 "schedule"
+      Markup 87..88 "}"
+    Markup 88..89 "\n"

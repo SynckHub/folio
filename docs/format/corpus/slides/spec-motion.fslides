@@ -1,0 +1,17 @@
+::: look {transition=fade}
+:::
+
+::: slide {transition="push left 0.5s"}
+# Three steps to completion
+[text] {enter="1 fade one-by-one"}
+  - All consents are in
+  - Escrow is agreed at 10%
+[text] {shape=rounded fill=accent at=1,5 box=3x2 align=center vertical=middle enter="2 fly left" emphasis="2.1 pulse x3"}
+  Sign
+[text] {shape=oval fill=orange at=9,5 box=3x2 align=center vertical=middle move="3 0,-2 3,-2 1.5s" exit="4 zoom +0.5s"}
+  Pay
+:::
+
+::: slide {transition=none next=10s}
+# Completion on 14 January
+:::

@@ -1,0 +1,13 @@
+Document 0..28
+  Figure 0..18
+    Markup 0..2 "!["
+    Alt 2..5
+      Text 2..5 "Alt"
+    Markup 5..7 "]("
+    Target 7..16 "image.png"
+    Markup 16..17 ")"
+    Markup 17..18 "\n"
+  Heading(1) 18..28
+    Markup 18..20 "# "
+    Text 20..27 "Heading"
+    Markup 27..28 "\n"

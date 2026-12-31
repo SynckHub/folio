@@ -1,0 +1,9 @@
+Document 0..46
+  Paragraph 0..46
+    Text 0..8 "Text <b>"
+    Bold 8..18
+      Markup 8..10 "**"
+      Text 10..16 "styled"
+      Markup 16..18 "**"
+    Text 18..45 "</b> <!-- ordinary text -->"
+    Markup 45..46 "\n"

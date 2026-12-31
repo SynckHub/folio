@@ -1,0 +1,116 @@
+Document 0..4686
+  Heading(1) 0..25
+    Markup 0..2 "# "
+    Text 2..24 "Library casework pilot"
+    Markup 24..25 "\n"
+  Blank 25..26 "\n"
+  Paragraph 26..61
+    Text 26..60 "Operations report · November 2026"
+    Markup 60..61 "\n"
+  Blank 61..62 "\n"
+  Heading(2) 62..80
+    Markup 62..65 "## "
+    Text 65..79 "Recommendation"
+    Markup 79..80 "\n"
+  Blank 80..81 "\n"
+  Paragraph 81..360
+    Text 81..359 "Keep the new intake process for a second month and give reception a single queue for walk-in requests. Appoint one owner each morning. The owner checks the queue at the top of the hour and hands each request to the right team. People can still go to the desk for urgent matters."
+    Markup 359..360 "\n"
+  Blank 360..361 "\n"
+  Paragraph 361..631
+    Text 361..630 "The casework pilot started after staff noticed that questions started at the desk often returned through email. The second contact rarely added useful detail. It usually happened because the person who first heard the question could not say who would follow up or when."
+    Markup 630..631 "\n"
+  Blank 631..632 "\n"
+  Paragraph 632..900
+    Text 632..899 "Our target is straightforward. Every visitor should leave with a plain-language summary of the next step and a reachable point of contact. The summary should fit on one small card. The team can write a longer note in the case record when it needs to preserve context."
+    Markup 899..900 "\n"
+  Blank 900..901 "\n"
+  Heading(2) 901..921
+    Markup 901..904 "## "
+    Text 904..920 "What we observed"
+    Markup 920..921 "\n"
+  Blank 921..922 "\n"
+  Paragraph 922..1195
+    Text 922..1194 "During the pilot, the office kept the old inbox open and used a shared queue for requests that needed more than one person. Staff logged the first contact, the expected owner, and the due date. The pilot did not change staffing hours or the services available to visitors."
+    Markup 1194..1195 "\n"
+  Blank 1195..1196 "\n"
+  Paragraph 1196..1529
+    Text 1196..1528 "The queue helped most with questions involving both policy and a local exception. Staff could tell whether someone else was already working on a request. A visitor who returned later did not have to tell the whole story again. For routine requests, the change added little overhead once staff agreed on the words to put on the card."
+    Markup 1528..1529 "\n"
+  Blank 1529..1530 "\n"
+  Paragraph 1530..1862
+    Text 1530..1861 "The handoff was less reliable after lunch on Fridays. The morning owner sometimes assigned a case but forgot to tell the person covering the afternoon. We should treat ownership as an action to confirm. When the queue changes hands, the outgoing owner reads out the open items and the incoming owner checks them against the record."
+    Markup 1861..1862 "\n"
+  Blank 1862..1863 "\n"
+  Paragraph 1863..2126
+    Text 1863..1897 "People asked for a way to explain "
+    Italic 1897..1916
+      Markup 1897..1898 "*"
+      Text 1898..1915 "what happens next"
+      Markup 1915..1916 "*"
+    Text 1916..2125 " without displaying a list of personal details. The version that worked best used three fields: the request number, the next action, and the time to check back. Staff kept other details inside the case record."
+    Markup 2125..2126 "\n"
+  Blank 2126..2127 "\n"
+  Heading(2) 2127..2156
+    Markup 2127..2130 "## "
+    Text 2130..2155 "Scope of the second month"
+    Markup 2155..2156 "\n"
+  Blank 2156..2157 "\n"
+  Paragraph 2157..2462
+    Text 2157..2461 "Apply the handoff to the main reading room and the help desk during staffed hours. Use the paper card there, and offer an email copy on request. Record calls in the queue only when a later callback or another team’s action is needed. Keep instructions short enough to reread while a visitor is waiting."
+    Markup 2461..2462 "\n"
+  Blank 2462..2463 "\n"
+  Paragraph 2463..2751
+    Text 2463..2536 "The decision log should list the owner for each change. Finance owns the "
+    Bold 2536..2553
+      Markup 2536..2538 "**"
+      Text 2538..2551 "30-day review"
+      Markup 2551..2553 "**"
+    Text 2553..2750 " of running costs. Operations owns the training cards. The reading room manager owns the overnight procedure. The team should discuss a change with the affected staff before it becomes the default."
+    Markup 2750..2751 "\n"
+  Blank 2751..2752 "\n"
+  Paragraph 2752..3034
+    Text 2752..3033 "For a successful trial, staff should be able to name the current queue owner at any point in the day. An open item should either have an owner or be visibly waiting for one. A request that is due this week should have a planned next action. Count each of these as a distinct check."
+    Markup 3033..3034 "\n"
+  Blank 3034..3035 "\n"
+  Heading(2) 3035..3058
+    Markup 3035..3038 "## "
+    Text 3038..3057 "Evidence to collect"
+    Markup 3057..3058 "\n"
+  Blank 3058..3059 "\n"
+  Paragraph 3059..3309
+    Text 3059..3308 "Sample one morning and one afternoon each week. Compare the reception record with the queue at the end of the shift. Note cases that changed hands, cases that reopened, and reasons a visitor came back. Record the time on the case card in local time."
+    Markup 3308..3309 "\n"
+  Blank 3309..3310 "\n"
+  Paragraph 3310..3564
+    Text 3310..3563 "Ask visitors whether they know how to check progress. Accept a spoken response or an anonymous card. Staff should avoid asking for names on feedback cards. Where a response describes a specific case, record the lesson about the process in general terms."
+    Markup 3563..3564 "\n"
+  Blank 3564..3565 "\n"
+  Paragraph 3565..3822
+    Text 3565..3821 "Keep the weekly review brief. Read two cases that went well and two that were hard to resolve. If the same failure appears twice, agree on an owner and a small change to the process. Try the change in the next session before revising the written procedure."
+    Markup 3821..3822 "\n"
+  Blank 3822..3823 "\n"
+  Paragraph 3823..4091
+    Text 3823..3949 "The testing file also includes the words café, naïve, and a combining accent in cafe\u{301}. The office label contains a link to "
+    Link 3949..3995
+      Markup 3949..3950 "["
+      LinkText 3950..3963
+        Text 3950..3963 "library hours"
+      Markup 3963..3965 "]("
+      Target 3965..3994 "https://www.example.org/hours"
+      Markup 3994..3995 ")"
+    Text 3995..4090 ". These help verify that accents and styled text survive the same print path as ordinary prose."
+    Markup 4090..4091 "\n"
+  Blank 4091..4092 "\n"
+  Heading(2) 4092..4120
+    Markup 4092..4095 "## "
+    Text 4095..4119 "Decision after the pilot"
+    Markup 4119..4120 "\n"
+  Blank 4120..4121 "\n"
+  Paragraph 4121..4404
+    Text 4121..4403 "At the end of the month, compare the number of repeat contacts with the first sample. Check the examples that moved between teams and make sure the queue was useful to the person at the desk. Look at how often the handoff was delayed and whether earlier reminders made a difference."
+    Markup 4403..4404 "\n"
+  Blank 4404..4405 "\n"
+  Paragraph 4405..4686
+    Text 4405..4685 "If the pilot meets the target, write down the procedure and include it in front desk training. Otherwise, retain the parts staff used reliably and document why the other steps failed. The final decision belongs to the operations team, with evidence from the people doing the work."
+    Markup 4685..4686 "\n"

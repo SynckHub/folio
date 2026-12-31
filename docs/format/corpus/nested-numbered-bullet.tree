@@ -1,0 +1,17 @@
+Document 0..41
+  Bullet 0..26
+    Markup 0..2 "- "
+    AutomaticNumber 2..4 "#."
+    Markup 4..5 " "
+    Text 5..11 "Parent"
+    Markup 11..12 "\n"
+    Clause 12..26
+      Markup 12..17 "     "
+      AutomaticNumber 17..19 "#."
+      Markup 19..20 " "
+      Text 20..25 "Child"
+      Markup 25..26 "\n"
+  Paragraph 26..41
+    Markup 26..29 "   "
+    Text 29..40 "Not a child"
+    Markup 40..41 "\n"

@@ -1,0 +1,1154 @@
+Shares!B2:B3 PasteTurned > Shares!B2 B2:C3
+  - C2:C3 = B2*2
+  - 
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  + | Ben | 60 | 40 | x
+  + | Anna | 60 | 40 | y
+Shares!B2:B3 PasteLinks
+  Only cells of this folio can be shown somewhere else.
+Shares!B2:B3 ClearAll
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  + | Ben | | | x
+  + | Anna | | | y
+Shares!B2:B3 ClearCells
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  + | Ben | | | x
+  + | Anna | | | y
+Shares!B2:B3 SelectAll > Shares!B2 A1:D4
+Shares!B2:B3 FillDown
+  - | Anna | 40 | | y
+  + | Anna | 60 | | y
+Shares!B2:B3 FillRight
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  + | Ben | Ben | | x
+  + | Anna | Anna | | y
+Shares!B2:B3 FillFromExample
+  It is not clear how these come from what is beside them, so write one more.
+Shares!B2:B3 SelectEmpty
+  There are no such cells.
+Shares!B2:B3 SelectFormulas
+  There are no such cells.
+Shares!B2:B3 SelectErrors
+  There are no such cells.
+Shares!B2:B3 Bold
+  + B2:B3 {bold}
+Shares!B2:B3 Italic
+  + B2:B3 {italic}
+Shares!B2:B3 Underline
+  + B2:B3 {underline}
+Shares!B2:B3 Strike
+  + B2:B3 {strike}
+Shares!B2:B3 AlignLeft
+  + B2:B3 {align=left}
+Shares!B2:B3 AlignCenter
+  + B2:B3 {align=center}
+Shares!B2:B3 AlignRight
+  + B2:B3 {align=right}
+Shares!B2:B3 Justify
+  + B2:B3 {align=justify}
+Shares!B2:B3 AlignTop
+  + B2:B3 {vertical=top}
+Shares!B2:B3 AlignMiddle
+  + B2:B3 {vertical=middle}
+Shares!B2:B3 Wrap
+  + B2:B3 {wrap}
+Shares!B2:B3 TurnUp
+  + B2:B3 {turn=-90}
+Shares!B2:B3 TurnDown
+  + B2:B3 {turn=90}
+Shares!B2:B3 SlantUp
+  + B2:B3 {turn=-45}
+Shares!B2:B3 SlantDown
+  + B2:B3 {turn=45}
+Shares!B2:B3 Indent
+  + B2:B3 {indent=1}
+Shares!B2:B3 Merge
+  + B2:B3 {merge}
+  + B2 {align=center}
+  - | Anna | 40 | | y
+  + | Anna | | | y
+Shares!B2:B3 LargerText
+  + B2:B3 {size=12}
+Shares!B2:B3 SmallerText
+  + B2:B3 {size=10}
+Shares!B2:B3 AsWhole
+  + B2:B3 {format="#,##0"}
+Shares!B2:B3 AsAccounting
+  + B2:B3 {format="#,##0_);(#,##0);\"–\"_)"}
+Shares!B2:B3 AsMultiple
+  + B2:B3 {format="0.0\"x\""}
+Shares!B2:B3 AsNumber
+  + B2:B3 {format="#,##0.00"}
+Shares!B2:B3 AsPercent
+  + B2:B3 {percent format="0%"}
+Shares!B2:B3 AsLongDate
+  + B2:B3 {date format="d mmmm yyyy"}
+Shares!B2:B3 AsTime
+  + B2:B3 {time}
+Shares!B2:B3 AsText
+  + B2:B3 {format="@"}
+Shares!B2:B3 AsYesNo
+  + B2:B3 {yesno}
+Shares!B2:B3 AsTickBox
+  + B2:B3 {yesno=box}
+Shares!B2:B3 MoreDecimals
+  + B2:B3 {format="0.0"}
+Shares!B2:B3 FewerDecimals
+  + B2:B3 {format="0"}
+Shares!B2:B3 BorderAll
+  + B2:B3 {border=thin}
+Shares!B2:B3 BorderOutside
+  + B2 {top=thin right=thin left=thin}
+  + B3 {right=thin bottom=thin left=thin}
+Shares!B2:B3 BorderTop
+  + B2 {top=thin}
+Shares!B2:B3 BorderBottom
+  + B3 {bottom=thin}
+Shares!B2:B3 BorderLeft
+  + B2:B3 {left=thin}
+Shares!B2:B3 BorderRight
+  + B2:B3 {right=thin}
+Shares!B2:B3 BorderTotal
+  + B2 {top=thin}
+  + B3 {bottom=double}
+Shares!B2:B3 BorderThick
+  + B2 {top=medium right=medium left=medium}
+  + B3 {right=medium bottom=medium left=medium}
+Shares!B2:B3 LookHeading
+  + B2:B3 {bold color=#ffffff fill=#1f4e79}
+Shares!B2:B3 LookInput
+  + B2:B3 {color=#0000ff fill=#fff2cc}
+Shares!B2:B3 LookTotal
+  + B2 {bold top=thin}
+  + B3 {bold bottom=double}
+Shares!B2:B3 LookNote
+  + B2:B3 {italic color=#808080}
+Shares!B2:B3 InsertText > Text!A1 A1
+  + ::: text Text
+  + :::
+  + 
+Shares!B2:B3 InsertGrid > Grid!A1 A1
+  + ::: grid Grid {rows=20 columns=8}
+  + :::
+  + 
+Shares!B2:B3 InsertTable > Table!A1 A1
+  + ::: table Table
+  + Column 1
+  + Column 2
+  + Column 3
+  + :::
+  + 
+Shares!B2:B3 InsertReport > Report!A1 A1
+  + ::: report Report
+  + select Name, sum(Number) as Number
+  + from Shares
+  + group by Name
+  + :::
+  + 
+Shares!B2:B3 InsertChart
+  Select the numbers with their names, above them and on their left.
+Shares!B2:B3 InsertTimeline
+  Select the numbers with their names, above them and on their left.
+Shares!B2:B3 InsertNumber > Chart!A1 A1
+  + ::: chart Chart
+  + [window Shares!B2:B3] {show=number}
+  + :::
+  + 
+Shares!B2:B3 InsertButtons > Filter!A1 A1
+  + ::: buttons Filter
+  + Shares[Name]
+  + :::
+  + 
+Shares!B2:B3 ChartOnCells
+  Select the numbers with their names, above them and on their left.
+Shares!B2:B3 LineInCell
+  + | | =SPARKLINE(B2:B3)
+Shares!B2:B3 ColumnsInCell
+  + | | =SPARKLINE(B2:B3,"column")
+Shares!B2:B3 WinsInCell
+  + | | =SPARKLINE(B2:B3,"winloss")
+Shares!B2:B3 InsertTextBox
+  + [text] {at=B2:C5 fill=white border=thin}
+  + 
+Shares!B2:B3 InsertLine
+  + [line] {at=B2 to=D5 border="medium accent"}
+  + 
+Shares!B2:B3 InsertArrow
+  + [line] {at=B2 to=D5 border="medium accent" arrow}
+  + 
+Shares!B2:B3 ShowBehind
+  Select a number of a report first.
+Shares!B2:B3 TableFromCells > Table!A1 A1
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  + | Ben | | | x
+  + | Anna | | | y
+  + ::: table Table
+  + Column {number}
+  + 
+  + | 60
+  + | 40
+  + :::
+  + 
+Shares!B2:B3 TableToCells
+  This works only in a table.
+Shares!B2:B3 InsertRowAbove
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=7 columns=4}
+  - C2:C3 = B2*2
+  + C4:C5 = B4*2
+  + |
+  + |
+  - | Total | =SUM(B2:B3)
+  + | Total | =SUM(B4:B5)
+Shares!B2:B3 InsertRowBelow > Shares!B4 B4:B5
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=7 columns=4}
+  + |
+  + |
+Shares!B2:B3 InsertColumnLeft
+  - ::: grid Shares {rows=5 columns=4}
+  - C {format="£#,##0.00"}
+  + ::: grid Shares {rows=5 columns=5}
+  + D {format="£#,##0.00"}
+  - C2:C3 = B2*2
+  + D2:D3 = C2*2
+  - | Name | Number | Value
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Name | | Number | Value
+  + | Ben | | 60 | | x
+  + | Anna | | 40 | | y
+  + | Total | | =SUM(C2:C3)
+Shares!B2:B3 InsertColumnRight > Shares!C2 C2:C3
+  - ::: grid Shares {rows=5 columns=4}
+  - C {format="£#,##0.00"}
+  + ::: grid Shares {rows=5 columns=5}
+  + D {format="£#,##0.00"}
+  - C2:C3 = B2*2
+  + D2:D3 = B2*2
+  - | Name | Number | Value
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  + | Name | Number | | Value
+  + | Ben | 60 | | | x
+  + | Anna | 40 | | | y
+Shares!B2:B3 DeleteRows
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=3 columns=3}
+  - C2:C3 = B2*2
+  - 
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Total | =SUM(#REF!)
+Shares!B2:B3 InsertCellsDown
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=6 columns=4}
+  - C2:C3 = B2*2
+  + C2:C3 = B4*2
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Ben | | | x
+  + | Anna | | | y
+  + | Total | 60
+  + | | 40
+  + | | =SUM(B4:B5)
+Shares!B2:B3 InsertCellsRight
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=5}
+  + C2:C3 {format="none"}
+  + D2:D3 {format="£#,##0.00"}
+  - C2:C3 = B2*2
+  + D2:D3 = C2*2
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Ben | | 60 | | x
+  + | Anna | | 40 | | y
+  + | Total | =SUM(C2:C3)
+Shares!B2:B3 DeleteCellsUp
+  - C2:C3 = B2*2
+  + C2:C3 = #REF!*2
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Ben | =SUM(#REF!) | | x
+  + | Anna | | | y
+  + | Total
+Shares!B2:B3 DeleteCellsLeft
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=3}
+  + B2:B3 {format="£#,##0.00"}
+  + C2:C3 {format="none"}
+  - C2:C3 = B2*2
+  + B2:B3 = #REF!*2
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Ben | | x
+  + | Anna | | y
+  + | Total | =SUM(#REF!)
+Shares!B2:B3 DeleteColumns
+  - ::: grid Shares {rows=5 columns=4}
+  - C {format="£#,##0.00"}
+  + ::: grid Shares {rows=5 columns=3}
+  + B {format="£#,##0.00"}
+  - C2:C3 = B2*2
+  + B2:B3 = #REF!*2
+  - | Name | Number | Value
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Name | Value
+  + | Ben | | x
+  + | Anna | | y
+  + | Total
+Shares!B2:B3 AutoAverage
+  - | Total | =SUM(B2:B3)
+  + | Total | =AVERAGE(B2:B3)
+Shares!B2:B3 AutoCount
+  - | Total | =SUM(B2:B3)
+  + | Total | =COUNT(B2:B3)
+Shares!B2:B3 AutoMost
+  - | Total | =SUM(B2:B3)
+  + | Total | =MAX(B2:B3)
+Shares!B2:B3 AutoLeast
+  - | Total | =SUM(B2:B3)
+  + | Total | =MIN(B2:B3)
+Shares!B2:B3 TracePrecedents
+  No formula here reads other cells.
+Shares!B2:B3 GoToPrecedents
+  No formula here reads other cells.
+Shares!B2:B3 GoToDependents > Shares!C2 B4 C2
+Shares!B2:B3 EvaluateFormula
+  This cell has no formula.
+Shares!B2:B3 LockCells
+  + B2:B3 {lock}
+Shares!B2:B3 LockFormulas
+  + C2:C3 {lock}
+  + B4 {lock}
+Shares!B2:B3 MarkLoop
+  + loop B2:B3
+Shares!B2:B3 SortUp
+  - | Ben | 60 | | x
+  + | Ben | 60 | | x
+Shares!B2:B3 ColumnQuestion
+  A question is about each record of a table. Select a table, or make one from these cells.
+Shares!B2:B3 GetAnswers
+  A question is about each record of a table. Select a table, or make one from these cells.
+Shares!B2:B3 AskAgain
+  Nothing is asked in these cells.
+Shares!B2:B3 ConfirmAnswer
+  Select an answer to confirm it.
+Shares!B2:B3 NextAnswer
+  There is nothing to check.
+Shares!B2:B3 PreviousAnswer
+  There is nothing to check.
+Shares!B2:B3 AddDocuments
+  Select a table with a column for documents.
+Shares!B2:B3 ChooseFile
+  Select a table with a column for documents.
+Shares!B2:B3 OpenDocument
+  There is no document here.
+Shares!B2:B3 FreezeRow
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=4 freeze=A2}
+Shares!B2:B3 FreezeColumn
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=4 freeze=B1}
+Shares!B2:B3 Freeze
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=4 freeze=B2}
+Shares!B2:B3 FitWidth
+  + print {fit=width}
+Shares!B2:B3 FitPage
+  + print {fit=page}
+Shares!B2:B3 Portrait
+  + print {paper=portrait}
+Shares!B2:B3 Landscape
+  + print {paper=landscape}
+Shares!B2:B3 PrintCells
+  + print B2:B3
+Shares!B2:B3 StartPage
+  + print {break=2}
+Shares!B2:B3 PrintLetters
+  + print {letters}
+Shares!B2:B3 ToggleLines
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=4 lines=no}
+Shares!B2:B3 Hide
+  + 2:3 {hidden}
+Shares!B2:B3 Group
+  + 2:3 {level=1}
+Shares!B2:B3 FitColumns
+  + B {width=60}
+Shares!B3 PasteLinks
+  Only cells of this folio can be shown somewhere else.
+Shares!B3 ClearAll
+  - | Anna | 40 | | y
+  + | Anna | | | y
+Shares!B3 ClearCells
+  - | Anna | 40 | | y
+  + | Anna | | | y
+Shares!B3 SelectAll > Shares!B3 A1:D4
+Shares!B3 FillDown
+  - | Anna | 40 | | y
+  + | Anna | 60 | | y
+Shares!B3 FillRight
+  - | Anna | 40 | | y
+  + | Anna | Anna | | y
+Shares!B3 FillFromExample
+  It is not clear how these come from what is beside them, so write one more.
+Shares!B3 SelectEmpty > Shares!D1 D1 C4:D4
+Shares!B3 SelectFormulas > Shares!C2 C2:C3 B4
+Shares!B3 SelectTyped > Shares!A1 A1:C1 A2:B3 D2:D3 A4
+Shares!B3 SelectErrors
+  There are no such cells.
+Shares!B3 SelectVisible > Shares!A1 A1:D5
+Shares!B3 Bold
+  - | Anna | 40 | | y
+  + | Anna | **40** | | y
+Shares!B3 Italic
+  - | Anna | 40 | | y
+  + | Anna | *40* | | y
+Shares!B3 Underline
+  - | Anna | 40 | | y
+  + | Anna | __40__ | | y
+Shares!B3 Strike
+  - | Anna | 40 | | y
+  + | Anna | ~~40~~ | | y
+Shares!B3 AlignLeft
+  + B3 {align=left}
+Shares!B3 AlignCenter
+  + B3 {align=center}
+Shares!B3 AlignRight
+  + B3 {align=right}
+Shares!B3 Justify
+  + B3 {align=justify}
+Shares!B3 AlignTop
+  + B3 {vertical=top}
+Shares!B3 AlignMiddle
+  + B3 {vertical=middle}
+Shares!B3 Wrap
+  + B3 {wrap}
+Shares!B3 TurnUp
+  + B3 {turn=-90}
+Shares!B3 TurnDown
+  + B3 {turn=90}
+Shares!B3 SlantUp
+  + B3 {turn=-45}
+Shares!B3 SlantDown
+  + B3 {turn=45}
+Shares!B3 Indent
+  + B3 {indent=1}
+Shares!B3 LargerText
+  + B3 {size=12}
+Shares!B3 SmallerText
+  + B3 {size=10}
+Shares!B3 AsWhole
+  + B3 {format="#,##0"}
+Shares!B3 AsAccounting
+  + B3 {format="#,##0_);(#,##0);\"–\"_)"}
+Shares!B3 AsMultiple
+  + B3 {format="0.0\"x\""}
+Shares!B3 AsNumber
+  + B3 {format="#,##0.00"}
+Shares!B3 AsPercent
+  + B3 {percent format="0%"}
+Shares!B3 AsLongDate
+  + B3 {date format="d mmmm yyyy"}
+Shares!B3 AsTime
+  + B3 {time}
+Shares!B3 AsText
+  + B3 {format="@"}
+Shares!B3 AsYesNo
+  + B3 {yesno}
+Shares!B3 AsTickBox
+  + B3 {yesno=box}
+Shares!B3 MoreDecimals
+  + B3 {format="0.0"}
+Shares!B3 FewerDecimals
+  + B3 {format="0"}
+Shares!B3 BorderAll
+  + B3 {border=thin}
+Shares!B3 BorderOutside
+  + B3 {border=thin}
+Shares!B3 BorderTop
+  + B3 {top=thin}
+Shares!B3 BorderBottom
+  + B3 {bottom=thin}
+Shares!B3 BorderLeft
+  + B3 {left=thin}
+Shares!B3 BorderRight
+  + B3 {right=thin}
+Shares!B3 BorderTotal
+  + B3 {top=thin bottom=double}
+Shares!B3 BorderThick
+  + B3 {border=medium}
+Shares!B3 LookHeading
+  + B3 {color=#ffffff fill=#1f4e79}
+  - | Anna | 40 | | y
+  + | Anna | **40** | | y
+Shares!B3 LookInput
+  + B3 {color=#0000ff fill=#fff2cc}
+Shares!B3 LookTotal
+  + B3 {top=thin bottom=double}
+  - | Anna | 40 | | y
+  + | Anna | **40** | | y
+Shares!B3 LookNote
+  + B3 {color=#808080}
+  - | Anna | 40 | | y
+  + | Anna | *40* | | y
+Shares!B3 InsertText > Text!A1 A1
+  + ::: text Text
+  + :::
+  + 
+Shares!B3 InsertGrid > Grid!A1 A1
+  + ::: grid Grid {rows=20 columns=8}
+  + :::
+  + 
+Shares!B3 InsertTable > Table!A1 A1
+  + ::: table Table
+  + Column 1
+  + Column 2
+  + Column 3
+  + :::
+  + 
+Shares!B3 InsertReport > Report!A1 A1
+  + ::: report Report
+  + select Name, sum(Number) as Number
+  + from Shares
+  + group by Name
+  + :::
+  + 
+Shares!B3 InsertChart > Chart!A1 A1
+  + ::: chart Chart
+  + [window Shares!A1:D4] {show=column}
+  + :::
+  + 
+Shares!B3 InsertTimeline > Chart!A1 A1
+  + ::: chart Chart
+  + [window Shares!A1:D4] {show=timeline}
+  + :::
+  + 
+Shares!B3 InsertNumber > Chart!A1 A1
+  + ::: chart Chart
+  + [window Shares!A3:B3] {show=number}
+  + :::
+  + 
+Shares!B3 InsertButtons > Filter!A1 A1
+  + ::: buttons Filter
+  + Shares[Name]
+  + :::
+  + 
+Shares!B3 ChartOnCells
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=12 columns=10}
+  + [window A1:D4] {at=F1:J12 show=column}
+  + 
+Shares!B3 LineInCell
+  + | | =SPARKLINE(B3)
+Shares!B3 ColumnsInCell
+  + | | =SPARKLINE(B3,"column")
+Shares!B3 WinsInCell
+  + | | =SPARKLINE(B3,"winloss")
+Shares!B3 InsertTextBox
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=6 columns=4}
+  + [text] {at=B3:C6 fill=white border=thin}
+  + 
+Shares!B3 InsertLine
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=6 columns=4}
+  + [line] {at=B3 to=D6 border="medium accent"}
+  + 
+Shares!B3 InsertArrow
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=6 columns=4}
+  + [line] {at=B3 to=D6 border="medium accent" arrow}
+  + 
+Shares!B3 ShowBehind
+  Select a number of a report first.
+Shares!B3 TableFromCells > Table!A1 A1
+  - ::: grid Shares {rows=5 columns=4}
+  - C {format="£#,##0.00"}
+  - 
+  - C2:C3 = B2*2
+  + ::: table Table
+  + Name
+  + Number {number total=sum}
+  + Value {format="£#,##0.00"} = Number*2
+  + Column
+  - | Name | Number | Value
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Ben | 60 | x
+  + | Anna | 40 | y
+Shares!B3 TableToCells
+  This works only in a table.
+Shares!B3 InsertRowAbove
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=6 columns=4}
+  - C2:C3 = B2*2
+  + C2:C4 = B2*2
+  + |
+  - | Total | =SUM(B2:B3)
+  + | Total | =SUM(B2:B4)
+Shares!B3 InsertRowBelow > Shares!B4 B4
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=6 columns=4}
+  + |
+Shares!B3 InsertColumnLeft
+  - ::: grid Shares {rows=5 columns=4}
+  - C {format="£#,##0.00"}
+  + ::: grid Shares {rows=5 columns=5}
+  + D {format="£#,##0.00"}
+  - C2:C3 = B2*2
+  + D2:D3 = C2*2
+  - | Name | Number | Value
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Name | | Number | Value
+  + | Ben | | 60 | | x
+  + | Anna | | 40 | | y
+  + | Total | | =SUM(C2:C3)
+Shares!B3 InsertColumnRight > Shares!C3 C3
+  - ::: grid Shares {rows=5 columns=4}
+  - C {format="£#,##0.00"}
+  + ::: grid Shares {rows=5 columns=5}
+  + D {format="£#,##0.00"}
+  - C2:C3 = B2*2
+  + D2:D3 = B2*2
+  - | Name | Number | Value
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  + | Name | Number | | Value
+  + | Ben | 60 | | | x
+  + | Anna | 40 | | | y
+Shares!B3 DeleteRows
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=4 columns=4}
+  - C2:C3 = B2*2
+  - 
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Ben | 60 | =B2*2 | x
+  + | Total | =SUM(B2:B2)
+Shares!B3 InsertCellsDown
+  - C2:C3 = B2*2
+  - 
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Ben | 60 | =B2*2 | x
+  + | Anna | | =B4*2 | y
+  + | Total | 40
+  + | | =SUM(B2:B4)
+Shares!B3 InsertCellsRight
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=5}
+  - 
+  - C2:C3 = B2*2
+  + C3 {format="none"}
+  + D3 {format="£#,##0.00"}
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  + | Ben | 60 | =B2*2 | x
+  + | Anna | | 40 | =C3*2 | y
+Shares!B3 DeleteCellsUp
+  - C2:C3 = B2*2
+  - 
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Ben | 60 | =B2*2 | x
+  + | Anna | =SUM(B2:B2) | =#REF!*2 | y
+  + | Total
+Shares!B3 DeleteCellsLeft
+  - 
+  - C2:C3 = B2*2
+  + B3 {format="£#,##0.00"}
+  + C3 {format="none"}
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  + | Ben | 60 | =B2*2 | x
+  + | Anna | =#REF!*2 | y
+Shares!B3 DeleteColumns
+  - ::: grid Shares {rows=5 columns=4}
+  - C {format="£#,##0.00"}
+  + ::: grid Shares {rows=5 columns=3}
+  + B {format="£#,##0.00"}
+  - C2:C3 = B2*2
+  + B2:B3 = #REF!*2
+  - | Name | Number | Value
+  - | Ben | 60 | | x
+  - | Anna | 40 | | y
+  - | Total | =SUM(B2:B3)
+  + | Name | Value
+  + | Ben | | x
+  + | Anna | | y
+  + | Total
+Shares!B3 TracePrecedents
+  No formula here reads other cells.
+Shares!B3 GoToPrecedents
+  No formula here reads other cells.
+Shares!B3 GoToDependents > Shares!C3 B4 C3
+Shares!B3 EvaluateFormula
+  This cell has no formula.
+Shares!B3 LockCells
+  + B3 {lock}
+Shares!B3 LockFormulas
+  + C2:C3 {lock}
+  + B4 {lock}
+Shares!B3 MarkLoop
+  + loop B3
+Shares!B3 SortUp
+  - | Ben | 60 | | x
+  + | Ben | 60 | | x
+Shares!B3 ColumnQuestion
+  A question is about each record of a table. Select a table, or make one from these cells.
+Shares!B3 GetAnswers
+  A question is about each record of a table. Select a table, or make one from these cells.
+Shares!B3 AskAgain
+  Nothing is asked in these cells.
+Shares!B3 ConfirmAnswer
+  Select an answer to confirm it.
+Shares!B3 NextAnswer
+  There is nothing to check.
+Shares!B3 PreviousAnswer
+  There is nothing to check.
+Shares!B3 AddDocuments
+  Select a table with a column for documents.
+Shares!B3 ChooseFile
+  Select a table with a column for documents.
+Shares!B3 OpenDocument
+  There is no document here.
+Shares!B3 FreezeRow
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=4 freeze=A2}
+Shares!B3 FreezeColumn
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=4 freeze=B1}
+Shares!B3 Freeze
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=4 freeze=B3}
+Shares!B3 FitWidth
+  + print {fit=width}
+Shares!B3 FitPage
+  + print {fit=page}
+Shares!B3 Portrait
+  + print {paper=portrait}
+Shares!B3 Landscape
+  + print {paper=landscape}
+Shares!B3 PrintCells
+  + print B3
+Shares!B3 StartPage
+  + print {break=3}
+Shares!B3 PrintLetters
+  + print {letters}
+Shares!B3 ToggleLines
+  - ::: grid Shares {rows=5 columns=4}
+  + ::: grid Shares {rows=5 columns=4 lines=no}
+Shares!B3 Hide
+  + 3:3 {hidden}
+Shares!B3 Group
+  + 3:3 {level=1}
+Shares!B3 FitColumns
+  + B {width=60}
+Paid!C3 PasteLinks
+  Only cells of this folio can be shown somewhere else.
+Paid!C3 ClearAll
+  - | 2026-11-03 | Anna | 1250
+  + | 2026-11-03 | Anna | |
+Paid!C3 ClearCells
+  - | 2026-11-03 | Anna | 1250
+  + | 2026-11-03 | Anna | |
+Paid!C3 ClearFormatting
+  This works only in a grid.
+Paid!C3 SelectAll > Paid!C3 A1:D4
+Paid!C3 FillDown
+  - | 2026-11-03 | Anna | 1250
+  + | 2026-11-03 | Anna | 480
+Paid!C3 FillRight
+  - | 2026-11-03 | Anna | 1250
+  + | 2026-11-03 | Anna | Anna
+Paid!C3 FillFromExample
+  It is not clear how these come from what is beside them, so write one more.
+Paid!C3 SelectEmpty
+  There are no such cells.
+Paid!C3 SelectFormulas > Paid!D2 D2:D4
+Paid!C3 SelectTyped > Paid!A2 A2:C4
+Paid!C3 SelectErrors
+  There are no such cells.
+Paid!C3 SelectVisible > Paid!A2 A2:D4
+Paid!C3 Bold
+  - | 2026-11-03 | Anna | 1250
+  + | 2026-11-03 | Anna | **1250**
+Paid!C3 Italic
+  - | 2026-11-03 | Anna | 1250
+  + | 2026-11-03 | Anna | *1250*
+Paid!C3 Underline
+  - | 2026-11-03 | Anna | 1250
+  + | 2026-11-03 | Anna | __1250__
+Paid!C3 Strike
+  - | 2026-11-03 | Anna | 1250
+  + | 2026-11-03 | Anna | ~~1250~~
+Paid!C3 AlignLeft
+  - Amount {number}
+  + Amount {number align=left}
+Paid!C3 AlignCenter
+  - Amount {number}
+  + Amount {number align=center}
+Paid!C3 AlignRight
+  - Amount {number}
+  + Amount {number align=right}
+Paid!C3 Justify
+  - Amount {number}
+  + Amount {number align=justify}
+Paid!C3 AlignTop
+  - Amount {number}
+  + Amount {number vertical=top}
+Paid!C3 AlignMiddle
+  - Amount {number}
+  + Amount {number vertical=middle}
+Paid!C3 AlignBottom
+  - Amount {number}
+  + Amount {number vertical=bottom}
+Paid!C3 Wrap
+  - Amount {number}
+  + Amount {number wrap}
+Paid!C3 TurnUp
+  - Amount {number}
+  + Amount {number turn=-90}
+Paid!C3 TurnDown
+  - Amount {number}
+  + Amount {number turn=90}
+Paid!C3 SlantUp
+  - Amount {number}
+  + Amount {number turn=-45}
+Paid!C3 SlantDown
+  - Amount {number}
+  + Amount {number turn=45}
+Paid!C3 Indent
+  - Amount {number}
+  + Amount {number indent=1}
+Paid!C3 LargerText
+  - Amount {number}
+  + Amount {number size=12}
+Paid!C3 SmallerText
+  - Amount {number}
+  + Amount {number size=10}
+Paid!C3 AsWhole
+  - Amount {number}
+  + Amount {number format="#,##0"}
+Paid!C3 AsAccounting
+  - Amount {number}
+  + Amount {number format="#,##0_);(#,##0);\"–\"_)"}
+Paid!C3 AsMultiple
+  - Amount {number}
+  + Amount {number format="0.0\"x\""}
+Paid!C3 AsNumber
+  - Amount {number}
+  + Amount {number format="#,##0.00"}
+Paid!C3 AsPercent
+  - Amount {number}
+  + Amount {percent format="0%"}
+  - | 2026-11-04 | Ben | 480
+  - | 2026-11-03 | Anna | 1250
+  - | 2026-11-05 | Ben | 100
+  + | 2026-11-04 | Ben | 48000%
+  + | 2026-11-03 | Anna | 125000%
+  + | 2026-11-05 | Ben | 10000%
+Paid!C3 AsLongDate
+  - Amount {number}
+  + Amount {date format="d mmmm yyyy"}
+  - | 2026-11-04 | Ben | 480
+  - | 2026-11-03 | Anna | 1250
+  - | 2026-11-05 | Ben | 100
+  + | 2026-11-04 | Ben | 1901-04-24
+  + | 2026-11-03 | Anna | 1903-06-03
+  + | 2026-11-05 | Ben | 1900-04-09
+Paid!C3 AsTime
+  - Amount {number}
+  + Amount {time}
+  - | 2026-11-04 | Ben | 480
+  - | 2026-11-03 | Anna | 1250
+  - | 2026-11-05 | Ben | 100
+  + | 2026-11-04 | Ben | 1901-04-24 00:00
+  + | 2026-11-03 | Anna | 1903-06-03 00:00
+  + | 2026-11-05 | Ben | 1900-04-09 00:00
+Paid!C3 AsText
+  - Amount {number}
+  + Amount
+Paid!C3 AsYesNo
+  - Amount {number}
+  + Amount {yesno}
+Paid!C3 AsTickBox
+  - Amount {number}
+  + Amount {yesno=box}
+Paid!C3 MoreDecimals
+  - Amount {number}
+  + Amount {number format="0.0"}
+Paid!C3 FewerDecimals
+  - Amount {number}
+  + Amount {number format="0"}
+Paid!C3 BorderAll
+  This works only in a grid.
+Paid!C3 BorderOutside
+  This works only in a grid.
+Paid!C3 BorderTop
+  This works only in a grid.
+Paid!C3 BorderBottom
+  This works only in a grid.
+Paid!C3 BorderLeft
+  This works only in a grid.
+Paid!C3 BorderRight
+  This works only in a grid.
+Paid!C3 BorderTotal
+  This works only in a grid.
+Paid!C3 BorderThick
+  This works only in a grid.
+Paid!C3 BorderNone
+  This works only in a grid.
+Paid!C3 LookHeading
+  - Amount {number}
+  + Amount {number bold color=#ffffff fill=#1f4e79}
+Paid!C3 LookInput
+  - Amount {number}
+  + Amount {number color=#0000ff fill=#fff2cc}
+Paid!C3 LookTotal
+  - Amount {number}
+  + Amount {number bold}
+Paid!C3 LookNote
+  - Amount {number}
+  + Amount {number italic color=#808080}
+Paid!C3 InsertText > Text!A1 A1
+  + 
+  + ::: text Text
+  + :::
+Paid!C3 InsertGrid > Grid!A1 A1
+  + 
+  + ::: grid Grid {rows=20 columns=8}
+  + :::
+Paid!C3 InsertTable > Table!A1 A1
+  + 
+  + ::: table Table
+  + Column 1
+  + Column 2
+  + Column 3
+  + :::
+Paid!C3 InsertReport > Report!A1 A1
+  + 
+  + ::: report Report
+  + select "When", sum(Amount) as Amount
+  + from Paid
+  + group by "When"
+  + order by "When"
+  + :::
+Paid!C3 InsertChart > Chart!A1 A1
+  + 
+  + ::: report Report
+  + select "When", sum(Amount) as Amount
+  + from Paid
+  + group by "When"
+  + order by "When"
+  + :::
+  + 
+  + ::: chart Chart
+  + [window Report] {show=line}
+  + :::
+Paid!C3 InsertTimeline > Chart!A1 A1
+  + 
+  + ::: chart Chart
+  + [window Paid] {show=timeline}
+  + :::
+Paid!C3 InsertNumber > Chart!A1 A1
+  + 
+  + ::: report Report
+  + select sum(Amount) as Amount
+  + from Paid
+  + :::
+  + 
+  + ::: chart Chart
+  + [window Report] {show=number}
+  + :::
+Paid!C3 InsertButtons > Filter!A1 A1
+  + 
+  + ::: buttons Filter
+  + Paid[Who]
+  + :::
+Paid!C3 ChartOnCells
+  Select a cell of a grid first: that is where it goes.
+Paid!C3 LineInCell
+  Select numbers in a grid first. Each row gets its small chart beside it.
+Paid!C3 ColumnsInCell
+  Select numbers in a grid first. Each row gets its small chart beside it.
+Paid!C3 WinsInCell
+  Select numbers in a grid first. Each row gets its small chart beside it.
+Paid!C3 InsertPicture
+  Select a cell of a grid first: that is where it goes.
+Paid!C3 InsertTextBox
+  Select a cell of a grid first: that is where it goes.
+Paid!C3 InsertLine
+  Select a cell of a grid first: that is where it goes.
+Paid!C3 InsertArrow
+  Select a cell of a grid first: that is where it goes.
+Paid!C3 ShowBehind
+  Select a number of a report first.
+Paid!C3 TableFromCells
+  This works only in a grid.
+Paid!C3 TableToCells
+  - ::: table Paid
+  - When {date}
+  - Who
+  - Amount {number}
+  - Tax = Amount*0.2
+  + ::: grid Paid {rows=4 columns=4 freeze=A2}
+  + A {width=91}
+  + A1 {align=right}
+  + A1:D1 {bold}
+  + C1:D1 {align=right}
+  + A2:A4 {date}
+  + C2:C4 {number}
+  + D2:D4 = C2*0.2
+  + 
+  + | When | Who | Amount | Tax
+Paid!C3 InsertRowAbove
+  + | | | |
+Paid!C3 InsertRowBelow > Paid!C4 C4
+  + | | | |
+Paid!C3 InsertColumnLeft
+  + Column 2
+  - | 2026-11-04 | Ben | 480
+  - | 2026-11-03 | Anna | 1250
+  - | 2026-11-05 | Ben | 100
+  + | 2026-11-04 | Ben | | 480
+  + | 2026-11-03 | Anna | | 1250
+  + | 2026-11-05 | Ben | | 100
+Paid!C3 InsertColumnRight > Paid!D3 D3
+  + Column 2
+  - | 2026-11-04 | Ben | 480
+  - | 2026-11-03 | Anna | 1250
+  - | 2026-11-05 | Ben | 100
+  + | 2026-11-04 | Ben | 480 | |
+  + | 2026-11-03 | Anna | 1250 | |
+  + | 2026-11-05 | Ben | 100 | |
+Paid!C3 DeleteRows
+  - | 2026-11-03 | Anna | 1250
+Paid!C3 InsertCellsDown
+  This works only in a grid.
+Paid!C3 InsertCellsRight
+  This works only in a grid.
+Paid!C3 DeleteCellsUp
+  This works only in a grid.
+Paid!C3 DeleteCellsLeft
+  This works only in a grid.
+Paid!C3 DeleteColumns
+  - Amount {number}
+  - | 2026-11-04 | Ben | 480
+  - | 2026-11-03 | Anna | 1250
+  - | 2026-11-05 | Ben | 100
+  + | 2026-11-04 | Ben
+  + | 2026-11-03 | Anna
+  + | 2026-11-05 | Ben
+Paid!C3 AutoSum
+  - Amount {number}
+  + Amount {number total=sum}
+Paid!C3 AutoAverage
+  - Amount {number}
+  + Amount {number total=average}
+Paid!C3 AutoCount
+  - Amount {number}
+  + Amount {number total=count}
+Paid!C3 AutoMost
+  - Amount {number}
+  + Amount {number total=max}
+Paid!C3 AutoLeast
+  - Amount {number}
+  + Amount {number total=min}
+Paid!C3 TracePrecedents
+  No formula here reads other cells.
+Paid!C3 TraceDependents
+  No formula reads this cell.
+Paid!C3 GoToPrecedents
+  No formula here reads other cells.
+Paid!C3 GoToDependents
+  No formula reads this cell.
+Paid!C3 EvaluateFormula
+  This cell has no formula.
+Paid!C3 LockCells
+  - Amount {number}
+  + Amount {number lock}
+Paid!C3 LockFormulas
+  There are no formulas in the cells of a grid here. The formulas of a table are already locked.
+Paid!C3 MarkLoop
+  This works only in a grid.
+Paid!C3 SortUp
+  + | 2026-11-05 | Ben | 100
+  - | 2026-11-05 | Ben | 100
+Paid!C3 SortDown
+  - | 2026-11-04 | Ben | 480
+  + | 2026-11-04 | Ben | 480
+Paid!C3 AskAgain
+  Nothing is asked in these cells.
+Paid!C3 ConfirmAnswer
+  Select an answer to confirm it.
+Paid!C3 NextAnswer
+  There is nothing to check.
+Paid!C3 PreviousAnswer
+  There is nothing to check.
+Paid!C3 AddDocuments
+  Save the folio first. Its documents are kept beside it.
+Paid!C3 ChooseFile
+  Select a table with a column for documents.
+Paid!C3 OpenDocument
+  There is no document here.
+Paid!C3 FreezeRow
+  This works only in a grid.
+Paid!C3 FreezeColumn
+  This works only in a grid.
+Paid!C3 Freeze
+  This works only in a grid.
+Paid!C3 Unfreeze
+  This works only in a grid.
+Paid!C3 FitWidth
+  This works only in a grid.
+Paid!C3 FitPage
+  This works only in a grid.
+Paid!C3 Portrait
+  This works only in a grid.
+Paid!C3 Landscape
+  This works only in a grid.
+Paid!C3 PrintCells
+  This works only in a grid.
+Paid!C3 PrintAll
+  This works only in a grid.
+Paid!C3 StartPage
+  This works only in a grid.
+Paid!C3 ClearPages
+  This works only in a grid.
+Paid!C3 PrintLetters
+  This works only in a grid.
+Paid!C3 ToggleLines
+  This works only in a grid.
+Paid!C3 Hide
+  This works only in a grid.
+Paid!C3 Group
+  This works only in a grid.
+Paid!C3 Ungroup
+  This works only in a grid.
+Paid!C3 FitColumns
+  - Amount {number}
+  + Amount {number width=60}
+Paid!C3 FitRows
+  This works only in a grid.

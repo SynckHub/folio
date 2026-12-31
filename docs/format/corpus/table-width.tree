@@ -1,0 +1,58 @@
+Document 0..116
+  Table 0..116
+    Row 0..45
+      Markup 0..1 "|"
+      Cell 1..14
+        Attributes 1..13
+          Markup 1..9 " {width="
+          Width(30) 9..12 "30%"
+          Markup 12..13 "}"
+        Markup 13..14 " "
+      Markup 14..15 "|"
+      Cell 15..43
+        Markup 15..16 " "
+        Text 16..17 "A"
+        Attributes 17..42
+          Markup 17..25 " {align="
+          Alignment(Some(Right)) 25..30 "right"
+          Markup 30..37 " width="
+          Width(7) 37..41 "007%"
+          Markup 41..42 "}"
+        Markup 42..43 " "
+      Markup 43..45 "|\n"
+    Row 45..80
+      Markup 45..46 "|"
+      HeaderCell 46..63
+        Markup 46..47 "="
+        Attributes 47..62
+          Markup 47..55 " {align="
+          Alignment(Some(Center)) 55..61 "center"
+          Markup 61..62 "}"
+        Markup 62..63 " "
+      Markup 63..64 "|"
+      Cell 64..78
+        Markup 64..65 " "
+        Text 65..66 "B"
+        Attributes 66..77
+          Markup 66..68 " {"
+          Unknown 68..76 "width=0%"
+          Markup 76..77 "}"
+        Markup 77..78 " "
+      Markup 78..80 "|\n"
+    Row 80..116
+      Markup 80..81 "|"
+      Cell 81..104
+        Markup 81..82 " "
+        Text 82..83 "C"
+        Attributes 83..103
+          Markup 83..91 " {width="
+          Width(20) 91..94 "20%"
+          Markup 94..95 " "
+          Unknown 95..102 "start=1"
+          Markup 102..103 "}"
+        Markup 103..104 " "
+      Markup 104..105 "|"
+      Cell 105..115
+        Markup 105..106 " "
+        Text 106..115 "{width=5%"
+      Markup 115..116 "\n"

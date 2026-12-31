@@ -1,0 +1,28 @@
+Document 0..55
+  Paragraph 0..55
+    Bold 0..42
+      Markup 0..2 "**"
+      Text 2..7 "bold "
+      Italic 7..25
+        Markup 7..8 "*"
+        Text 8..15 "italic "
+        Underline 15..24
+          Markup 15..17 "__"
+          Text 17..22 "under"
+          Markup 22..24 "__"
+        Markup 24..25 "*"
+      Text 25..30 " and "
+      Strike 30..40
+        Markup 30..32 "~~"
+        Text 32..38 "strike"
+        Markup 38..40 "~~"
+      Markup 40..42 "**"
+    Text 42..44 "; "
+    Bold 44..54
+      Markup 44..46 "**"
+      Italic 46..52
+        Markup 46..47 "*"
+        Text 47..51 "both"
+        Markup 51..52 "*"
+      Markup 52..54 "**"
+    Markup 54..55 "\n"

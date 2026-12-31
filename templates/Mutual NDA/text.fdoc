@@ -1,0 +1,55 @@
+# Mutual Non-Disclosure Agreement
+
+This agreement takes effect on {{terms.date}} between {{parties.first.name}} and {{parties.second.name}}.
+
+The parties wish to share information for the following purpose (the **“Purpose”**): {{terms.purpose}}. They agree to protect the information they exchange as follows.
+
+#. **Definitions**
+   #. **“Disclosing Party”** means the party disclosing information, directly or through its Representatives. **“Receiving Party”** means the party receiving it.
+   #. **“Confidential Information”** means non-public information disclosed for the Purpose during this agreement, in any form, that is identified as confidential or that a reasonable person would understand to be confidential given its nature and the circumstances of disclosure. It includes copies and materials that contain or reveal that information, subject to clause [](#exclusions).
+   #. **“Representatives”** means a party’s personnel and professional advisers who need the information for the Purpose.
+
+#. **Use and protection**
+   #. The Receiving Party may use Confidential Information only for the Purpose. It must protect it with at least reasonable care and no less care than it uses for its own comparable information.
+   #. The Receiving Party may disclose it to its Representatives only if they are bound by confidentiality duties at least as protective as this agreement. The Receiving Party is responsible for their acts and omissions concerning the information as if they were its own.
+   #. The Receiving Party must promptly notify the Disclosing Party of any unauthorised use or disclosure it becomes aware of and take reasonable steps to contain it and prevent further disclosure.
+
+#. **Exclusions**
+   #. This agreement does not restrict information the Receiving Party can demonstrate (a) is publicly available without breach of a duty of confidentiality, (b) was already lawfully known to it without a duty of confidentiality, (c) was lawfully received from a third party entitled to disclose it without restriction, or (d) was independently developed without use of the Confidential Information. {#exclusions}
+
+#. **Required disclosure**
+   #. The Receiving Party may disclose information to the extent required by law or by a court or regulator with authority over it. Where legally permitted, it must give prompt notice before disclosure and reasonably assist, at the Disclosing Party’s expense, with any request for confidential treatment. Nothing in this agreement restricts a disclosure that applicable law protects from contractual restriction.
+
+#. **Term and survival**
+   #. Either party may end this agreement on written notice to the other. It otherwise ends {{terms.disclosure_months}} months after the effective date.
+   #. The duties of use, protection and required disclosure continue for {{terms.confidentiality_years}} years after expiry or termination. For information that qualifies as a trade secret under applicable law, those duties continue for as long as it remains a trade secret.
+
+#. **Return or destruction**
+   #. On written request or when the agreement ends, the Receiving Party must promptly return or destroy Confidential Information in its or its Representatives’ control and confirm compliance in writing if asked. It may keep copies required by law and copies in routine backups that cannot reasonably be isolated. It must keep those copies protected while retained and may use them only to meet the retention obligation or as required by law.
+
+#. **Rights and remedies**
+   #. No intellectual property rights are transferred. Neither party is obliged to disclose information or proceed with a transaction. Either party may seek interim or injunctive relief where available, in addition to its other remedies.
+
+#. **Governing law and jurisdiction**
+   #. The law of {{terms.law}} governs this agreement and disputes arising out of or relating to it. The courts of {{terms.courts}} have exclusive jurisdiction, except that either party may seek interim protective relief from any court with authority to grant it.
+
+#. **Entire agreement**
+   #. This agreement is the entire agreement on confidentiality for the Purpose. Any amendment must be in writing and signed by both parties. The parties may sign in counterparts, which together form one agreement.
+
+[page break]
+
+## Signatures
+
+**For {{parties.first.name}}**
+
+Signature: ............................................................
+Name: {{parties.first.signatory.name}}
+Title: {{parties.first.signatory.title}}
+Date: ....................................................................
+
+**For {{parties.second.name}}**
+
+Signature: ............................................................
+Name: {{parties.second.signatory.name}}
+Title: {{parties.second.signatory.title}}
+Date: ....................................................................

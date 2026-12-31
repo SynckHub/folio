@@ -1,0 +1,12 @@
+{
+  "title": "A Tour of Folio",
+  "header": "A Tour of Folio | {{offer.client}}",
+  "footer": "| Page {{page}} of {{pages}}",
+  "font": "Inter",
+  "font_size": "10.5",
+  "line_spacing": "1.15",
+  "paragraph_spacing": "4",
+  "heading_color": "#14524a",
+  "heading_1": "size=26 below=12",
+  "heading_2": "size=15 above=20 below=6"
+}

@@ -1,0 +1,17 @@
+Document 0..31
+  Paragraph 0..4
+    Text 0..3 "One"
+    Markup 3..4 "\n"
+  Paragraph 4..12
+    Text 4..11 "[line] "
+    Markup 11..12 "\n"
+  Paragraph 12..20
+    Markup 12..13 " "
+    Text 13..19 "[line]"
+    Markup 19..20 "\n"
+  Paragraph 20..27
+    Text 20..26 "[Line]"
+    Markup 26..27 "\n"
+  Paragraph 27..31
+    Text 27..30 "---"
+    Markup 30..31 "\n"

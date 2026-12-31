@@ -1,0 +1,210 @@
+#![allow(clippy::unwrap_used)]
+
+use std::collections::HashMap;
+
+use crate::expressions::parser::tests::utils::{new_parser, to_english_localized_string};
+use crate::expressions::parser::Node;
+use crate::expressions::types::CellReferenceRC;
+use crate::expressions::utils::{number_to_column, parse_reference_a1};
+use crate::types::{Table, TableColumn, TableStyleInfo};
+
+fn create_test_table(
+    table_name: &str,
+    column_names: &[&str],
+    cell_ref: &str,
+    row_count: i32,
+) -> HashMap<String, Table> {
+    let mut table = HashMap::new();
+    let mut columns = Vec::new();
+    for (id, name) in column_names.iter().enumerate() {
+        columns.push(TableColumn {
+            id: id as u32,
+            name: name.to_string(),
+            ..Default::default()
+        })
+    }
+    let init_cell = parse_reference_a1(cell_ref).unwrap();
+    let start_row = init_cell.row;
+    let start_column = number_to_column(init_cell.column).unwrap();
+    let end_column = number_to_column(init_cell.column + column_names.len() as i32).unwrap();
+    let end_row = start_row + row_count - 1;
+
+    let area_ref = format!("{start_column}{start_row}:{end_column}{end_row}");
+
+    table.insert(
+        table_name.to_string(),
+        Table {
+            name: table_name.to_string(),
+            display_name: table_name.to_string(),
+            sheet_name: "Sheet One".to_string(),
+            reference: area_ref,
+            totals_row_count: 0,
+            header_row_count: 1,
+            header_row_dxf_id: None,
+            data_dxf_id: None,
+            columns,
+            style_info: TableStyleInfo {
+                ..Default::default()
+            },
+            totals_row_dxf_id: None,
+            border_dxf_id: None,
+            auto_filter: None,
+        },
+    );
+    table
+}
+
+#[test]
+fn simple_table() {
+    let worksheets = vec!["Sheet One".to_string(), "Second Sheet".to_string()];
+
+    // This is a table A1:F3, the column F has a formula
+    let column_names = ["Jan", "Feb", "Mar", "Apr", "Dec", "Year"];
+    let row_count = 3;
+    let tables = create_test_table("tblIncome", &column_names, "A1", row_count);
+
+    let mut parser = new_parser(worksheets, vec![], tables);
+    // Reference cell is 'Sheet One'!F2
+    let cell_reference = CellReferenceRC {
+        sheet: "Sheet One".to_string(),
+        row: 2,
+        column: 6,
+    };
+
+    let formula = "SUM(tblIncome[[#This Row],[Jan]:[Dec]])";
+    let t = parser.parse(formula, &cell_reference);
+    assert_eq!(
+        to_english_localized_string(&t, &cell_reference),
+        "SUM($A$2:$E$2)"
+    );
+
+    // Cell A3
+    let cell_reference = CellReferenceRC {
+        sheet: "Sheet One".to_string(),
+        row: 4,
+        column: 1,
+    };
+    let formula = "SUBTOTAL(109, tblIncome[Jan])";
+    let t = parser.parse(formula, &cell_reference);
+    assert_eq!(
+        to_english_localized_string(&t, &cell_reference),
+        "SUBTOTAL(109,$A$2:$A$3)"
+    );
+
+    // Cell A3 in 'Second Sheet'
+    let cell_reference = CellReferenceRC {
+        sheet: "Second Sheet".to_string(),
+        row: 4,
+        column: 1,
+    };
+    let formula = "SUBTOTAL(109, tblIncome[Jan])";
+    let t = parser.parse(formula, &cell_reference);
+    assert_eq!(
+        to_english_localized_string(&t, &cell_reference),
+        "SUBTOTAL(109,'Sheet One'!$A$2:$A$3)"
+    );
+}
+
+#[test]
+fn two_item_specifiers() {
+    let worksheets = vec!["Sheet One".to_string()];
+
+    // Table A1:C5: a header row, three data rows and a totals row
+    let column_names = ["Item", "Amount", "Double"];
+    let mut tables = create_test_table("Table1", &column_names, "A1", 5);
+    tables.get_mut("Table1").unwrap().totals_row_count = 1;
+
+    let mut parser = new_parser(worksheets, vec![], tables);
+    // Reference cell is 'Sheet One'!F1
+    let cell_reference = CellReferenceRC {
+        sheet: "Sheet One".to_string(),
+        row: 1,
+        column: 6,
+    };
+
+    let formula = "SUM(Table1[[#Headers],[#Data],[Amount]])";
+    let t = parser.parse(formula, &cell_reference);
+    assert_eq!(
+        to_english_localized_string(&t, &cell_reference),
+        "SUM($B$1:$B$4)"
+    );
+
+    let formula = "SUM(Table1[[#Data],[#Totals],[Amount]])";
+    let t = parser.parse(formula, &cell_reference);
+    assert_eq!(
+        to_english_localized_string(&t, &cell_reference),
+        "SUM($B$2:$B$5)"
+    );
+
+    let formula = "COUNTA(Table1[[#Headers],[#Data],[Item]:[Amount]])";
+    let t = parser.parse(formula, &cell_reference);
+    assert_eq!(
+        to_english_localized_string(&t, &cell_reference),
+        "COUNTA($A$1:$B$4)"
+    );
+}
+
+#[test]
+fn data_and_totals_without_totals_row() {
+    let worksheets = vec!["Sheet One".to_string()];
+
+    // Table A1:C4: a header row and three data rows
+    let column_names = ["Item", "Amount", "Double"];
+    let tables = create_test_table("Table1", &column_names, "A1", 4);
+
+    let mut parser = new_parser(worksheets, vec![], tables);
+    let cell_reference = CellReferenceRC {
+        sheet: "Sheet One".to_string(),
+        row: 1,
+        column: 6,
+    };
+
+    let formula = "SUM(Table1[[#Data],[#Totals],[Amount]])";
+    let t = parser.parse(formula, &cell_reference);
+    assert_eq!(
+        to_english_localized_string(&t, &cell_reference),
+        "SUM($B$2:$B$4)"
+    );
+}
+
+#[test]
+fn structured_reference_without_table_name() {
+    let worksheets = vec!["Sheet One".to_string()];
+
+    // Table1 on A1:C5: a header row, three data rows and a totals row
+    let column_names = ["Item", "Amount", "Double"];
+    let mut tables = create_test_table("Table1", &column_names, "A1", 5);
+    tables.get_mut("Table1").unwrap().totals_row_count = 1;
+    let mut parser = new_parser(worksheets, vec![], tables);
+
+    let b5 = CellReferenceRC {
+        sheet: "Sheet One".to_string(),
+        row: 5,
+        column: 2,
+    };
+    let t = parser.parse("SUBTOTAL(109,[Amount])", &b5);
+    assert_eq!(
+        to_english_localized_string(&t, &b5),
+        "SUBTOTAL(109,$B$2:$B$4)"
+    );
+
+    let c2 = CellReferenceRC {
+        sheet: "Sheet One".to_string(),
+        row: 2,
+        column: 3,
+    };
+    let t = parser.parse("[[#This Row],[Amount]]*2", &c2);
+    assert_eq!(to_english_localized_string(&t, &c2), "$B$2*2");
+    let t = parser.parse("SUM([Amount])", &c2);
+    assert_eq!(to_english_localized_string(&t, &c2), "SUM($B$2:$B$4)");
+
+    let f1 = CellReferenceRC {
+        sheet: "Sheet One".to_string(),
+        row: 1,
+        column: 6,
+    };
+    assert!(matches!(
+        parser.parse("SUM([Amount])", &f1),
+        Node::ParseErrorKind(_)
+    ));
+}

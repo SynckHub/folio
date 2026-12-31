@@ -1,0 +1,8 @@
+Document 0..23
+  Bom 0..3 "\u{feff}"
+  Paragraph 3..17
+    Text 3..15 "Title: Café"
+    Markup 15..17 "\r\n"
+  Paragraph 17..23
+    Text 17..21 "Body"
+    Markup 21..23 "\r\n"

@@ -1,0 +1,58 @@
+Document 0..244
+  Paragraph 0..74
+    Text 0..7 "Pay by "
+    Styled 7..27
+      Markup 7..8 "["
+      Text 8..15 "30 June"
+      Attributes 15..27
+        Markup 15..23 "]{color="
+        Color(Some(red)) 23..26 "red"
+        Markup 26..27 "}"
+    Text 27..32 ", or "
+    Styled 32..72
+      Markup 32..33 "["
+      Bold 33..42
+        Markup 33..35 "**"
+        Text 35..40 "write"
+        Markup 40..42 "**"
+      Text 42..48 " to us"
+      Attributes 48..72
+        Markup 48..56 "]{color="
+        Color(Some(#0055aa)) 56..63 "#0055AA"
+        Markup 63..69 " size="
+        Size(14) 69..71 "14"
+        Markup 71..72 "}"
+    Text 72..73 "."
+    Markup 73..74 "\n"
+  Paragraph 74..125
+    Text 74..76 "A "
+    Styled 76..112
+      Markup 76..77 "["
+      Text 77..97 "date [day and month]"
+      Attributes 97..112
+        Markup 97..104 "]{font="
+        Font(Georgia) 104..111 "Georgia"
+        Markup 111..112 "}"
+    Text 112..124 " to fill in."
+    Markup 124..125 "\n"
+  Paragraph 125..197
+    Styled 125..143
+      Markup 125..126 "["
+      Text 126..130 "This"
+      Attributes 130..143
+        Markup 130..132 "]{"
+        Unknown 132..142 "colour=red"
+        Markup 142..143 "}"
+    Text 143..196 " says nothing, and [this] {color=red} is not a piece."
+    Markup 196..197 "\n"
+  Paragraph 197..244
+    Text 197..215 "This is a case of "
+    Styled 215..242
+      Markup 215..216 "["
+      Text 216..228 "fuerza mayor"
+      Attributes 228..242
+        Markup 228..239 "]{language="
+        Language(es) 239..241 "es"
+        Markup 241..242 "}"
+    Text 242..243 "."
+    Markup 243..244 "\n"

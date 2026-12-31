@@ -1,0 +1,60 @@
+Document 0..140
+  Table 0..140
+    HeaderRow 0..51
+      Markup 0..1 "|"
+      HeaderCell 1..8
+        Markup 1..3 "= "
+        Text 3..7 "Item"
+        Markup 7..8 " "
+      Markup 8..9 "|"
+      HeaderCell 9..30
+        Markup 9..11 "= "
+        Text 11..15 "2026"
+        Attributes 15..29
+          Markup 15..23 " {align="
+          Alignment(Some(Right)) 23..28 "right"
+          Markup 28..29 "}"
+        Markup 29..30 " "
+      Markup 30..31 "|"
+      Attributes 31..50
+        Markup 31..38 " {fill="
+        Fill(Some(accent-dark)) 38..49 "accent-dark"
+        Markup 49..50 "}"
+      Markup 50..51 "\n"
+    Row 51..82
+      Markup 51..52 "|"
+      Cell 52..62
+        Markup 52..53 " "
+        Text 53..61 "Net debt"
+        Markup 61..62 " "
+      Markup 62..63 "|"
+      Cell 63..80
+        Markup 63..64 " "
+        Text 64..67 "640"
+        Attributes 67..79
+          Markup 67..75 " {color="
+          Color(Some(red)) 75..78 "red"
+          Markup 78..79 "}"
+        Markup 79..80 " "
+      Markup 80..82 "|\n"
+    Row 82..140
+      Markup 82..83 "|"
+      Cell 83..90
+        Markup 83..84 " "
+        Text 84..89 "Total"
+        Markup 89..90 " "
+      Markup 90..91 "|"
+      Cell 91..98
+        Markup 91..92 " "
+        Text 92..97 "1,240"
+        Markup 97..98 " "
+      Markup 98..99 "|"
+      Attributes 99..139
+        Markup 99..105 " {top="
+        Border(Top, Some(thin)) 105..109 "thin"
+        Markup 109..117 " bottom="
+        Border(Bottom, Some(double)) 117..123 "double"
+        Markup 123..129 " fill="
+        Fill(Some(accent-10)) 129..138 "accent-10"
+        Markup 138..139 "}"
+      Markup 139..140 "\n"

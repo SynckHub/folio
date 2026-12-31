@@ -1,0 +1,24 @@
+Document 0..71
+  Paragraph 0..41
+    Text 0..17 "By: ________ and "
+    Underline 17..25
+      Markup 17..19 "__"
+      Text 19..23 "real"
+      Markup 23..25 "__"
+    Text 25..30 " ___ "
+    Underline 30..40
+      Markup 30..32 "__"
+      Text 32..38 "a____b"
+      Markup 38..40 "__"
+    Markup 40..41 "\n"
+  Blank 41..42 "\n"
+  Table 42..71
+    Row 42..71
+      Markup 42..43 "|"
+      Cell 43..69
+        Markup 43..44 " "
+        Text 44..56 "By: ________"
+        LineBreak 56..59 " \\ "
+        Text 59..68 "Date: ___"
+        Markup 68..69 " "
+      Markup 69..71 "|\n"

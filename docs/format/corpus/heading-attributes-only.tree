@@ -1,0 +1,17 @@
+Document 0..28
+  Heading(1) 0..11
+    Markup 0..2 "# "
+    Attributes 2..10
+      Markup 2..4 "{#"
+      Label 4..9 "empty"
+      Markup 9..10 "}"
+    Markup 10..11 "\n"
+  Heading(1) 11..28
+    Markup 11..13 "# "
+    AutomaticNumber 13..15 "#."
+    Markup 15..16 " "
+    Attributes 16..27
+      Markup 16..18 "{#"
+      Label 18..26 "numbered"
+      Markup 26..27 "}"
+    Markup 27..28 "\n"

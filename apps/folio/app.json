@@ -1,0 +1,14 @@
+{
+  "package": "folio",
+  "name": "Folio",
+  "full-name": "SynckHub Folio",
+  "identifier": "com.synckhub.folio",
+  "site": "https://github.com/synckhub/folio",
+  "installer": "SynckHub-Folio",
+  "command": { "package": "folio-cli", "name": "folio" },
+  "file-icon": "Folio File",
+  "licences": {
+    "Hyphenation patterns": "../../vendor/hypher/NOTICE",
+    "Fonts": "../../assets/fonts"
+  }
+}

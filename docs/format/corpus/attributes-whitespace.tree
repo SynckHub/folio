@@ -1,0 +1,18 @@
+Document 0..61
+  Paragraph 0..24
+    Text 0..3 "One"
+    Attributes 3..23
+      Markup 3..7 " {\t#"
+      Label 7..8 "x"
+      Markup 8..15 "\talign="
+      Alignment(Some(Center)) 15..21 "center"
+      Markup 21..23 " }"
+    Markup 23..24 "\n"
+  Blank 24..25 "\n"
+  Paragraph 25..41
+    Text 25..40 "Two\t{#ordinary}"
+    Markup 40..41 "\n"
+  Blank 41..42 "\n"
+  Paragraph 42..61
+    Text 42..60 "Three {#ordinary} "
+    Markup 60..61 "\n"

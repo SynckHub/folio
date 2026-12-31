@@ -1,0 +1,32 @@
+Document 0..151
+  Clause 0..151
+    AutomaticNumber 0..2 "#."
+    Markup 2..3 " "
+    Text 3..14 "Definitions"
+    Markup 14..15 "\n"
+    Clause 15..77
+      Markup 15..18 "   "
+      AutomaticNumber 18..20 "#."
+      Markup 20..21 " "
+      Bold 21..37
+        Markup 21..23 "**"
+        Text 23..35 "\"Completion\""
+        Markup 35..37 "**"
+      Text 37..76 " means the transfer of the Sale Shares."
+      Markup 76..77 "\n"
+    Clause 77..151
+      Markup 77..80 "   "
+      AutomaticNumber 80..82 "#."
+      Markup 82..83 " "
+      Text 83..86 "“"
+      Bold 86..101
+        Markup 86..88 "**"
+        Text 88..99 "Sale Shares"
+        Markup 99..101 "**"
+      Text 101..127 "” means all shares, and "
+      Bold 127..136
+        Markup 127..129 "**"
+        Text 129..134 "Price"
+        Markup 134..136 "**"
+      Text 136..150 " is only bold."
+      Markup 150..151 "\n"

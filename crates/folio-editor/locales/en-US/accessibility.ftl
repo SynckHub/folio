@@ -1,0 +1,13 @@
+ax-label = Label { $value }
+ax-start = Start value { $value }
+ax-source = From { $value }
+ax-field = Field { $value }
+ax-formula = Formula { $value }
+ax-alt = Picture description { $value }
+ax-code-language = Code language { $value }
+ax-automatic-number = Automatic clause number
+ax-literal-number = Typed clause number { $value }
+ax-reference = Reference target { $value }
+ax-footnote = Footnote { $value }
+ax-misspelled = Misspelled word { $value }
+ax-spelling-suggestions = Spelling suggestions include { $value }

@@ -1,0 +1,19 @@
+{
+  "client": "Alder Basin Ltd",
+  "review_days": {
+    "type": "number",
+    "from": "Steps!B3",
+    "value": "4"
+  },
+  "training_days": {
+    "type": "number",
+    "from": "Steps!B4",
+    "value": "2"
+  },
+  "day_rate": {
+    "type": "money",
+    "currency": "GBP",
+    "from": "Offer!Rate",
+    "value": "850.00"
+  }
+}

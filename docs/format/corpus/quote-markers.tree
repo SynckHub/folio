@@ -1,0 +1,15 @@
+Document 0..47
+  Paragraph 0..20
+    Text 0..19 ">> Combined markers"
+    Markup 19..20 "\n"
+  Paragraph 20..22
+    Text 20..21 ">"
+    Markup 21..22 "\n"
+  Paragraph 22..28
+    Text 22..27 ">\tTab"
+    Markup 27..28 "\n"
+  Quote 28..47
+    Paragraph 28..47
+      Markup 28..30 "> "
+      Text 30..46 "> literal marker"
+      Markup 46..47 "\n"

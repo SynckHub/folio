@@ -1,0 +1,13 @@
+Slide
+  Title
+    "Six buyers could pay more"
+  Window("Buyers")
+  Speaker
+    "Start with **Alder**, which has raised its offer twice."
+    "- Do not name the price yet"
+Outside "\n"
+Slide hidden
+  Title
+    "If they ask about Beech"
+  Text
+    "Its bank has not agreed."

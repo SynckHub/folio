@@ -1,0 +1,36 @@
+Document 0..206
+  Paragraph 0..56
+    Text 0..7 "Ann Lee"
+    Attributes 7..55
+      Markup 7..14 " {size="
+      Size(20) 14..16 "20"
+      Markup 16..22 " caps="
+      SmallCaps 22..27 "small"
+      Markup 27..35 " bottom="
+      Border(Bottom, Some(thin grey)) 35..46 "\"thin grey\""
+      Markup 46..53 " below="
+      Below(6) 53..54 "6"
+      Markup 54..55 "}"
+    Markup 55..56 "\n"
+  Paragraph 56..115
+    Bold 56..83
+      Markup 56..58 "**"
+      Text 58..81 "Alder Basin Instruments"
+      Markup 81..83 "**"
+    Text 83..96 "\t2021 to 2026"
+    Attributes 96..114
+      Markup 96..103 " {tabs="
+      Tabs 103..113 "\"16 right\""
+      Markup 113..114 "}"
+    Markup 114..115 "\n"
+  Paragraph 115..206
+    Text 115..160 "Signed on the date at the top of this letter."
+    Attributes 160..205
+      Markup 160..167 " {fill="
+      Fill(Some(#eef3f8)) 167..174 "#eef3f8"
+      Markup 174..182 " border="
+      Border(All, Some(thin accent)) 182..195 "\"thin accent\""
+      Markup 195..203 " indent="
+      Indent(1, 0) 203..204 "1"
+      Markup 204..205 "}"
+    Markup 205..206 "\n"

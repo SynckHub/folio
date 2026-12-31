@@ -1,0 +1,8 @@
+Document 0..28
+  Paragraph 0..28
+    Text 0..19 "*\u{a0}not italic* and "
+    Italic 19..27
+      Markup 19..20 "*"
+      Text 20..26 "東京"
+      Markup 26..27 "*"
+    Markup 27..28 "\n"

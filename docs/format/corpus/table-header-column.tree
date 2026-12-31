@@ -1,0 +1,30 @@
+Document 0..50
+  Table 0..50
+    Row 0..17
+      Markup 0..1 "|"
+      HeaderCell 1..9
+        Markup 1..3 "= "
+        Text 3..8 "First"
+        Markup 8..9 " "
+      Markup 9..10 "|"
+      Cell 10..15
+        Markup 10..11 " "
+        Text 11..14 "one"
+        Markup 14..15 " "
+      Markup 15..17 "|\n"
+    Row 17..50
+      Markup 17..18 "|"
+      HeaderCell 18..42
+        Markup 18..20 "= "
+        Text 20..26 "Second"
+        Attributes 26..41
+          Markup 26..34 " {align="
+          Alignment(Some(Center)) 34..40 "center"
+          Markup 40..41 "}"
+        Markup 41..42 " "
+      Markup 42..43 "|"
+      Cell 43..48
+        Markup 43..44 " "
+        Text 44..47 "two"
+        Markup 47..48 " "
+      Markup 48..50 "|\n"

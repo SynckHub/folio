@@ -1,0 +1,27 @@
+Text before the slides.
+
+::: slide
+
+  # Spaces before a title
+
+  - A bullet
+      - A deeper one
+   One that goes less far
+	[row]
+		[text]
+
+		  First
+
+		    Two more spaces
+
+		[line]
+   [number]
+ | a | b |
+ | c | d |
+
+ | another table |
+
+::: 
+::: slide {section}
+## Not a subtitle, there is no title
+:::

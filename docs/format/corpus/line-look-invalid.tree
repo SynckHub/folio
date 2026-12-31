@@ -1,0 +1,64 @@
+Document 0..247
+  Paragraph 0..109
+    Text 0..9 "Not known"
+    Attributes 9..108
+      Markup 9..11 " {"
+      Unknown 11..19 "above=-1"
+      Markup 19..20 " "
+      Unknown 20..30 "below=9.19"
+      Markup 30..31 " "
+      Unknown 31..43 "indent=1.275"
+      Markup 43..44 " "
+      Unknown 44..53 "below=300"
+      Markup 53..54 " "
+      Unknown 54..68 "line-spacing=9"
+      Markup 68..69 " "
+      Unknown 69..77 "indent=x"
+      Markup 77..78 " "
+      Unknown 78..89 "weight=bold"
+      Markup 89..90 " "
+      Unknown 90..98 "bold=yes"
+      Markup 98..99 " "
+      Unknown 99..107 "caps=all"
+      Markup 107..108 "}"
+    Markup 108..109 "\n"
+  Paragraph 109..136
+    Text 109..114 "Twice"
+    Attributes 114..135
+      Markup 114..116 " {"
+      Unknown 116..124 "fill=red"
+      Markup 124..130 " fill="
+      Fill(Some(blue)) 130..134 "blue"
+      Markup 134..135 "}"
+    Markup 135..136 "\n"
+  Paragraph 136..193
+    Styled 136..154
+      Markup 136..137 "["
+      Text 137..144 "a piece"
+      Attributes 144..154
+        Markup 144..146 "]{"
+        Unknown 146..153 "above=2"
+        Markup 153..154 "}"
+    Text 154..159 " and "
+    Styled 159..192
+      Markup 159..160 "["
+      Text 160..167 "another"
+      Attributes 167..192
+        Markup 167..174 "]{fill="
+        Fill(Some(#ffdd57)) 174..180 "yellow"
+        Markup 180..186 " caps="
+        SmallCaps 186..191 "small"
+        Markup 191..192 "}"
+    Markup 192..193 "\n"
+  Paragraph 193..217
+    Text 193..200 "No tabs"
+    Attributes 200..216
+      Markup 200..202 " {"
+      Unknown 202..215 "tabs=\"4 left\""
+      Markup 215..216 "}"
+    Markup 216..217 "\n"
+  Quote 217..247
+    Paragraph 217..247
+      Markup 217..219 "> "
+      Text 219..246 "A quote has none {fill=red}"
+      Markup 246..247 "\n"

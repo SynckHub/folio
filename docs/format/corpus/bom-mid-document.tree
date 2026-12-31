@@ -1,0 +1,7 @@
+Document 0..13
+  Paragraph 0..5
+    Text 0..4 "Text"
+    Markup 4..5 "\n"
+  Paragraph 5..13
+    Text 5..12 "\u{feff}more"
+    Markup 12..13 "\n"

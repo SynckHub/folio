@@ -1,0 +1,41 @@
+Document 0..136
+  Box 0..44
+    Markup 0..7 "::: box"
+    Attributes 7..43
+      Markup 7..9 " {"
+      Look 9..21 "fill=#fff4e3"
+      Markup 21..22 " "
+      Look 22..31 "corner=10"
+      Markup 31..32 " "
+      Look 32..42 "padding=14"
+      Markup 42..43 "}"
+    Markup 43..44 "\n"
+  Paragraph 44..64
+    Bold 44..63
+      Markup 44..46 "**"
+      Text 46..61 "Before you sign"
+      Markup 61..63 "**"
+    Markup 63..64 "\n"
+  Bullet 64..87
+    Markup 64..66 "- "
+    Text 66..75 "Read the "
+    Italic 75..85
+      Markup 75..76 "*"
+      Text 76..84 "schedule"
+      Markup 84..85 "*"
+    Text 85..86 "."
+    Markup 86..87 "\n"
+  Bullet 87..117
+    Markup 87..89 "- "
+    Text 89..99 "Check the "
+    Field 99..115
+      Markup 99..101 "{{"
+      FieldName 101..113 "closing_date"
+      Markup 113..115 "}}"
+    Text 115..116 "."
+    Markup 116..117 "\n"
+  BlockEnd 117..121
+    Markup 117..121 ":::\n"
+  Paragraph 121..136
+    Text 121..135 "Dear Ms Smith,"
+    Markup 135..136 "\n"

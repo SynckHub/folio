@@ -1,0 +1,28 @@
+Document 0..62
+  Paragraph 0..37
+    Text 0..4 "See "
+    CrossReference 4..19
+      Markup 4..5 "["
+      LinkText 5..8
+        Text 5..8 "4.2"
+      Markup 8..10 "]("
+      Target 10..18 "#payment"
+      Markup 18..19 ")"
+    Text 19..23 " or "
+    CrossReference 23..35
+      Markup 23..24 "["
+      Markup 24..26 "]("
+      Target 26..34 "#payment"
+      Markup 34..35 ")"
+    Text 35..36 "."
+    Markup 36..37 "\n"
+  Heading(1) 37..62
+    Markup 37..39 "# "
+    LiteralNumber 39..42 "4.2"
+    Text 42..43 " "
+    Text 43..50 "Payment"
+    Attributes 50..61
+      Markup 50..53 " {#"
+      Label 53..60 "payment"
+      Markup 60..61 "}"
+    Markup 61..62 "\n"

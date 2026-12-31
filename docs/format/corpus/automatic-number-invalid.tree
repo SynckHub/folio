@@ -1,0 +1,7 @@
+Document 0..16
+  Paragraph 0..7
+    Text 0..6 "#.\tTab"
+    Markup 6..7 "\n"
+  Paragraph 7..16
+    Text 7..15 "#.. more"
+    Markup 15..16 "\n"

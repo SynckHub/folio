@@ -1,0 +1,50 @@
+Document 0..45
+  Table 0..45
+    HeaderRow 0..15
+      Markup 0..1 "|"
+      HeaderCell 1..5
+        Markup 1..3 "= "
+        Text 3..4 "A"
+        Markup 4..5 " "
+      Markup 5..6 "|"
+      HeaderCell 6..8
+        Markup 6..8 "= "
+      Markup 8..9 "|"
+      HeaderCell 9..13
+        Markup 9..11 "= "
+        Text 11..12 "C"
+        Markup 12..13 " "
+      Markup 13..15 "|\n"
+    Row 15..24
+      Markup 15..16 "|"
+      Cell 16..22
+        Markup 16..17 " "
+        Text 17..21 "only"
+        Markup 21..22 " "
+      Markup 22..24 "|\n"
+    Row 24..42
+      Markup 24..25 "|"
+      Cell 25..28
+        Markup 25..26 " "
+        Text 26..27 "1"
+        Markup 27..28 " "
+      Markup 28..29 "|"
+      Cell 29..32
+        Markup 29..30 " "
+        Text 30..31 "2"
+        Markup 31..32 " "
+      Markup 32..33 "|"
+      Cell 33..36
+        Markup 33..34 " "
+        Text 34..35 "3"
+        Markup 35..36 " "
+      Markup 36..37 "|"
+      Cell 37..40
+        Markup 37..38 " "
+        Text 38..39 "4"
+        Markup 39..40 " "
+      Markup 40..42 "|\n"
+    Row 42..45
+      Markup 42..43 "|"
+      Cell 43..43 ""
+      Markup 43..45 "|\n"

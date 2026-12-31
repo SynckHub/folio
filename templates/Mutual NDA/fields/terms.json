@@ -1,0 +1,14 @@
+{
+  "date": {
+    "type": "date"
+  },
+  "purpose": "",
+  "disclosure_months": {
+    "type": "number"
+  },
+  "confidentiality_years": {
+    "type": "number"
+  },
+  "law": "",
+  "courts": ""
+}

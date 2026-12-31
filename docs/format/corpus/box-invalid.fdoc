@@ -1,0 +1,8 @@
+:::box
+::: boxes
+::: box of tools
+::: box{fill=red}
+::: box {this}
+::: box {fill=cloud corner=x padding=1,2,3 width=40% #label border=double}
+:::
+\::: box

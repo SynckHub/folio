@@ -1,0 +1,91 @@
+A presentation is plain text in Folio's own format, one file (`.fslides`) in the folio. This page is all there is: Markdown, HTML and codes that are not here show as they stand.
+
+EXAMPLE
+
+::: look {font=Arial accent=#1f4e79 footer="Project Alder" stamp="Preliminary draft"}
+:::
+
+::: slide {cover}
+# Project Alder
+Board meeting, 14 January 2027
+:::
+
+::: slide
+# Six buyers could pay more than £4.2m
+## Three of them have bought a company of this size before
+[row]
+  [column] {width=40%}
+    - All consents are in
+    - Escrow is agreed at 10%
+
+    [number]
+      £4.2m
+      paid to the sellers in five stages
+  [table] {title="Potential buyers"}
+    |= Buyer |= Offer {align=right} |
+    | Alder | £4.6m |
+    | Beech | £4.3m |
+    | **Total** | **£8.9m** | {fill=accent-10 top=thin}
+[source]
+  Management accounts, December 2026
+[speaker]
+  Start with **Alder**, which has raised its offer twice.
+:::
+
+::: slide
+# The sale takes three steps
+[row] {height=30%}
+  [text] {shape=pentagon fill=accent align=center vertical=middle}
+    Sign the letter
+  [text] {shape=chevron fill=accent align=center vertical=middle}
+    Pay the price
+  [text] {shape=chevron fill=accent align=center vertical=middle}
+    Transfer the shares
+[text] {shape=rounded fill=accent-20 name=letter at=1,5.5 box=4x1.5 align=center vertical=middle}
+  The letter binds no one
+[text] {shape=rounded fill=accent-20 name=deed at=11,5.5 box=4x1.5 align=center vertical=middle}
+  The agreement does
+[line] {at=letter.right to=deed.left border="medium accent" arrow}
+:::
+
+SLIDES
+- "::: slide" starts a slide and a line with only ":::" ends it. The order in the text is the order of the slides. "::: look {...}" with its own ":::" stands once, before the first slide, and can be left out.
+- The look has paper (16:9, 4:3, A4, Letter), font, size (of the text, 14 without it), accent and color (the main colour and the one of the text), line-spacing, paragraph-spacing, footer, stamp, logo=assets/logo.png and numbers=no.
+- A slide can have {cover}, {section} for one that divides the presentation, {hidden} and {fill=...}.
+
+THINGS
+- A slide holds things. Most start with a head, a line with a kind in brackets, and what belongs to a thing stands below its head with two spaces more. The spaces are the outline, so they matter.
+- [title], [subtitle], [text], [number] (a big first line, small ones after it), [source] (at the foot) and [speaker] (what the one who presents says; nobody else sees it) hold text. [table] holds rows. [row] puts things side by side, [column] one below the other. [line] is a thin line.
+- These need no head: "# Title" as the first line of the slide, "## Subtitle" as the line right after it, a text, and rows that start with "|". A blank line ends a text without a head, so one with a blank line in it needs [text].
+- ![what it shows](assets/photo.jpg) on a line is a picture. Only a person can add the file.
+- The words between { and } stand after the head and one space: [text] {fill=accent-20}. A thing without a head that needs some gets its head: [text] {at=1,5}, and the text below it.
+- A text has no tables, pictures, page breaks or contents in it: put them beside it or below it, as things of their own.
+- A blank to fill in, such as [date], is only text, in a line or by itself. One that is the name of a kind takes a backslash: \[number].
+
+TEXT AND TABLES
+- A line is a line. "- " is a bullet, two spaces more for one under it. **bold**, *italic*, __underline__, ==highlighted==, x^2^, and [some words]{color=red}. [algunas palabras]{language=es}, or {language=es} at the end of a line, is for text in another language than the folio, for its spelling, and language=none for names and codes that nobody should check. A field of the folio is {{buyer.name}}. A footnote is [footnote: Without VAT.] in its sentence.
+- A row of a table is a line that starts with "|", with no line of dashes. "|=" starts a heading cell. {align=right} or {width=20%} at the end of a heading cell is for its column. What is said of a cell stands after its words, "| High {fill=orange} |", and what is said of a row after its last "|", "| Total | 9 | {top=thin}".
+
+HOW THINGS LOOK
+- fill, color, size (in points), align (left, center, right, justify), vertical (top, middle, bottom), border, title (a strip with a text above the thing), transparency=40%, and for a text margin, line-spacing=1.2, paragraph-spacing (in points) and shape. A row or a column gives its color, size and align to all that is in it that says nothing else.
+- The colours are accent, its tones accent-dark, accent-60, accent-40, accent-20 and accent-10, black, white, red, orange, yellow, green, blue, purple, grey, and codes such as #c00000. A border is thin, medium, thick or a number of points, then dashed or dotted, then a colour: border="2 dashed accent".
+- Text gets black or white by itself, as can be read on the fill behind it. Do not write color=white or color=black with a fill.
+- fill=accent fade=accent-20 lets the fill go into another colour downwards. fade="white right" goes to the right; the others are down-right, down-left and out, from the middle. A slide can have it too.
+- Shapes: rectangle, rounded, oval, triangle, diamond, hexagon, pentagon, chevron, arrow, arrow-left, arrow-up, arrow-down, arrow-both, right-triangle, parallelogram, trapezoid, octagon, plus, star, callout, brace-left, brace-right, bracket-left, bracket-right. A shape can hold words or none.
+
+WHERE THINGS GO
+- Without a place, things go one below the other and fill the slide by themselves. This is nearly always right. width=40% is the part of a row that a thing has, height=30% its part of a column or of the slide.
+- at=2,1 puts a thing somewhere, from the top left corner of the slide, and box=6x3 says how wide and high it is. Both are in squares: a slide is 16 wide, and one of 16:9 is 9 high. layer=1 is further in front, layer=-1 behind. turn=90 turns it to the right, flip=horizontal (or vertical, both) mirrors a shape or a picture, and shadow puts a soft shadow below it.
+- [line] {at=7,6 to=10,4.5 arrow} goes from one place to another. With name=letter on a thing, a line can hold on to it: at=letter.right, or top, bottom, left.
+- [note], [circle] and [frame] lie on a table or a picture: they stand below it with two spaces more, and need at=x,y, measured from its corner.
+
+WHAT MOVES
+- Only when somebody asks for it. enter, emphasis, move and exit on a thing say what it does while somebody presents: enter="1 fade" comes with the first click, "2 fly left" with the second, "0 fade" with the slide, "1.1 fade" by itself after what has the turn 1. enter="1 fade one-by-one" brings each paragraph with a click of its own. emphasis="2 pulse", exit="3 fade", move="2 4,0" (four squares to the right).
+- transition=fade on a slide says how it follows the one before it, and on the look it is for all. push, wipe and morph are others. Morph moves what both slides have to its new place: give it the same name on both.
+
+HOW TO WORK
+- One message for each slide, as a sentence in its title. The text never gets smaller by itself: `check` says what does not fit, what covers something else, and what goes over the edge. Do it after each slide that you write, and correct what it says.
+- What is on a slide stands at its top. Where there is little, let it fill the slide: a row with {height=70%}, its texts with vertical=middle and a larger size, or a fill behind them.
+- Prefer rows, columns and tables to places of your own. Leave the attributes that are there.
+- [window Payments] shows a part of a sheet of the same folio, always as the sheet is now: a section by its name, or some cells, [window Terms!A1:C8]. Use it for every number that a sheet has, and never type those again. For one number within a sentence make a field that comes from the sheet, {"field": "spend.total", "from": "Terms!Price"}, and write {{spend.total}}; with "type": "text" it says exactly what the cell shows, such as £94,691. columns="Buyer, Price" picks columns. show=column makes a chart of it, or stacked, shares, bar, stacked-bar, shares-bar, line, area, stacked-area, pie, doughnut, scatter, waterfall, timeline (a bar or a point for each record with dates), number (one number, large, with the second one small below it); show=table makes a table. A chart can also say, on the window and not in the sheet, legend=bottom, numbers, y-range=0,100, y="EUR m", and a line below it, two spaces in, how one series looks: [series Terms!C1:C8] {show=line axis=right color=orange}. A report with a chart shows the chart.
+- A mark on a window points at what the sheet calls it: on=C4 in a grid, on="Alder[Price]", on="[Price]" or on=Total elsewhere. It stays there when the sheet changes.

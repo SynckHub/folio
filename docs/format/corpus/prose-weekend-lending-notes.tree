@@ -1,0 +1,59 @@
+Document 0..617
+  Heading(1) 0..34
+    Markup 0..2 "# "
+    Text 2..33 "Weekend equipment lending notes"
+    Markup 33..34 "\n"
+  Blank 34..35 "\n"
+  Paragraph 35..178
+    Text 35..177 "The library can lend three equipment kits on Saturdays using the existing pickup desk. Two staff members already overlap from 10 a.m. to noon."
+    Markup 177..178 "\n"
+  Blank 178..179 "\n"
+  Heading(2) 179..193
+    Markup 179..182 "## "
+    Text 182..192 "Conditions"
+    Markup 192..193 "\n"
+  Blank 193..194 "\n"
+  Bullet 194..257
+    Markup 194..196 "- "
+    Text 196..256 "Inspect every returned kit before making it available again."
+    Markup 256..257 "\n"
+  Bullet 257..298
+    Markup 257..259 "- "
+    Text 259..297 "Keep one spare power cord at the desk."
+    Markup 297..298 "\n"
+  Bullet 298..349
+    Markup 298..300 "- "
+    Text 300..348 "Review the staffing impact after four Saturdays."
+    Markup 348..349 "\n"
+  Blank 349..350 "\n"
+  Paragraph 350..449
+    Text 350..354 "The "
+    Link 354..414
+      Markup 354..355 "["
+      LinkText 355..369
+        Text 355..369 "loan checklist"
+      Markup 369..371 "]("
+      Target 371..413 "https://example.org/library/loan-checklist"
+      Markup 413..414 ")"
+    Text 414..448 " covers inspection and escalation."
+    Markup 448..449 "\n"
+  Blank 449..450 "\n"
+  Heading(2) 450..462
+    Markup 450..453 "## "
+    Text 453..461 "Tracking"
+    Markup 461..462 "\n"
+  Blank 462..463 "\n"
+  Paragraph 463..507
+    Text 463..506 "Use this header in the shared checkout log."
+    Markup 506..507 "\n"
+  Blank 507..508 "\n"
+  CodeFence 508..573
+    Markup 508..511 "```"
+    CodeInfo 511..514 "csv"
+    Markup 514..515 "\n"
+    CodeText 515..569 "date,kit_id,pickup_time,return_time,inspection_passed\n"
+    Markup 569..573 "```\n"
+  Blank 573..574 "\n"
+  Paragraph 574..617
+    Text 574..616 "The desk lead reviews the log each Monday."
+    Markup 616..617 "\n"

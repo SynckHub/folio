@@ -1,0 +1,4 @@
+Next line[footnote: ] and no-break space[footnote: ]
+A bare CR[footnote: ] and a break[footnote: \ ]
+Text beside it[footnote: a ]
+| [footnote: \ \ ] | [footnote: \ 　 ] |

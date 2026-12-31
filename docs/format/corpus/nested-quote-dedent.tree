@@ -1,0 +1,19 @@
+Document 0..59
+  Bullet 0..40
+    Markup 0..2 "- "
+    Text 2..8 "Parent"
+    Markup 8..9 "\n"
+    Quote 9..40
+      Paragraph 9..24
+        Markup 9..13 "  > "
+        Text 13..23 "First line"
+        Markup 23..24 "\n"
+      Paragraph 24..40
+        Markup 24..28 "  > "
+        Text 28..39 "Second line"
+        Markup 39..40 "\n"
+  Quote 40..59
+    Paragraph 40..59
+      Markup 40..42 "> "
+      Text 42..58 "Outside the item"
+      Markup 58..59 "\n"

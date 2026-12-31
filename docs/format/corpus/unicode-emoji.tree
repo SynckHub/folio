@@ -1,0 +1,9 @@
+Document 0..38
+  Paragraph 0..38
+    Text 0..18 "🧑🏽\u{200d}⚖\u{fe0f} "
+    Bold 18..28
+      Markup 18..20 "**"
+      Text 20..26 "⚖\u{fe0f}"
+      Markup 26..28 "**"
+    Text 28..37 " 🇪🇺"
+    Markup 37..38 "\n"

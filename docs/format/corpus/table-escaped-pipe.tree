@@ -1,0 +1,41 @@
+Document 0..43
+  Table 0..43
+    HeaderRow 0..20
+      Markup 0..1 "|"
+      HeaderCell 1..8
+        Markup 1..3 "= "
+        Text 3..4 "A"
+        Escape 4..6
+          Markup 4..5 "\\"
+          Text 5..6 "|"
+        Text 6..7 "B"
+        Markup 7..8 " "
+      Markup 8..9 "|"
+      HeaderCell 9..18
+        Markup 9..11 "= "
+        Code 11..17
+          Markup 11..12 "`"
+          CodeText 12..13 "x"
+          Markup 13..14 "\\"
+          CodeText 14..16 "|y"
+          Markup 16..17 "`"
+        Markup 17..18 " "
+      Markup 18..20 "|\n"
+    Row 20..43
+      Markup 20..21 "|"
+      Cell 21..31
+        Markup 21..22 " "
+        Text 22..25 "one"
+        Escape 25..27
+          Markup 25..26 "\\"
+          Text 26..27 "|"
+        Text 27..30 "two"
+        Markup 30..31 " "
+      Markup 31..32 "|"
+      Cell 32..42
+        Markup 32..33 " "
+        Bold 33..42
+          Markup 33..35 "**"
+          Text 35..40 "three"
+          Markup 40..42 "**"
+      Markup 42..43 "\n"

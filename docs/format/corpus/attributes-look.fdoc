@@ -1,0 +1,11 @@
+#. Clause {#fees color=#c00000 align=center}
+- Bullet {size=10.5}
+
+> Quote {color=grey}
+
+Size {size=5}
+Size {size=72.5}
+Size {size=12.25}
+Font {font=Times New Roman}
+Twice {color=red color=blue}
+![Alt](assets/a.png) {color=red}

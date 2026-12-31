@@ -1,0 +1,11 @@
+# Contrato {language=es-ES}
+El precio {align=center language=es-419}
+#. Cláusula {language=sr-latn}
+- [Force majeure]{language=fr color=red} and [Zubr]{language=none}
+
+| Price | [Precio]{language=es} |
+|---|---|
+| One | Two {language=es} |
+
+Wrong {language=spanish}
+Wrong {language=es_ES}

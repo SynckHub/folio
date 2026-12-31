@@ -1,0 +1,67 @@
+# Services Agreement
+
+This agreement takes effect on {{terms.date}} between {{parties.client.name}} (the **“Client”**) and {{parties.provider.name}} (the **“Provider”**).
+
+#. **Definitions**
+   #. **“Statement of Work”** means a document signed by both parties under this agreement that describes the work the Provider will perform. **“Services”** means the work specified in a Statement of Work. **“Deliverables”** means the items identified in a Statement of Work for delivery to the Client.
+   #. **“Confidential Information”** means non-public information one party discloses to the other in connection with this agreement that is marked confidential or reasonably understood to be confidential given its nature and the circumstances of disclosure. It excludes information the recipient can show became public without breach of a duty of confidentiality, was already lawfully known to it without restriction, was received lawfully from a third party entitled to disclose it without restriction, or was developed independently without use of the disclosed information. {#confidential-information}
+   #. **“Background Materials”** means materials, tools and methods owned or developed by a party before or independently of the Services, including improvements of general application. This definition excludes the Client’s Confidential Information from the Provider’s Background Materials.
+
+#. **Services and Statements of Work**
+   #. Each Statement of Work must describe the scope, Deliverables, milestones, acceptance criteria, fees and each party’s responsibilities. This agreement controls in the event of conflict unless the Statement of Work expressly identifies the clause it overrides. An override applies only to that Statement of Work.
+   #. The Client must provide the access, information and decisions specified in the Statement of Work. The Provider must notify the Client promptly if a dependency threatens a milestone. Both parties must sign any change to scope, fees or timing before the Provider implements it.
+   #. The Client must accept a Deliverable or explain in writing how it fails the agreed acceptance criteria within {{terms.review_days}} calendar days of delivery. The Provider must correct any failure against those criteria identified in that review at its own expense and resubmit the Deliverable for review under the same procedure.
+
+#. **Fees and payment**
+   #. The Client must pay the fees set out in [Schedule 1](#fee-schedule) unless the applicable Statement of Work expressly sets different fees. The Provider may charge expenses only if the Client approves them in writing in advance and the Provider supplies receipts. {#fees}
+   #. The Provider may invoice as set out in the applicable fee schedule or Statement of Work. Fees exclude applicable transaction taxes, which the Provider must itemise where it is required to collect them. The Client must pay undisputed amounts within {{fees.payment_days}} calendar days of receiving an invoice. If it disputes an amount, the Client must explain the dispute promptly in writing and pay the undisputed balance on time. {#payment}
+
+#. **Intellectual property**
+   #. Each party keeps ownership of its Background Materials. The Client permits the Provider to use Client materials only as needed to perform the Services.
+   #. On payment in full for a Deliverable, the Provider assigns to the Client the intellectual property rights it owns in work created specifically for that Deliverable, excluding Background Materials and agreed third-party materials. The Provider must obtain the rights needed from its personnel and subcontractors and sign any documents reasonably required to give effect to the assignment.
+   #. The Provider grants the Client a perpetual, worldwide, non-exclusive, royalty-free licence to use, copy and adapt Provider Background Materials incorporated in a paid Deliverable and to permit others to do so on the Client’s behalf, in each case as needed to use the Deliverable. Before incorporating third-party materials, the Provider must identify them and their licence terms and obtain the Client’s written approval.
+
+#. **Confidentiality**
+   #. Each party must use the other party’s Confidential Information, as defined in clause [](#confidential-information), only to perform this agreement or exercise rights under it. It must protect the information with reasonable care and share it only with personnel, subcontractors and professional advisers who need it for those purposes and are bound by confidentiality duties at least as protective as this agreement. Each party is responsible for those recipients’ compliance.
+   #. If law or an authority with jurisdiction requires a party to disclose Confidential Information, the party may disclose it to the extent required. Where legally permitted, it must first notify the other party and reasonably assist with obtaining confidential treatment at that party’s expense.
+   #. On request or when the agreement ends, each party must return or destroy the other party’s Confidential Information. It may keep copies required by law or in routine backups that cannot reasonably be isolated. It must continue to protect retained copies and restrict access to what is needed to meet legal requirements.
+   #. These duties continue for {{terms.confidentiality_years}} years after expiry or termination, and for information that remains a trade secret under applicable law, for as long as it remains a trade secret.
+
+#. **Warranties**
+   #. Each party warrants that it has authority to enter into and perform this agreement.
+   #. The Provider warrants that it will perform the Services with reasonable skill and care and that the Deliverables will materially conform to the applicable Statement of Work when delivered. Each party must comply with the laws applicable to its performance.
+
+#. **Limitation of liability**
+   #. Subject to clause [](#liability-exceptions), neither party is liable to the other for indirect or consequential loss arising out of or relating to this agreement, and each party’s total aggregate liability arising out of or relating to it, whether in contract, tort or otherwise, is limited to {{terms.liability_cap}}.
+   #. These limits do not apply to the Client’s obligation to pay amounts due under clause [](#payment), liability for breach of the confidentiality obligations, fraud or intentional misconduct, or any liability that applicable law prohibits the parties from limiting. {#liability-exceptions}
+
+#. **Term and termination**
+   #. This agreement continues from the effective date until ended under this clause. Either party may terminate this agreement or an affected Statement of Work by written notice if the other party materially breaches it and fails to remedy the breach within {{terms.cure_days}} calendar days after receiving written notice describing the breach and requiring a remedy. Either party may terminate this agreement on {{terms.notice_days}} calendar days’ written notice if no Statement of Work is active.
+   #. Termination of this agreement ends all active Statements of Work. The Provider must stop the affected work and deliver completed Deliverables once paid for. The Client must pay for Services properly performed and approved expenses properly incurred up to termination. The Provider must refund any prepayment for Services it did not perform.
+   #. Accrued rights and obligations, and the provisions on payment, intellectual property, confidentiality, liability and dispute resolution, survive termination to the extent needed to give them effect.
+
+#. **General provisions**
+   #. The Provider acts as an independent contractor and remains responsible for its subcontractors’ work. Neither party may bind the other.
+   #. Each party must send formal notices in writing to the other party’s designated address. The Client’s address is {{parties.client.notice_address}}. The Provider’s address is {{parties.provider.notice_address}}. A party may update its address by notice. Notices take effect on receipt.
+   #. This agreement, its schedule and signed Statements of Work form the entire agreement on the Services. Any amendment must be in writing and signed by both parties. The parties may sign in counterparts, which together form one agreement.
+   #. The law of {{terms.law}} governs this agreement and disputes arising out of or relating to it. The courts of {{terms.courts}} have exclusive jurisdiction.
+
+[page break]
+
+## Signatures
+
+**For {{parties.client.name}}**
+
+Signature: ............................................................
+Name: {{parties.client.signatory.name}}
+Title: {{parties.client.signatory.title}}
+Date: ....................................................................
+
+**For {{parties.provider.name}}**
+
+Signature: ............................................................
+Name: {{parties.provider.signatory.name}}
+Title: {{parties.provider.signatory.title}}
+Date: ....................................................................
+
+[page break]

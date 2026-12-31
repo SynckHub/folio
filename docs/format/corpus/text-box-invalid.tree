@@ -1,0 +1,72 @@
+Document 0..201
+  Paragraph 0..7
+    Text 0..6 "[text]"
+    Markup 6..7 "\n"
+  Paragraph 7..28
+    Text 7..27 "[text] of the notice"
+    Markup 27..28 "\n"
+  Paragraph 28..45
+    Styled 28..44
+      Markup 28..29 "["
+      Text 29..33 "text"
+      Attributes 33..44
+        Markup 33..40 "]{fill="
+        Fill(Some(red)) 40..43 "red"
+        Markup 43..44 "}"
+    Markup 44..45 "\n"
+  Paragraph 45..63
+    Text 45..51 "[text]"
+    Attributes 51..62
+      Markup 51..58 " {fill="
+      Fill(Some(red)) 58..61 "red"
+      Markup 61..62 "}"
+    Markup 62..63 "\n"
+  Paragraph 63..81
+    Markup 63..65 "  "
+    Text 65..80 "Without a place"
+    Markup 80..81 "\n"
+  Paragraph 81..103
+    Text 81..87 "[text]"
+    Attributes 87..102
+      Markup 87..89 " {"
+      Unknown 89..93 "at=1"
+      Markup 93..94 " "
+      Unknown 94..101 "box=2x2"
+      Markup 101..102 "}"
+    Markup 102..103 "\n"
+  TextBox 103..154
+    Markup 103..109 "[text]"
+    Attributes 109..146
+      Markup 109..111 " {"
+      Look 111..117 "at=1,1"
+      Markup 117..118 " "
+      Unknown 118..123 "box=2"
+      Markup 123..124 " "
+      Unknown 124..135 "shape=cloud"
+      Markup 135..136 " "
+      Unknown 136..145 "arrow=end"
+      Markup 145..146 "}"
+    Markup 146..147 "\n"
+    Paragraph 147..154
+      Markup 147..149 "  "
+      Text 149..153 "Held"
+      Markup 153..154 "\n"
+  HorizontalLine 154..172
+    Markup 154..160 "[line]"
+    Attributes 160..171
+      Markup 160..162 " {"
+      Unknown 162..170 "fill=red"
+      Markup 170..171 "}"
+    Markup 171..172 "\n"
+  Paragraph 172..187
+    Styled 172..186
+      Markup 172..173 "["
+      Text 173..177 "line"
+      Attributes 177..186
+        Markup 177..179 "]{"
+        Unknown 179..185 "at=1,1"
+        Markup 185..186 "}"
+    Markup 186..187 "\n"
+  Paragraph 187..201
+    Text 187..200 "[text] {this}"
+    Markup 200..201 "\n"

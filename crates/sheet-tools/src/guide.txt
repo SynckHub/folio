@@ -1,0 +1,215 @@
+A sheet is plain text. A folio (`.folio`) holds any number of sheets, beside its documents, and they are one calculation; a `.fsheet` file is one sheet by itself. The text has no results: `show` gives them. A folio keeps beside the text the results it was saved with, and `check` says if one comes out differently now.
+A sheet is a page of sections, one under another, each from a line `::: kind Name` to a line `:::`. Everything is in a section: a line outside of them cannot be read. There are four kinds.
+
+EXAMPLE
+
+::: text Introduction
+# Completion statement
+
+What each seller receives, after the escrow.
+:::
+
+::: grid Terms {rows=2 columns=2}
+B1 {money=GBP}
+B2 {percent}
+name Escrow = B2
+
+| Price | 1200000
+| Escrow | 10%
+:::
+
+::: grid Sellers {rows=4 columns=4}
+A {width=180}
+B {percent}
+C:D {money=GBP width=140}
+1:1 {bold fill=#f0f4fa}
+
+C2:C3 = B2*Terms!$B$1
+check C4 = Terms!B1
+
+| Seller | Share | Price | Escrow
+| Anna Ruiz | 40% | | =C2*Escrow
+| Ben Cole | 60% | | 70000
+| Total | =SUM(B2:B3) | =SUM(C2:C3) | =SUM(D2:D3)
+:::
+
+::: table Payments
+Date {date}
+Client
+Status {choice="Open, Paid"}
+Amount {money=GBP total=sum}
+Tax {money=GBP} = Amount * 0.2
+Total {money=GBP} = Amount + Tax
+check Amount > 0
+
+| 2026-11-03 | Alder | Paid | 1250
+| 2026-11-04 | Birch | Open | 480
+:::
+
+::: report Open by client
+select Client, sum(Total) as Due
+from Payments
+where Status = 'Open'
+group by Client
+order by Due desc
+:::
+
+::: chart Payments in pictures
+[window Open by client] {show=bar title="Open by client"}
+[window Sellers!A1:B3] {show=pie width=300}
+:::
+
+WHICH KIND
+- table: records that repeat, one below the other (payments, employees, invoices). Every record has the same columns, and a formula belongs to the whole column.
+- report: totals, groups and lists taken from tables and grids. A question in SQL, calculated again by itself. Nothing is typed in it. A report can also be a text that you write from other sections.
+- chart: one or more charts side by side, of any table, report or cells.
+- buttons: filter buttons, with which a person chooses the records that all reports of the same sheet read, and so their charts. Each line is a column and what is on: Payments[Status] = "Open", "Late". A day can go by year, by quarter, by month or by month and year: Payments[Date] by month and year. Without = everything is on. Formulas and other sheets still read all records.
+- text: words for who reads, with headings (#), **bold**, lists and tables with |, as in a document. A sheet can have many. In it, a line that starts with ::: is written \:::. No formula reads it.
+- grid: everything else, as in any spreadsheet: inputs, a model over years, a small calculation.
+Prefer several small sections with clear names to one large grid. Put inputs in a grid of their own.
+
+ROWS OF A GRID
+- Each row is a line that starts with |. The first line is row 1, the first value column A. A closing | is not needed, and empty cells at the end can be left out.
+- Values are plain: 4000, 0.2, 2026-12-23, TRUE. The look adds the £, the commas and the %. A value may also be typed as 10% or £1,200, and becomes a number with that look.
+- A ' before a value makes it text: '00123. In a value, \| is a pipe, \n a new line and \\ a backslash.
+- **1,240** is a bold number and still counts in a total, **=SUM(B2:B3)** is a formula with a bold result, and Pay **now** has one bold word. *italic*, __underline__, ~~struck out~~, ==highlighted==, H~2~O, m^2^ and `code` are the same, as in a document. Several marks around the same words go in this order: ***__~~==x==~~__***. For a whole row, column or block write one line instead: 1:1 {bold}. Within the text of a cell \* is an asterisk: 2\*3\*4.
+- {rows=4 columns=4} is the size on screen. It grows by itself with what is in it, and goes back when its end is emptied. If you add rows in the text, `check` warns that it has more than it says: look at the lines above the rows, which may point at the wrong cells, and then correct rows=. Until you do, `check` and each edit of that grid say it again.
+
+LINES ABOVE THE ROWS OF A GRID
+- A {width=180}, 1:1 {bold}, B2:C5 {fill=#fff2cc}: how columns, rows and cells look. A later line wins.
+- C2:C9 = B2*$B$1: one formula for all these cells, written for the first; it moves along as if copied. The rows leave their place empty. A value typed there wins, and `check` lists it.
+- name Growth = B4: a name for a cell or a range. Any formula can use it: Growth, or Terms!Growth where other grids have a Growth too.
+- check B10 = B20: must be true. Write one wherever two totals must agree. Differences too small to see do not count.
+- loop D2:D31: here formulas may depend on themselves, as interest on an average balance does. They are repeated until they settle. Any other loop is an error, #CIRC!.
+- print A1:F40 {fit=width paper=landscape break="13 F"}: how the grid goes on paper, each part optional. Only these cells are printed, and nothing else of the sheet; fit=width puts all the columns on one page and fit=page all the cells; row 13 and column F start a new page. One line at most. Without it the program finds a size that can be read.
+- vary D20:H24 {across=C5 down=C6}: a sensitivity table. Each cell shows the formula in the corner (C19) as if C5 held the value above the cell and C6 the value at its left. An input can be in any grid, also by its name: {across=Terms!B2 down=Growth}.
+- array B2:D9 = formula: one formula whose results fill these cells.
+
+CHARTS, PICTURES AND TEXTS ON THE CELLS OF A GRID
+They are lines above the rows, as on a slide. Prefer a section of charts (see CHARTS); put one on the cells when it belongs beside them, or when the person asks for it there.
+
+[window A1:C5] {at=E1:H9 show=column title="Sales" legend=bottom}
+  [series C1:C5] {show=line axis=right color=orange}
+[text] {at=A8:C10 fill=accent-20 border=thin}
+  Its words go two spaces in.
+[text] {at=A12:B13 shape=oval fill=accent align=center vertical=middle}
+  Any shape
+[line] {at=C9 to=E5 border="medium accent" arrow}
+![The office](assets/office.jpg) {at=E11 width=240 height=160}
+
+- at= is needed: the cells that it covers. A column is 90 pixels wide and a row 25 high unless they say otherwise. With width= and height= in pixels it keeps its size. Choose empty cells: it hides what is under it. inset=left,top,right,bottom moves its sides in, in pixels.
+- show= is any kind of CHARTS, or table.
+
+COLUMNS OF A TABLE
+- One line each, in order: Name {look}. {number}, {money=GBP}, {percent}, {date}, {time}, {yesno}, {yesno=box} (a box to tick) or {choice="Open, Paid"} say what it holds; with none of them, text. They show as the language of the folio has them, so no format= is needed.
+- Name = formula is calculated for every record, from the names of other columns: = Amount * 0.2. In a formula, a name with spaces or signs goes in brackets: = [Unit price] * Units. Cells of a grid are the same for every record: = Hours * XLOOKUP(Lawyer, Rates!A2:A4, Rates!B2:B4).
+- Tables that belong together say so. Name {key} is the column that names each record of its table: a name or a number that people read. Client {in=Clients} holds those names, from the {key} column of the table Clients, in any sheet. `check` reports a name that is not there, one that two records have, and a record without one. Give {key} to every list that others refer to, and {in=…} to every column that names its records.
+- Another name for a record: {"rename": "Clients!A2", "to": "Alder Ltd"} changes it in every table that names it. With `set` the others keep the old one, which `check` then reports.
+- A lasting list, such as clients, products or contracts, goes in a sheet of its own with that one table. Put a table beside texts and grids only when they are read together.
+- To show something of the related record, join them in a report, from Payments left join Clients on Clients.Name = Payments.Client, or use = XLOOKUP(Client, Clients[Name], Clients[Email]).
+- A record has a place for every column that is typed, also where it is empty: | 2026-11-05 | Alder | | |. A calculated column has no place in it. When you add a column in the text, add its place to every record: `check` goes on reporting those with fewer places until they are edited.
+- A column whose name begins with the word check goes in brackets on its line too: [check digit] {number}.
+- check Amount > 0 holds for every record. total=sum (average, count, min, max) shows a total below.
+
+COLUMNS THAT ASK
+After the name of a column, = calculates and ? asks. You answer the question for each record:
+
+::: table Contracts
+Paper {file}
+Price {number} ? What is the total price in [Paper]?
+Law ? Which law governs [Paper]?
+Risk {choice="Low, High"} ? How risky is a contract of [Price] under the law of [Law]?
+
+| contracts/alder.pdf
+| contracts/birch.pdf
+:::
+
+- {file} holds the path of a document (PDF, Word, Folio, text) from the folder of the folio. Only files in that folder can be read. A document of the same folio is named as it is there, | Agreement, and read as it prints: a quote has its values, not its {{fields}}.
+- [Column] is what the question reads. Without brackets it reads the typed columns before it.
+- 1. `ask` gives the questions, the values and the text of the documents. 2. Answer with `edit`: {"answer": "Contracts!B2", "to": "4000", "quote": "a total price of £4,000", "page": 3}. 3. `ask` again, until nothing is wanted.
+- The quote is copied exactly from the document, and is checked. If the document does not say it: {"answer": "Contracts!B2", "not_found": true}. Never guess.
+- An answer typed with `set` or in the text counts as typed by a person: it has no source and is not asked again. So use `answer`.
+- If the question or the document changes, the answer is out of date: `check` says so and `ask` gives it again. An answer cannot come from a document that shows it.
+
+TABLES THAT ASK FOR THEIR RECORDS
+A line with ? above the columns asks for the records themselves: each thing that you find in the documents is one.
+
+::: table Obligations
+? Every obligation: who has to do what, and by when, in [contracts/alder.pdf].
+Clause
+Who
+What
+Days {number}
+Risk {choice="Low, High"} ? How serious is it if [Who] does not do [What]?
+:::
+
+- In brackets is what it reads: a document of the folio, a file from its folder, or a table with a {file} column, whose documents are all read.
+- 1. `ask` with the name of the table gives the question, the columns and part 1 of the documents. Go on with part=2 and so on, and read them all. 2. Give what you found in one `edit`, with one change for each part: {"found": "Obligations", "part": 1, "rows": [{"values": {"Clause": "3.2", "Who": "Client", "What": "Pay the fees", "Days": "30"}, "quote": "The Client shall pay the fees within 30 days"}]}. A part with nothing in it has "rows": []. A part that has no change counts as not read.
+- Each quote is copied exactly and is checked, and it says where the record comes from. A value that the document does not say is "".
+- The columns with a question of their own are asked afterwards, for each record.
+- When a document changes, `check` says that the records are out of date and `ask` gives them again, with those that are there. Then nothing in the table changes: what is new, changed or gone is a suggestion, on which a person decides in Folio.
+
+TEXTS THAT ASK
+A report whose question starts with ? is a text that you write from what sections show:
+
+::: report Note for the client
+? Say in three sentences who still owes money, from [Open by client].
+:::
+
+- [Section] is what the question reads, whole: a grid, a table, a report or another text. To read some cells, make a report with = Plan!A1:G3 and name that one. across and looks do nothing here.
+- `ask` gives the question with what its sections show, after the questions of the tables that they read. Answer with {"answer": "Note for the client", "to": "Birch still owes £576."}. The text goes under a line --- in the report, to the :::. In it, a line that starts with ::: is written \:::.
+- Take every number from what you read. `check` and each edit list those that are not there, nor rounded from one that is: look at them again.
+- When what it reads changes, the text is out of date and `ask` gives it again. One that a person wrote, changed or confirmed stays.
+
+FORMULAS
+- As in Excel, with English names and commas: =IF(B2>0, SUM(C2:C9), 0), XLOOKUP, SUMIFS, INDEX, XNPV, LET, FILTER.
+- Other sections, in any sheet: Sellers!B2, 'Two words'!B2:B9. A column of a table or a report: SUM(Payments[Total]). One report has one column for each thing it selects.
+- A field of the folio by its whole name, as in a document but without braces: =price.total*10%. If that field comes from a cell, the formula follows the cell. So a number that several sheets and documents need is one field, or one cell that the field comes from. A field that has no value yet is as an empty cell.
+- =SPARKLINE(B2:E2), or with "column" or "winloss" after the cells, draws a small chart in its cell.
+- $ keeps a row or a column fixed when the formula fills or is copied.
+
+QUESTIONS OF A REPORT
+- One SQLite select over tables, other reports and grids. A grid is read by the names in its first row; its other rows are the records. A name with spaces, or that is a word of SQL, goes in double quotes: "Unit price", "Order". Dates are texts such as '2026-11-03': strftime('%Y-%m', Date) is the month. Yes and no are 1 and 0.
+- Give each column a name with `as`. The lines above the question say how its columns look.
+- across Month, above the question, makes a column of each month: select Client, Month, sum(Total) as Due from Payments group by Client, Month. The last column has the values, and the others stay at the left. The look of Due is that of every new column, also with a condition: Due {color=red} when Due<0.
+- To ask about some cells of a grid that has its names further down, first make a report of them with a formula instead of the question, as the last line: = Plan!A3:G40, or = TRANSPOSE(Plan!A1:G3) if its years go from left to right. The first row gives the names of the columns.
+- totals below right groups, above the question too, adds a total row, a total column when something goes across, and a total after each group of the first columns; write those that you want. The question then reads one section, groups it by its first columns and adds up the others. Add no total with union. With groups, a line folded | 2026 | Alder folds that group, so that only its total is seen; fold one only if asked.
+- A column called across or totals goes in brackets on its line: [across] {bold}.
+
+CHARTS
+- A section of charts has one line for each, [window what it draws] {show=kind}. They stand side by side in their order, and go on below when there is no more room: there is no at=. width= and height= are in pixels, 480 and 288 if they are not said, and 232 and 120 for a number; 976 is the whole width.
+- What it draws is a report or a table by its name, or some cells: Plan!A1:C5. Give the name of the section here, also for cells of the same sheet. To draw totals of a table, write a report first and draw that.
+- The kinds are column, stacked, shares, bar, stacked-bar, shares-bar, line, area, stacked-area, pie, doughnut, scatter, waterfall, timeline and number. shares makes each column 100%. A pie and a waterfall draw one series, and a pie no numbers below zero.
+- timeline draws each record of a table, a report or cells as a row: a point on its date, or a bar if it has a second column of dates, where it ends. It shows deadlines and the steps of a transaction, so draw the table with its dates itself.
+- number is one number, large, 232 by 120 pixels, so that four stand in a row: the first of a report or of cells, with the second one small below it and the difference in percent. For a total of a table write a report with one record first, such as select sum(iif(Year = 2027, Fees, null)) as "This year", sum(iif(Year = 2026, Fees, null)) as "Last year" from Payments.
+- The first column has the labels and the first row the names, and every other column of numbers is a series. If they are elsewhere: labels=Plan!A4:A15 names=Plan!B3:E3. A chart of numbers that are apart: [window] {show=scatter labels=Plan!A2:A9} with a line [series Plan!C2:C9] {name="=Plan!C1"} for each.
+- Words of a chart: title, legend=top|right|bottom|left|none, numbers, points, y="Units", y-range=0,100, y-format="0%", the same for x and right, and series=rows, where each row is a series and not each column. Of a series: name, color, show=column|line|area, axis=right, border="2 dashed", numbers, points, smooth, trend.
+- `show` with the name of the section says what each of its charts draws.
+
+LOOKS
+- A word that is not known here does nothing, and `check` lists it.
+- What cells, rows and columns hold, in grids too: {number}, {money=GBP}, {percent}, {date}, {time}, {yesno} or {yesno=box}. `check` reports a value that does not fit. Dates, amounts and yes or no then show as in the language of the folio.
+- format= is only for another way to write a number: "0.0%", "0.0x", "d mmm yyyy", "#,##0;(#,##0);-" and the other formats of Excel.
+- bold, italic, underline, strike, wrap, color=#1f4e79, fill=#f0f4fa, font="Arial", size=14 (11 is the usual), indent=1.
+- language=es: the language of the text of these cells, if it is not that of the folio, for the spelling; language=none for names and codes that nobody should check. In a text, `[words]{language=fr}` and `A line {language=es}`.
+- align=left, center, right; vertical=top, middle, bottom; turn=-90 reads upwards, 90 downwards, -45 slants up.
+- border=thin around each cell; top, bottom, left, right for one side; thin, medium, thick, double, dotted, dashed, and a colour: bottom="thin #888888".
+- C2:C9 {color=red} when C2<0: a look only where the formula is true. The formula is for the first cell, and moves along. In a table or a report: Amount {color=red} when Amount<0, or, without a name before it, {fill=#fff2cc} when Status="Open" for the whole record. Put these lines after the plain looks, or after the columns. Only bold, italic, underline, strike, color, fill, format and borders.
+- scale="#f8696b #ffeb84 #63be7b" colours numbers from the lowest to the highest.
+- link="https://example.org", or link="#Sellers" to go to a section. A web address alone in a cell is a link already.
+- A filter is a condition that hides the rows where it is true: in a table or a report {hidden} when Status<>"Open", in a grid A4:F90 {hidden} when $D4<>"Open" for the rows under the names of its columns. Nothing is deleted, and only SUBTOTAL and AGGREGATE leave out what is hidden. Filter only when the person asks for it.
+- lock: people cannot change these cells before they unlock them. Lock what a model works out when somebody asks for it, and leave the inputs free: in a grid only the cells that say {lock} are locked.
+- choice="Base, Upside, Downside" gives a cell a list to choose from. merge joins the cells of a range.
+- Rows and columns: width=140, height=30, hidden, level=1 (grouped), folded.
+- The grid itself: {freeze=B2} keeps row 1 and column A in view, {lines=no} hides the lines between cells. Both go after its name: ::: grid Plan {rows=9 columns=4 lines=no}.
+- In a financial model, what is typed is color=#0000ff and formulas stay black.
+
+NAMES
+- Sections have a name of up to 31 characters, used once in all the sheets, without \ / * ? : [ ] { } | = ! " @ #.
+
+HOW TO WORK
+- `show` has the results, and the letters and numbers of the cells. `read` has the text, which `edit` changes. Use `show` before you refer to a cell; do not count columns.
+- After an edit, read its answer: the results that changed, and what is wrong since. Mend what your edit broke.
+- For a question about many records use `query`. If the answer is worth keeping, add a report.
+- To put in or delete rows use `insert` and `delete`, so that every formula follows. A row put in the middle of C2:C9 = ... gets the formula too. Text replaced by hand moves nothing.
+- Use names and columns rather than coordinates, one formula for a column rather than one in each cell, and no typed number inside a formula: give it a cell.

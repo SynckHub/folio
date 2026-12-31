@@ -1,0 +1,13 @@
+{"old": text, "new": text} replaces text that is there exactly once in what `read` gives (or everywhere, with "all": true). An empty "old" adds to the end of the sheet. "sheet" says in which sheet, if there are several.
+{"set": "Terms!B2", "to": "0.05"} puts a value or a =formula in a cell, or in every cell of a range: a formula is written for the first one and moves along. Rows, as `| a | b` on lines of their own, fill cells from there on.
+{"add": "Payments", "rows": "| 2026-11-03 | Alder | 100"} adds records to a table, or rows to the end of a grid.
+{"insert": "Sellers!4:5"} puts empty rows before row 4 (or columns, "Sellers!C:C"), and references follow; within the cells of a formula they get it too.
+{"delete": "Sellers!4:5"} deletes rows, columns, a column of a table ("Payments[Tax]"), a section or a sheet.
+{"rename": "Terms", "to": "Deal terms"} renames a section, a sheet, a column ("Payments[Tax]"), a name ("Terms!Rate") or a record, by its cell in the column with {key} ("Clients!A2"), and everything that uses it follows.
+{"new_sheet": "Notes", "text": "..."} adds a sheet.
+{"comment": "Sellers!C4", "text": "..."} comments on cells; {"reply": "id", "text": "..."} answers a comment and {"resolve": "id"} closes it, with the id that `show` gives.
+{"set": "Contracts[Law]", "to": "? Which law governs [Paper]?"} gives a column of a table a question, which `ask` then gives for each record.
+{"answer": "Contracts!C2", "to": "4000", "quote": "words copied from the document", "page": 12, "note": "..."} answers a question that `ask` gave. A question about a document needs the `quote` that shows the answer, or "no_quote": "why no words show it". {"answer": "Contracts!C2", "not_found": true} says that it is not there. What a person typed or confirmed stays, but with "replace": true.
+{"set": "Obligations", "to": "? Every duty, in [Agreement]"} gives a table a question for its records, and {"found": "Obligations", "part": 1, "rows": [{"values": {"Who": "Client"}, "quote": "words copied from the document"}]} gives those that a part of its documents has, as `ask` says. One change for each part, all in one `edit`.
+{"answer": "Note for the client", "to": "Alder still owes £1,500."} gives a report the text that it asks for with `?`. A text of a person stays, but with "replace": true.
+{"confirm": "Contracts!C2"} says that a person looked at the answer, or at the text of a report, and it is right: only when the person tells you so.

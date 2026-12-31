@@ -1,0 +1,25 @@
+Document 0..55
+  Heading(1) 0..6
+    Markup 0..2 "# "
+    Text 2..5 "One"
+    Markup 5..6 "\n"
+  Heading(2) 6..13
+    Markup 6..9 "## "
+    Text 9..12 "Two"
+    Markup 12..13 "\n"
+  Heading(3) 13..23
+    Markup 13..17 "### "
+    Text 17..22 "Three"
+    Markup 22..23 "\n"
+  Heading(4) 23..33
+    Markup 23..28 "#### "
+    Text 28..32 "Four"
+    Markup 32..33 "\n"
+  Heading(5) 33..44
+    Markup 33..39 "##### "
+    Text 39..43 "Five"
+    Markup 43..44 "\n"
+  Heading(6) 44..55
+    Markup 44..51 "###### "
+    Text 51..54 "Six"
+    Markup 54..55 "\n"

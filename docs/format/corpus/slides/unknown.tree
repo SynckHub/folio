@@ -1,0 +1,89 @@
+Look [("paper", Some("A3")), ("font", Some("Times New Roman")), ("box", Some("12")), ("size", Some("big"))]
+Slide cover="yes" glow
+  Title
+    "Title {color=red}"
+  Text
+    "[video] {at=1,1}"
+  Text at="1" width="40%" at="2,2" color="dark red" title="A \"quoted\" one"
+    "\\[row]"
+    "[row]"
+  Text
+    "[text] {at=2,2"
+    "[page break]"
+    "[A date]{color=red} and [text]{color=red} in a line"
+    "[text]{color=red}"
+  Window("")
+  Text
+    "[window ]"
+  Note on="B2"
+    "Not on anything"
+  Number title
+    "1"
+    "[text]"
+  Window("Buyers") show="all" columns=""
+    Note
+      "Where?"
+    Picture("![Logo](assets/logo.png)")
+  Text
+    "![Not a picture](x"
+  Picture("![Picture](assets/a.png \"A caption\")") height="30%" box="0x2"
+  Row
+    Text
+      "Text {width=40%}"
+    Line fill="red" height="20%"
+      Text
+        "In a line"
+  Text shape="heart" layer="-1"
+    "No such form"
+  Line to="4,4" arrow
+  Line at="1,1" to="4,4" box="3x3" color="red" arrow="left" layer="top"
+  Text shape="oval" title="No strip"
+  Text shape="oval" corner="3" margin="-1" border="0 wavy" transparency="half" turn="20" group="1" crop="1,1,1,1"
+  Text at="1,1" turn="400" fill="accent-30" border="double accent-10"
+  Picture("![Picture](a.png)") at="1,1" box="2x2" shape="oval" crop="50,0,50,0" fit="cover" turn="90" transparency="40%" group="Logos"
+Look []
+1: `paper` must be `16:9`, `4:3`, `A4` or `Letter`; now it does nothing
+1: `box` is not known here and does nothing
+1: `size` must be a size in points, such as `12`; now it does nothing
+2: nothing goes inside a `look`: write it between `{` and `}`
+4: `cover` must be alone, without a value; now it does nothing
+4: `glow` is not known here and does nothing
+6: `[video]` is not known here, so it is shown as text: write `\[video]` if that is right
+7: `width` is for things in a `[row]`, or `box=6x3` where it has a place of its own; now it does nothing
+7: `at` is there twice: the last one counts
+7: `color` must be a colour such as `#1f4e79`, `accent` or `red`, or `none`; now it does nothing
+10: what follows `[text]` cannot be read, so the line is shown as text: write words such as `at=2,1` between `{` and `}`
+11: a slide has no page breaks, so nobody sees this: start another slide
+14: say what it shows: `[window Payments]`, or lines with `[series Payments[Total]]` below it
+16: a mark lies on a window, a table or a picture: write `[note]` below its head, with two spaces more
+18: `title` must be followed by `=` and a text; now it does nothing
+21: `show` must be `table`, `column`, `stacked`, `shares`, `bar`, `stacked-bar`, `shares-bar`, `line`, `area`, `stacked-area`, `pie`, `doughnut`, `scatter`, `waterfall`, `timeline` or `number`; now it does nothing
+21: `columns` must be names of columns with commas between them, `Buyer, Price`, and in brackets one that has a comma itself, `[Price, net]`; now it does nothing
+22: it lies on something else, so it needs a place: write `at=x,y`
+24: it lies on something else, so it needs a place: write `at=x,y`
+26: `box` must be how wide and how high, `6x3`, in squares of the slide; now it does nothing
+28: a text has its place in a head: write `[text] {…}`, and the text below it with two spaces more
+29: `fill` is not known here and does nothing
+29: `height` is for things in a `[column]`, or `box=6x3` where it has a place of its own; now it does nothing
+30: `[line]` holds nothing
+32: `shape` must be `rectangle`, `rounded`, `oval`, `triangle`, `diamond`, `hexagon`, `pentagon`, `chevron`, `arrow`, `arrow-left`, `arrow-up`, `arrow-down`, `arrow-both`, `right-triangle`, `parallelogram`, `trapezoid`, `octagon`, `plus`, `star`, `callout`, `brace-left`, `brace-right`, `bracket-left` or `bracket-right`; now it does nothing
+32: `layer` is for what has a place of its own: write `at=x,y`; now it does nothing
+34: `to` is for what has a place of its own: write `at=x,y`; now it does nothing
+34: `arrow` is for a line with two ends: write `at=2,3 to=6,3`; now it does nothing
+35: `box` is not for a line that has `to`; now it does nothing
+35: `color` is not known here and does nothing
+35: `arrow` must be alone, `start` or `both`; now it does nothing
+35: `layer` must be a whole number, and below 0 behind the layout; now it does nothing
+36: `title` is not known here and does nothing
+37: `corner` is not known here and does nothing
+37: `margin` must be what is free around the words in points, `6`, or above, right, below and left of them, `4,6,4,30`, from 0 to 200; now it does nothing
+37: `border` must be how thick, `dashed` or `dotted`, and a colour, such as `thin` or `"2 dashed accent"`, or `none`; now it does nothing
+37: `transparency` must be a part of the whole, such as `40%`; now it does nothing
+37: `turn` is for what has a place of its own: write `at=x,y`; now it does nothing
+37: `group` is for what has a place of its own: write `at=x,y`; now it does nothing
+37: `crop` is not known here and does nothing
+38: `turn` must be how far it is turned, in degrees, from -360 to 360; now it does nothing
+38: `fill` must be a colour such as `#1f4e79`, `accent` or `red`, or `none`; now it does nothing
+38: `border` must be how thick, `dashed` or `dotted`, and a colour, such as `thin` or `"2 dashed accent"`, or `none`; now it does nothing
+39: `crop` must be what is cut above, right, below and left in percent, such as `10,0,5.5,0`; now it does nothing
+41: there is one `look`, before the first slide

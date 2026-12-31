@@ -1,0 +1,10 @@
+Document 0..45
+  CodeFence 0..39
+    Markup 0..4 "````"
+    CodeInfo 4..7 "txt"
+    Markup 7..8 "\n"
+    CodeText 8..31 "```\n```` still content\n"
+    Markup 31..39 "`````  \n"
+  Paragraph 39..45
+    Text 39..44 "After"
+    Markup 44..45 "\n"

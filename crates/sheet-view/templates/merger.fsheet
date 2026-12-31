@@ -1,0 +1,195 @@
+::: text About this deal
+# Halden Group buys Corrie Instruments (merger)
+
+What the deal does to the earnings per share of the acquirer, in millions of pounds. What is typed is blue; everything else is calculated from it.
+
+The fees are paid once, so they are funded but not part of the earnings of any year. The new debt is not repaid in these five years.
+:::
+
+::: grid Deal {rows=18 columns=5}
+A {width=270}
+B {width=100 color=#0000ff}
+D {width=230}
+E {width=100 format="#,##0.0"}
+A1:E1 {bold fill=#eef3f8 bottom=thin color=none}
+B2 {format="£0.00"}
+B3 {format="#,##0.0"}
+B4 {format="£0.00"}
+B5 {format="#,##0.0"}
+B6 {format="0.0%"}
+B7 {format="#,##0.0"}
+B8 {format="0.0%"}
+B9 {format="#,##0.0"}
+B10:B11 {format="0.0%"}
+B12 {format="#,##0.0"}
+B13:B16 {format="0.0%"}
+B18 {format="#,##0.0"}
+E2 {format="£0.00"}
+D6:E6 {bold top=thin}
+D11:E11 {bold top=thin}
+E13 {format="#,##0.00"}
+E14 {format="0.0%"}
+E15:E16 {format="0.0x"}
+
+name AcquirerPrice = B2
+name AcquirerShares = B3
+name TargetShares = B5
+name Premium = B6
+name TargetDebt = B7
+name TargetInterest = B8
+name NetAssets = B9
+name PaidInShares = B10
+name Fees = B11
+name CashOnHand = B12
+name DebtInterest = B13
+name CashInterest = B14
+name Tax = B15
+name IntangiblePart = B16
+name Life = B17
+name Synergies = B18
+name EquityPrice = E3
+name CashUsed = E9
+name NewDebt = E10
+name NewShares = E13
+check E6 = E11
+
+| Assumptions | | | Uses and sources
+| Acquirer share price | 24 | | Offer price per share | =B4*(1+Premium)
+| Acquirer shares, in millions | 100 | | Equity price | =E2*TargetShares
+| Target share price | 10 | | Target net debt repaid | =TargetDebt
+| Target shares, in millions | 40 | | Fees | =E3*Fees
+| Premium | 0.3 | | Uses | =SUM(E3:E5)
+| Target net debt | 60
+| Interest on the target debt | 0.055 | | New shares | =E3*PaidInShares
+| Target net assets, book value | 180 | | Cash on hand | =MIN(CashOnHand,E6-E8)
+| Paid in shares, % of equity price | 0.5 | | New debt | =E6-E8-E9
+| Fees, % of equity price | 0.02 | | Sources | =SUM(E8:E10)
+| Cash on hand to use, at most | 50
+| Interest on the new debt | 0.06 | | New shares, in millions | =E8/AcquirerPrice
+| Interest earned on cash | 0.03 | | Owned by the target shareholders | =E13/(E13+AcquirerShares)
+| Tax | 0.25 | | Acquirer P/E, first year | =AcquirerPrice*AcquirerShares/Earnings!B2
+| Intangibles, % of excess price | 0.3 | | Offer P/E, first year | =EquityPrice/Earnings!B3
+| Life of the intangibles, years | 10
+| Synergies each year, before tax | 20
+:::
+
+::: grid Goodwill {rows=7 columns=2}
+A {width=270}
+B {width=100 format="#,##0.0;(#,##0.0);-"}
+A1:B1 {bold fill=#eef3f8 bottom=thin}
+A4:B4 {bold top=thin}
+A7:B7 {bold top=thin}
+
+| Goodwill
+| Equity price | =EquityPrice
+| Target net assets, book value | =-NetAssets
+| Excess over book value | =B2+B3
+| Intangibles | =-MAX(B4,0)*IntangiblePart
+| Deferred tax on the intangibles | =-B5*Tax
+| Goodwill | =SUM(B4:B6)
+:::
+
+::: grid Earnings {rows=25 columns=6 freeze=B2}
+A {width=270}
+B:F {width=100 format="#,##0.0;(#,##0.0);-"}
+1:1 {bold fill=#eef3f8 bottom=thin format="0"}
+B2:F3 {color=#0000ff}
+B4:F4 {color=#0000ff format="0%"}
+10:10 {top=thin}
+12:12 {bold top=thin}
+14:16 {format="#,##0.0"}
+16:16 {bold top=thin}
+18:20 {format="£0.00;(£0.00);-"}
+20:20 {bold top=thin}
+21:21 {bold format="0.0%;(0.0%);0.0%"}
+23:23 {format="£0.00"}
+24:24 {format="0.0%;(0.0%);0.0%"}
+
+C1:F1 = B1+1
+B5:F5 = Synergies*B4
+B6:F6 = -NewDebt*DebtInterest
+B7:F7 = -CashUsed*CashInterest
+B8:F8 = TargetDebt*TargetInterest
+B9:F9 = IF(B1<=Life,Goodwill!$B$5/Life,0)
+B10:F10 = SUM(B5:B9)
+B11:F11 = -B10*Tax
+B12:F12 = B2+B3+B10+B11
+B14:F14 = AcquirerShares
+B15:F15 = NewShares
+B16:F16 = B14+B15
+B18:F18 = B2/B14
+B19:F19 = B12/B16
+B20:F20 = B19-B18
+B21:F21 = B20/B18
+B23:F23 = (B12-B9*(1-Tax))/B16
+B24:F24 = B23/B18-1
+B25:F25 = MAX(B5-B20*B16/(1-Tax),0)
+
+| Year after the deal | 1
+| Acquirer net income | 180 | 192 | 205 | 218 | 231
+| Target net income | 34 | 37 | 40 | 43 | 46
+| Synergies reached | 0.25 | 0.6 | 0.9 | 1 | 1
+| Synergies
+| Interest on the new debt
+| Interest lost on the cash used
+| Interest saved on the target debt
+| Amortisation of the intangibles
+| Adjustments before tax
+| Tax on the adjustments
+| Combined net income
+|
+| Acquirer shares
+| New shares
+| Combined shares, in millions
+|
+| Acquirer EPS alone
+| Combined EPS
+| Accretion (dilution) per share
+| Accretion (dilution)
+|
+| Combined EPS before amortisation
+| Accretion (dilution) before amortisation
+| Synergies needed to break even, before tax
+:::
+
+::: text About the premium
+Accretion (dilution) in year 2 by premium (across) and part paid in shares (down):
+:::
+
+::: grid Accretion by payment {rows=6 columns=6}
+A:F {width=90 format="0.0%;(0.0%);0.0%" align=center}
+A1:F1 {bold format="0%" fill=#eef3f8}
+A2:A6 {bold format="0%" fill=#eef3f8}
+A1 {format="0.0%;(0.0%);0.0%"}
+D4 {fill=#fff2cc}
+
+vary B2:F6 {across=Premium down=PaidInShares}
+
+| =Earnings!C21 | 0.2 | 0.25 | 0.3 | 0.35 | 0.4
+| 0
+| 0.25
+| 0.5
+| 0.75
+| 1
+:::
+
+::: text About the synergies
+Accretion (dilution) in year 2 by premium (across) and synergies each year (down):
+:::
+
+::: grid Accretion by synergies {rows=6 columns=6}
+A:F {width=90 format="0.0%;(0.0%);0.0%" align=center}
+A1:F1 {bold format="0%" fill=#eef3f8}
+A2:A6 {bold format="#,##0" fill=#eef3f8}
+A1 {format="0.0%;(0.0%);0.0%"}
+D4 {fill=#fff2cc}
+
+vary B2:F6 {across=Premium down=Synergies}
+
+| =Earnings!C21 | 0.2 | 0.25 | 0.3 | 0.35 | 0.4
+| 0
+| 10
+| 20
+| 30
+| 40
+:::

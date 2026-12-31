@@ -1,0 +1,38 @@
+Document 0..149
+  Heading(1) 0..44
+    Markup 0..2 "# "
+    Text 2..7 "Title"
+    Attributes 7..43
+      Markup 7..14 " {bold="
+      NotBold 14..16 "no"
+      Markup 16..22 " size="
+      Size(26) 22..24 "26"
+      Markup 24..31 " above="
+      Above(0) 31..32 "0"
+      Markup 32..39 " below="
+      Below(6.5) 39..42 "6.5"
+      Markup 42..43 "}"
+    Markup 43..44 "\n"
+  Bullet 44..89
+    Markup 44..46 "- "
+    Text 46..52 "Bullet"
+    Attributes 52..88
+      Markup 52..61 " {indent="
+      Indent(1.5, -0.25) 61..70 "1.5,-0.25"
+      Markup 70..82 " first-line="
+      FirstLine(-0.63) 82..87 "-0.63"
+      Markup 87..88 "}"
+    Markup 88..89 "\n"
+  Clause 89..149
+    AutomaticNumber 89..91 "#."
+    Markup 91..92 " "
+    Text 92..98 "Clause"
+    Attributes 98..148
+      Markup 98..107 " {border="
+      Border(All, Some(thin accent)) 107..120 "\"thin accent\""
+      Markup 120..125 " top="
+      Border(Top, None) 125..129 "none"
+      Markup 129..143 " line-spacing="
+      LineSpacing(1.15) 143..147 "1.15"
+      Markup 147..148 "}"
+    Markup 148..149 "\n"

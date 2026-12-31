@@ -1,0 +1,76 @@
+::: text About this budget
+# Budget of the year
+
+Write each payment in the table. Everything below follows by itself.
+:::
+
+::: table Payments
+Date {date}
+What {width=200}
+Kind {choice="Home, Food, Transport, Health, Leisure"}
+Amount {number total=sum format="£#,##0.00"}
+Month = TEXT(Date,"yyyy-mm")
+
+| 2026-01-02 | Rent | Home | 1150
+| 2026-01-05 | Groceries | Food | 84.2
+| 2026-01-09 | Season ticket | Transport | 156
+| 2026-01-14 | Electricity | Home | 92.75
+| 2026-01-20 | Dentist | Health | 65
+| 2026-01-24 | Theatre | Leisure | 48
+| 2026-02-02 | Rent | Home | 1150
+| 2026-02-07 | Groceries | Food | 102.35
+| 2026-02-09 | Season ticket | Transport | 156
+| 2026-02-15 | Electricity | Home | 88.1
+| 2026-02-21 | Restaurant | Leisure | 61.4
+| 2026-03-02 | Rent | Home | 1150
+| 2026-03-06 | Groceries | Food | 95.6
+| 2026-03-09 | Season ticket | Transport | 156
+| 2026-03-18 | Glasses | Health | 140
+| 2026-03-27 | Weekend in York | Leisure | 212
+:::
+
+::: report Months
+Spent {format="£#,##0.00"}
+across Kind
+
+select Month, Kind, sum(Amount) as Spent
+from Payments
+group by Month, Kind
+order by Month, Spent desc
+:::
+
+::: report Kinds
+Spent {format="£#,##0.00"}
+
+select Kind, sum(Amount) as Spent
+from Payments
+group by Kind
+order by Spent desc
+:::
+
+::: chart Where it goes
+[window Months] {show=stacked title="Spent in each month"}
+[window Kinds] {show=pie title="Spent on each kind"}
+:::
+
+::: grid Plan {rows=7 columns=5}
+A {width=120}
+B:D {format="£#,##0.00" width=120}
+B2:B6 {color=#0000ff}
+1:1 {bold fill=#f0f4fa}
+B1:D1 {align=right}
+A7:E7 {bold top=thin}
+E {width=120}
+
+C2:C6 = SUMIFS(Payments[Amount],Payments[Kind],A2)
+D2:D7 = B2-C2
+E2:E7 = IF(D2<0,"Over","Fine")
+
+| Kind | For three months | Spent | Left | So far
+| Home | 3750
+| Food | 330
+| Transport | 480
+| Health | 150
+| Leisure | 300
+| Total | =SUM(B2:B6) | =SUM(C2:C6)
+:::

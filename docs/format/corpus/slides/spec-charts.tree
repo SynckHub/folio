@@ -1,0 +1,6 @@
+Slide
+  Title
+    "The year is better than the last one"
+  Window("Sales!A1:C5") show="column"
+    Series("Sales!C1:C5") show="line" axis="right" color="orange"
+    Series("Sales!E2:E5") name="Last year" color="grey"

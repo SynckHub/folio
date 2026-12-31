@@ -1,0 +1,84 @@
+Document 0..162
+  Table 0..162
+    Row 0..35
+      Markup 0..1 "|"
+      Cell 1..8
+        Markup 1..2 " "
+        Text 2..7 "plain"
+        Markup 7..8 " "
+      Markup 8..9 "|"
+      Cell 9..16
+        Markup 9..10 " "
+        Text 10..15 "first"
+        Markup 15..16 " "
+      Markup 16..17 "|"
+      Cell 17..24
+        Markup 17..18 " "
+        Text 18..23 "round"
+        Markup 23..24 " "
+      Markup 24..25 "|"
+      Cell 25..33
+        Markup 25..26 " "
+        Text 26..32 "amount"
+        Markup 32..33 " "
+      Markup 33..35 "|\n"
+    HeaderRow 35..104
+      Markup 35..36 "|"
+      HeaderCell 36..46
+        Markup 36..38 "= "
+        Text 38..45 "Default"
+        Markup 45..46 " "
+      Markup 46..47 "|"
+      HeaderCell 47..54
+        Markup 47..49 "= "
+        Text 49..53 "Left"
+        Markup 53..54 " "
+      Markup 54..55 "|"
+      HeaderCell 55..79
+        Markup 55..57 "= "
+        Text 57..63 "Center"
+        Attributes 63..78
+          Markup 63..71 " {align="
+          Alignment(Some(Center)) 71..77 "center"
+          Markup 77..78 "}"
+        Markup 78..79 " "
+      Markup 79..80 "|"
+      HeaderCell 80..102
+        Markup 80..82 "= "
+        Text 82..87 "Right"
+        Attributes 87..101
+          Markup 87..95 " {align="
+          Alignment(Some(Right)) 95..100 "right"
+          Markup 100..101 "}"
+        Markup 101..102 " "
+      Markup 102..104 "|\n"
+    Row 104..162
+      Markup 104..105 "|"
+      HeaderCell 105..127
+        Markup 105..107 "= "
+        Text 107..112 "Later"
+        Attributes 112..126
+          Markup 112..120 " {align="
+          Alignment(Some(Right)) 120..125 "right"
+          Markup 125..126 "}"
+        Markup 126..127 " "
+      Markup 127..128 "|"
+      Cell 128..131
+        Markup 128..129 " "
+        Text 129..130 "b"
+        Markup 130..131 " "
+      Markup 131..132 "|"
+      HeaderCell 132..156
+        Markup 132..134 "= "
+        Text 134..141 "Ignored"
+        Attributes 141..155
+          Markup 141..149 " {align="
+          Alignment(Some(Right)) 149..154 "right"
+          Markup 154..155 "}"
+        Markup 155..156 " "
+      Markup 156..157 "|"
+      Cell 157..160
+        Markup 157..158 " "
+        Text 158..159 "d"
+        Markup 159..160 " "
+      Markup 160..162 "|\n"

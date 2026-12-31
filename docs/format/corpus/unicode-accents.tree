@@ -1,0 +1,9 @@
+Document 0..28
+  Paragraph 0..28
+    Text 0..6 "Café "
+    Bold 6..16
+      Markup 6..8 "**"
+      Text 8..14 "naïve"
+      Markup 14..16 "**"
+    Text 16..27 " and cafe\u{301}"
+    Markup 27..28 "\n"

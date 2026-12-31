@@ -1,0 +1,28 @@
+Document 0..74
+  Paragraph 0..13
+    ClauseEscape 0..1 "\\"
+    Text 1..12 "1. ordinary"
+    Markup 12..13 "\n"
+  Paragraph 13..28
+    Escape 13..15
+      Markup 13..14 "\\"
+      Text 14..15 "("
+    Text 15..27 "iv) ordinary"
+    Markup 27..28 "\n"
+  Paragraph 28..41
+    Escape 28..30
+      Markup 28..29 "\\"
+      Text 29..30 "#"
+    Text 30..40 ". ordinary"
+    Markup 40..41 "\n"
+  Blank 41..42 "\n"
+  Heading(2) 42..59
+    Markup 42..45 "## "
+    ClauseEscape 45..46 "\\"
+    Text 46..58 "4.2 ordinary"
+    Markup 58..59 "\n"
+  Bullet 59..74
+    Markup 59..61 "- "
+    ClauseEscape 61..62 "\\"
+    Text 62..73 "2. ordinary"
+    Markup 73..74 "\n"

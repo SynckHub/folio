@@ -1,0 +1,13 @@
+Document 0..34
+  Paragraph 0..6
+    Text 0..5 "First"
+    Markup 5..6 "\n"
+  Paragraph 6..34
+    Text 6..10 "last"
+    Attributes 10..33
+      Markup 10..13 " {#"
+      Label 13..20 "payment"
+      Markup 20..27 " align="
+      Alignment(Some(Right)) 27..32 "right"
+      Markup 32..33 "}"
+    Markup 33..34 "\n"

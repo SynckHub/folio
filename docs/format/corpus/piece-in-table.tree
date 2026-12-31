@@ -1,0 +1,49 @@
+Document 0..87
+  Table 0..87
+    HeaderRow 0..46
+      Markup 0..1 "|"
+      HeaderCell 1..8
+        Markup 1..3 "= "
+        Text 3..7 "Item"
+        Markup 7..8 " "
+      Markup 8..9 "|"
+      HeaderCell 9..44
+        Markup 9..11 "= "
+        Styled 11..29
+          Markup 11..12 "["
+          Text 12..17 "Price"
+          Attributes 17..29
+            Markup 17..25 "]{color="
+            Color(Some(red)) 25..28 "red"
+            Markup 28..29 "}"
+        Attributes 29..43
+          Markup 29..37 " {align="
+          Alignment(Some(Right)) 37..42 "right"
+          Markup 42..43 "}"
+        Markup 43..44 " "
+      Markup 44..46 "|\n"
+    Row 46..87
+      Markup 46..47 "|"
+      Cell 47..64
+        Markup 47..48 " "
+        Styled 48..63
+          Markup 48..49 "["
+          Text 49..50 "a"
+          LineBreak 50..53 " \\ "
+          Text 53..54 "b"
+          Attributes 54..63
+            Markup 54..61 "]{size="
+            Size(9) 61..62 "9"
+            Markup 62..63 "}"
+        Markup 63..64 " "
+      Markup 64..65 "|"
+      Cell 65..69
+        Markup 65..66 " "
+        Text 66..68 "[a"
+        Markup 68..69 " "
+      Markup 69..70 "|"
+      Cell 70..85
+        Markup 70..71 " "
+        Text 71..84 "b]{color=red}"
+        Markup 84..85 " "
+      Markup 85..87 "|\n"

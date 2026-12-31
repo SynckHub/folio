@@ -1,0 +1,27 @@
+Document 0..90
+  Paragraph 0..90
+    Text 0..4 "Text"
+    Footnote 4..64
+      Markup 4..15 "[footnote: "
+      Text 15..21 "First "
+      Bold 21..29
+        Markup 21..23 "**"
+        Text 23..27 "line"
+        Markup 27..29 "**"
+      Text 29..33 " of "
+      Link 33..62
+        Markup 33..34 "["
+        LinkText 34..40
+          Text 34..40 "a link"
+        Markup 40..42 "]("
+        Target 42..61 "https://example.com"
+        Markup 61..62 ")"
+      Text 62..63 "."
+      Markup 63..64 "]"
+    Text 64..73 " and more"
+    Footnote 73..88
+      Markup 73..83 "[footnote:"
+      Text 83..87 "next"
+      Markup 87..88 "]"
+    Text 88..89 "."
+    Markup 89..90 "\n"

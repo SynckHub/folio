@@ -1,0 +1,17 @@
+Document 0..38
+  Heading(1) 0..15
+    Markup 0..2 "# "
+    Text 2..14 "支払条件"
+    Markup 14..15 "\n"
+  Blank 15..16 "\n"
+  Paragraph 16..38
+    Bold 16..26
+      Markup 16..18 "**"
+      Text 18..24 "定義"
+      Markup 24..26 "**"
+    Text 26..29 "と"
+    Code 29..37
+      Markup 29..30 "`"
+      CodeText 30..36 "契約"
+      Markup 36..37 "`"
+    Markup 37..38 "\n"

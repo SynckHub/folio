@@ -1,0 +1,10 @@
+Document 0..61
+  Paragraph 0..61
+    Text 0..4 "See "
+    Autolink 4..30
+      Target 4..30 "https://example.test/terms"
+    Text 30..41 ". Write to "
+    Autolink 41..59
+      Target 41..59 "legal@example.test"
+    Text 59..60 "."
+    Markup 60..61 "\n"

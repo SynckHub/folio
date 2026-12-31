@@ -1,0 +1,6 @@
+::: slide
+# The year is better than the last one
+[window Sales!A1:C5] {show=column}
+  [series Sales!C1:C5] {show=line axis=right color=orange}
+  [series Sales!E2:E5] {name="Last year" color=grey}
+:::

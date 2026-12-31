@@ -1,0 +1,10 @@
+# Equipment Loan Agreement
+The borrower will return the **portable projector** in *working order*.
+See the [__loan policy__](https://example.org/loan-policy?view=full&lang=en) for handling instructions.
+#. Inspect the case.
+#. Record the serial number.
+| **Item** {lines="all thin" padding=1.5,1} | **Quantity** | {vertical=middle}
+| Projector | 1 | {vertical=middle}
+| Power cord | 1 | {vertical=middle}
+Payment is due within 30 days. {above=14}
+Late returns require written approval. {font=Aptos line-spacing=1.18 first-line=0.12}

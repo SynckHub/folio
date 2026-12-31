@@ -1,0 +1,6 @@
+See https://example.test/a?b=1. Then http://example.test, done!
+(see https://en.wikipedia.org/wiki/Folio_(paper)) and **https://bold.test**
+Write to ada.lovelace+law@mail.example.co.uk or hello@example.test.
+Not links: xhttps://example.test https:// a@b.c1 name@localhost `https://code.test`
+[label](https://target.test) and [https://text.test](#here)
+<https://angle.test>

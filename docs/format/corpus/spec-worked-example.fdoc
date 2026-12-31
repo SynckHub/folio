@@ -1,0 +1,14 @@
+# Share Purchase Agreement {align=center}
+
+This agreement is made on {{sale.date}} between {{parties.seller}} and {{parties.buyer}}.
+
+#. Sale {#sale}
+   #. The Seller sells {{sale.shares}} shares to the Buyer.
+   #. The price is {{= sale.price | words_and_figures}}.[footnote: The price excludes VAT.]
+#. Completion
+   Completion takes place under clause [](#sale).
+
+|= Party |= Shares {align=right} |
+| {{parties.seller}} | {{sale.shares}} |
+
+![Signature block](assets/signature.png "Signed by the parties") {width=40%}

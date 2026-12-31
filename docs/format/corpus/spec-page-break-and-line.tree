@@ -1,0 +1,11 @@
+Document 0..33
+  Paragraph 0..7
+    Text 0..6 "Before"
+    Markup 6..7 "\n"
+  PageBreak 7..20
+    Markup 7..20 "[page break]\n"
+  HorizontalLine 20..27
+    Markup 20..27 "[line]\n"
+  Paragraph 27..33
+    Text 27..32 "After"
+    Markup 32..33 "\n"

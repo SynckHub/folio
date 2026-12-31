@@ -1,0 +1,147 @@
+A document is plain text in Folio's own format, one file (`.fdoc`) in the folio. It looks like Markdown and is not. This page is all there is: Markdown, HTML and codes that are not here print as they stand.
+
+EXAMPLE
+
+# Consulting Agreement {align=center}
+
+This agreement is made on {{terms.date}} between Harbour Studio Ltd (the **“Consultant”**) and {{parties.client}} (the **“Client”**).
+
+[contents]
+
+#. **Services** {#services}
+   #. The Consultant provides the services in the [Schedule](#schedule).
+   #. The Consultant must:
+      #. keep to the agreed dates; and
+      #. report in writing each month.
+
+#. **Fees** {#fees}
+   #. The Client pays {{= price.fee | words_and_figures}} within 30 days of each invoice.[footnote: The fee does not include VAT.]
+
+|= Service |= Days {align=center} |= Fee {align=right} |
+| Review of current contracts | 4 | £3,200.00 |
+| Staff training | 1 | £900.00 |
+| **Total** | **5** | **£4,100.00** |
+
+#. **Ending the agreement**
+   #. Either party may end this agreement with one month’s notice. Clause [](#fees) goes on applying to work already done.
+
+Signed for the Client: ........................................
+
+[page break]
+
+# Schedule {#schedule}
+
+☐ Read the contracts now in use.
+☐ Report on what to change.
+
+[line]
+
+*Dates may move if both parties agree.* {align=right}
+
+LINES
+- A line is a line: each one is a paragraph of its own. Never break a paragraph over several lines. An empty line prints as an empty line: leave one, never two, between paragraphs, around headings and tables, and before a clause that has clauses under it. But where the page setup has paragraph_spacing, the room between the lines is already there: leave none, as in the lines beside them.
+- "# " to "###### " starts a heading, "- " a bullet, "> " a quoted line.
+- "[page break]", "[line]" (a line across the page) and "[contents]" (a table of contents, which Folio fills in, without a heading of its own) stand alone on a line. The list has the sheets and the presentations too: "[contents] {only=documents}" leaves them out, and {levels=2} lists fewer levels.
+- Pages that differ are a document of their own in the folio: a cover, a schedule on its side, an annex with another header. Each document starts on a new page, and the clauses count on through them. `edit` gives a document its pages: {"document": "Cover", "pages": {"cover": "middle"}} makes it a cover, without a header, a footer or a number, and its text at the "top", in the "middle" or at the "bottom". "columns": 2 sets the text in columns, "notes": "end" puts the footnotes after the text as endnotes, and "orientation", "paper" and "margins" are for its paper. `help edit` has the rest.
+- A checkbox is ☐ or ☑ at the start of a line, in place of a bullet. A place to sign is a row of dots. What is still open is a blank in square brackets: [date].
+
+CLAUSES
+- "#. " starts a numbered clause. Folio counts, so write "#." and never the number itself. It prints 1. at the first level, 1.1 under it, (a) under that and (i) under that.
+- A clause under another follows it, with no empty line between them and three more spaces in front. An empty line ends a clause: what comes after it is no longer under it.
+- A paragraph of a clause without a number of its own is a line below it with the same spaces in front.
+- Headings and bullets can be numbered too: "## #. Payment", "- #. First". Clauses after a numbered heading count under it, with no spaces in front.
+- {start=5} at the end of a line starts the count there at 5: #. Payment {start=5}.
+- A number typed by hand, such as "4.2 " or "(a) ", stays as it is. Number new clauses in the way that the ones beside them are. Text that starts with something like a number, and is not one, takes a backslash: \1. January.
+
+LOOKS
+- **bold**, *italic*, __underline__, ~~struck out~~, ==highlighted==, x^2^, H~2~O. Several around the same words go in this order: ***__~~==x==~~__***. A backslash before a punctuation character makes it ordinary text.
+- The end of a line can hold one group: {align=center}, {align=right} or {align=justify} places the line, {#name} names it, and color=red, font="Times New Roman" or size=14 change it. They go together: {align=center color=red #name}. Keep the group that a line has.
+- [some words]{color=red size=14} is for some words. The colours are black, white, red, orange, yellow, green, blue, purple, grey, accent, its tones accent-dark, accent-60, accent-40, accent-20 and accent-10, and codes such as #c00000. Use these only when the request asks for them.
+- language=es-ES in the group of a line, or [some words]{language=fr}, says that this text is in another language than the folio, for its spelling. language=none is for names and codes that nobody should check. Numbers and dates stay as the language of the folio has them.
+- fill=accent-10 colours the ground of a line, and border="1 accent", or top, right, bottom and left, draws lines around it as around a cell. above=12 and below=6 are points of room, line-spacing=1.5 is that of its rows, indent=1 or indent=1,1 is centimetres from the left and the right, and first-line=1.25 is for its first row, which hangs out with a number below 0. caps=small draws its small letters as small capitals, and bold=no is for a heading or a header cell that is not bold; anything else is bold with ** and no other way. Points have at most one decimal, and centimetres and line-spacing two. tabs="8 center, 16 right dots" says where the tab characters of the line go, in centimetres.
+- [some words]{fill=yellow caps=small} is for a piece of a line too. A font can be any that the computer has.
+- These words are the same in sheets and on slides. One that is not known, or that is not for its place, does nothing, and `check` says so.
+- `text in backticks` prints as it stands, and so do the lines between two lines of ```.
+
+REFERENCES AND NOTES
+- A name such as {#late-payment} has lowercase letters, digits and "-", and is there once in all the documents.
+- "[](#late-payment)" prints the number of that clause, so write the word before it: clause [](#late-payment). "[some words](#late-payment)" links words to it. Never refer to a clause by a typed number, and keep the names that are there.
+- "[words](https://example.org)" is a link. A web address by itself is one already.
+- A footnote is written in its sentence, where its number belongs: The fee is fixed.[footnote: Without VAT.] Folio numbers it. Never type its number.
+- A term is defined where it stands in bold and in quotation marks: **“Completion”** means... Write it with its capitals wherever it is used, and define it once.
+
+TABLES
+- A table is a run of lines that start with "|", one line for each row, with no line of dashes. "|=" starts a heading cell, in any row.
+- {align=right}, {align=center} or {width=20%} at the end of a heading cell is for its whole column, and is written nowhere else.
+- {fill=accent-20}, {color=red}, {border=thin} and {top=thick}, {right=...}, {bottom=...} or {left=...} at the end of a cell are for that cell. After the last "|" of a row they are for the whole row: | Total | 1,240 | {fill=accent-10 top=thin bottom=double}. Use them only when the request asks for them.
+- A line is how thick it is (thin, medium, thick or a number of points), then dashed, dotted or double, then its colour, each only if it is needed: {top="2 dashed red"}, {top=thin}. none is no line.
+- A \ with a space on each side starts a new line in a cell: | 1 High Street \ London |. A "|" inside a cell is \|, and two "|" together are an empty cell.
+- A whole table says how it looks in the group of its first cell, as in |= Service {lines=none} |= Fee |, and never on a line of its own: lines=all, rows or none, padding=4, place=center or right, size=9 and font="Georgia". On a row, height=1 is centimetres; on a cell, vertical=middle or bottom.
+- "|<" joins a cell to the one on its left, and "|^" to the one above. The row keeps a "|" for each column: |= Service |= Fees |< |
+
+FIELDS
+- "{{name}}" prints the value of a field: lowercase words of letters, digits and "_", joined by dots, with no spaces inside the braces. The first word is the file that has it: {{parties.buyer}} is "buyer" in fields/parties.json. Give each subject a file, such as parties, price or terms. One without a value prints as its name in square brackets, and `check` lists it.
+- Set it with `edit`: {"field": "parties.buyer", "to": "Alder Ltd"}. It is text, a number, money, a percentage, a date, a time, yes or no, or one of a list. A file that is not there yet is made with its first field. A new field is text unless you say its type: {"field": "terms.start", "type": "date", "to": "2027-04-15"} prints 15 April 2027, and {"field": "price.fee", "type": "money", "currency": "GBP", "to": "450000"} prints £450,000.00. Without the type they print as you wrote them. The types are text, number, money, percent (7.5%), date, time (14:30), yesno, and choice, with "choices": ["Draft", "Signed"].
+- `read` with "fields" gives all of them with their values. Keep the fields that are in a text, unless the request needs other words there.
+
+CALCULATIONS
+- "{{= expression }}" or "{{= expression | format }}" in a text: {{= price.total * 0.2 | money}}. A field can be calculated too: {"field": "price.deposit", "type": "money", "currency": "GBP", "to": "= price.total * 0.1"}.
+- Use numbers, names of fields, + - * / and parentheses. Money can be added to money, and multiplied or divided by a number. A percentage is a decimal, 0.2, or a field of type percent.
+- round(x, places), min(a, b), max(a, b), add_days(date, n), add_months(date, n), add_years(date, n), days_between(a, b).
+- Formats: number, money, percent, date, words ("six hundred"), words_and_figures ("four hundred pounds (£400.00)").
+- A calculation that the folio uses more than once is a field with "inputs", what it is given each time: {"field": "price.penalty", "type": "money", "currency": "GBP", "inputs": "days: number, amount: money", "to": "= days * amount * 0.001"}. Then {{= price.penalty(30, price.total)}} in a text, and =price.penalty(30, B2) in a cell. The types of inputs are number, money, percent and date, and a date is given as a field or a cell. It can use fields and other calculations. To change the rule, change that field and nothing else.
+- For more than a few of them, use a sheet.
+
+FROM THE SHEETS
+- A document never copies a number of a sheet by hand: it says where it comes from, and the value follows by itself with each `edit`.
+- A field: {"field": "price.total", "from": "Terms!Price"}. In the text it is {{price.total}} as any other.
+- A table: {from=...} at the end of its first cell, |= {from=Payments} |. Write only that line, and `edit` fills in the rows. It keeps the {align=right} and {width=20%} of each column. Never change its cells by hand.
+- The source is a whole section, Payments, or a part of one as a formula writes it: Terms!Price, Payments[Total], Terms!A1:C8. With a space it goes in quotes: {from="Open by client"}, {from="'Open by client'!A1:B9"}.
+- A new field gets the type that fits its cell. With "type": "text" it says exactly what the cell shows, such as £94,691 or a word, and money always has its pence.
+- A field takes one cell. Use a name, Terms!Price, rather than a cell, Terms!B7: it says what it is, and stays right. `edit` refuses a source that is not there, and `check` lists those that went away.
+
+TEXT THAT REPEATS
+- Lines that are there once for each row of a table of the sheets, such as a clause for each seller, stand between two lines of their own:
+::: for each seller in Sellers
+#. **[[seller.Name]]** sells [[seller.Shares]] shares.
+:::
+- "seller" is a word of yours for one row, and Sellers is the table, or a range whose first row has the names of the columns. [[seller.Name]] is what the column Name shows. It works for clauses, bullets, paragraphs, signatures and rows of a document's table.
+- Use it for any list of people or things of which there can be more or fewer, and never write the same clause by hand for each one. To add a seller, add a row to the table.
+- A value of a row cannot stand inside {{ }} or {{= }}: what is calculated from it is a column of the table. One repeat cannot stand inside another.
+
+BOXES
+- Lines of the text in a box, such as a note or a warning, stand between two lines of their own:
+::: box {fill=accent-10 corner=6}
+**Before you sign**
+- Read the schedule.
+:::
+- fill, border="1 accent", corner=6 (round corners) and padding=12 (the room inside) are its looks, in points, each only if it is needed. The lines are ordinary lines, not indented: headings, lists, tables and text that repeats can stand there. ::: box and ::: are the edges of the box and print as such, half a line outside it and half inside, so put no empty lines around it. One box cannot stand inside another.
+
+PICTURES
+- A picture is a line such as ![what it shows](assets/logo.png "Caption") {width=40% align=center}. You can change its words and its group, and move the line, but only a person can add a picture.
+
+- A picture can stand among the words of a line, as a logo in a header does: ![Logo](assets/logo.png){box=3x0} Alder Ltd. box is its width and height in centimetres, and a 0 keeps it in proportion.
+- "[text]" with a place, and lines below it that start with two spaces, stands apart from the text, somewhere on the page: [text] {at=11,2 box=6x3 fill=accent-10 border="1 accent"}. at is its place and box its size, in centimetres. Keep the group of one that is there, and use ::: box for a box in the text.
+
+HEADERS AND FOOTERS
+- "[header]" or "[footer]" alone on a line, with lines below it that start with two spaces, holds what stands at the top or the foot of every page from there on, so it goes at the start of the document. Those lines can be text with {{page}} and {{pages}}, pictures and tables, with the looks of any line. {pages=first} after it is for the first page only, and {pages=even} for pages with an even number. They are outside the text: their lines have no line number.
+- For one line of plain text, the settings header and footer below are enough. Where the text has its own, they are not shown.
+
+THE PAGE
+These settings are fields of the folio, for all its documents. Set them with `edit`; an empty value goes back to the first one here.
+- title: that of the PDF and Word files. language: that of the text, such as en-GB or es-ES, for its spelling and for how numbers look: €1,234.50 in English, 1.234,50 € in Spanish. Set it whenever the text is not in English. number_format, for numbers that look otherwise: 1,234.56, 1.234,56, 1 234,56 or 1’234.56. Whatever they look like, write numbers as 1250.50 here and in the sheets, which `show` has so too.
+- output, what the folio comes out as: paper, for documents, sheets and slides all on the paper below, or screen, for each slide to fill a page of its own size.
+- paper: a4, letter, legal, a3, a5 or a size such as 17 cm x 24 cm. margins: normal, compact, wide, or a length such as 2.5 cm; an edge that differs comes after it: normal, left 4 cm. sides that it prints on: one, two. print: everything, for the sheets and the presentations to print with the documents in the app; empty for only the documents, which is what this program prints.
+- font: Arial, Times New Roman, Calibri, Cambria, Courier New, Garamond, Georgia, Source Serif 4, Inter, or the name of another one. font_size: 12, or from 6 to 72. font_color, of all text that says no other: black, or a colour from above. line_spacing: 1, or from 0.5 to 5. paragraph_spacing, the points after each line: 0, or up to 72.
+- heading_font and heading_color: as the text, or a font and a colour from above.
+- heading_1 to heading_6, item_1 to item_6 and paragraph: how the headings of a level, the items of a list and the other lines look, in the words that a line can have, such as size=20 color=accent above=12 below=4. list_spacing: the points between items of a list. hyphenation: none, for no broken words.
+- numbering of clauses: legal (1., 1.1, (a), (i)), decimal (1.1.1).
+- header, footer: one text is centred; "left | right" and "left | centre | right" stand at the sides. {{page}} is the page number, {{pages}} how many there are, both without covers, and {{name}} a field. An empty footer has the page number, and none leaves it out.
+- For more than one line of plain text, or for one document alone, "[header]" or "[footer]" alone on a line at the start of a document, with lines below it that start with two spaces, holds what stands on its pages: text, pictures, tables. The documents after it have it too, until one has its own; an empty one leaves the place empty. {pages=first} after it is for the first page only, {pages=even} for the even ones.
+- watermark: a word or two across every page, such as DRAFT.
+- line_numbers beside the text: written, page, document. line_number_size, line_number_ink (grey, black), line_number_step.
+
+HOW TO WORK
+- Read a document, or in a long one find the passage, before you change it. To compare or review, read all of it.
+- After you add, move, remove or rename something, look for what refers to it or to its neighbours, and put it right. Then `check`.
+- Add a long text in parts, one section with each edit. An empty "old" adds to the end.

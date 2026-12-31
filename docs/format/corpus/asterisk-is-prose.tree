@@ -1,0 +1,8 @@
+Document 0..26
+  Paragraph 0..15
+    Text 0..14 "* Not a bullet"
+    Markup 14..15 "\n"
+  Bullet 15..26
+    Markup 15..17 "- "
+    Text 17..25 "A bullet"
+    Markup 25..26 "\n"

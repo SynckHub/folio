@@ -1,0 +1,122 @@
+Document 0..181
+  Table 0..38
+    Row 0..19
+      Markup 0..1 "|"
+      Cell 1..4
+        Markup 1..2 " "
+        Text 2..3 "a"
+        Markup 3..4 " "
+      Markup 4..5 "|"
+      Cell 5..17
+        Markup 5..6 " "
+        Text 6..7 "b"
+        Attributes 7..16
+          Markup 7..9 " {"
+          Unknown 9..15 "from=S"
+          Markup 15..16 "}"
+        Markup 16..17 " "
+      Markup 17..19 "|\n"
+    Row 19..38
+      Markup 19..20 "|"
+      Cell 20..32
+        Markup 20..21 " "
+        Text 21..22 "c"
+        Attributes 22..31
+          Markup 22..24 " {"
+          Unknown 24..30 "from=S"
+          Markup 30..31 "}"
+        Markup 31..32 " "
+      Markup 32..33 "|"
+      Cell 33..36
+        Markup 33..34 " "
+        Text 34..35 "d"
+        Markup 35..36 " "
+      Markup 36..38 "|\n"
+  Blank 38..39 "\n"
+  Table 39..57
+    Row 39..57
+      Markup 39..40 "|"
+      Cell 40..51
+        Markup 40..41 " "
+        Text 41..50 "a {from=}"
+        Markup 50..51 " "
+      Markup 51..52 "|"
+      Cell 52..55
+        Markup 52..53 " "
+        Text 53..54 "b"
+        Markup 54..55 " "
+      Markup 55..57 "|\n"
+  Blank 57..58 "\n"
+  Table 58..90
+    Row 58..90
+      Markup 58..59 "|"
+      Cell 59..84
+        Markup 59..60 " "
+        Text 60..83 "a {from=Open by client}"
+        Markup 83..84 " "
+      Markup 84..85 "|"
+      Cell 85..88
+        Markup 85..86 " "
+        Text 86..87 "b"
+        Markup 87..88 " "
+      Markup 88..90 "|\n"
+  Blank 90..91 "\n"
+  Table 91..114
+    Row 91..114
+      Markup 91..92 "|"
+      Cell 92..108
+        Markup 92..93 " "
+        Text 93..107 "a {from=\"Open}"
+        Markup 107..108 " "
+      Markup 108..109 "|"
+      Cell 109..112
+        Markup 109..110 " "
+        Text 110..111 "b"
+        Markup 111..112 " "
+      Markup 112..114 "|\n"
+  Blank 114..115 "\n"
+  Table 115..141
+    Row 115..141
+      Markup 115..116 "|"
+      Cell 116..135
+        Markup 116..117 " "
+        Text 117..118 "a"
+        Attributes 118..134
+          Markup 118..120 " {"
+          Unknown 120..126 "from=S"
+          Markup 126..132 " from="
+          Source 132..133 "T"
+          Markup 133..134 "}"
+        Markup 134..135 " "
+      Markup 135..136 "|"
+      Cell 136..139
+        Markup 136..137 " "
+        Text 137..138 "b"
+        Markup 138..139 " "
+      Markup 139..141 "|\n"
+  Blank 141..142 "\n"
+  Table 142..164
+    Row 142..164
+      Markup 142..143 "|"
+      Cell 143..158
+        Markup 143..144 " "
+        Text 144..145 "a"
+        Attributes 145..157
+          Markup 145..147 " {"
+          Unknown 147..156 "from=\" S\""
+          Markup 156..157 "}"
+        Markup 157..158 " "
+      Markup 158..159 "|"
+      Cell 159..162
+        Markup 159..160 " "
+        Text 160..161 "b"
+        Markup 161..162 " "
+      Markup 162..164 "|\n"
+  Blank 164..165 "\n"
+  Paragraph 165..181
+    Text 165..171 "A line"
+    Attributes 171..180
+      Markup 171..173 " {"
+      Unknown 173..179 "from=S"
+      Markup 179..180 "}"
+    Markup 180..181 "\n"

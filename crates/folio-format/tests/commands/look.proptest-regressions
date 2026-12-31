@@ -1,0 +1,12 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 29832d4bc18cbd01eda8eef3c2e749584243d27a05e0eebdd64fa9e6cf34f69b # shrinks to parts = ["one ", "\n| ", "\n"], ends = (0, 6), change = Color(Some(Red))
+cc 05b9e4942579ae538621d5ccfbb2e3dd3a28feacfb4b53093912ea5d1af41872 # shrinks to parts = ["[x y]{color=blue}", "*fi ve*", "[x y]{color=blue}", "\n# ", "*fi ve*", "*fi ve*", "\n| ", "\n# ", "\n# "], ends = (119, 0), change = Color(Some(Red))
+cc 0ac5842493be5f84426f48374778b763f242d72b77baca45565764678d9d5050 # shrinks to parts = ["*fi ve*", "*fi ve*", "[**z**]{size=14 color=red}", " three", "*fi ve*", "one "], ends = (18, 116), change = Clear
+cc 1fb10dbd424cc9a6acd9444c72bbed42ed5c19f878f592cf78aac31e65e6623d # shrinks to parts = [" {color=green}\n", "[**z**]{size=14 color=red}", "[●]", "^six^"], ends = (146, 0), change = Color(Some(Blue))
+cc dba042b00f7d08d4af0702f1d79cbac708716472d31cad38911e3acd25b21572 # shrinks to parts = ["one ", "one ", "one ", "\n| ", "one ", " {color=green}\n"], ends = (175, 16), change = Color(Some(red))
+cc 07e2a13a74e70635b562d5df88869cd7e40eb6efef3ecd3135a715a8bcc72506 # shrinks to parts = ["[a link](https://a.example)", "**four** ", " three", "~~a [b]{size=9} c~~", " {caps=small weight=bold}\n"], ends = (0, 89), change = Clear

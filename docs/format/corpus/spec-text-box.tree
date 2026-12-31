@@ -1,0 +1,45 @@
+Document 0..190
+  TextBox 0..128
+    Markup 0..6 "[text]"
+    Attributes 6..79
+      Markup 6..8 " {"
+      Look 8..15 "at=11,0"
+      Markup 15..16 " "
+      Look 16..23 "box=5x2"
+      Markup 23..24 " "
+      Look 24..36 "fill=#eef3f8"
+      Markup 36..37 " "
+      Look 37..57 "border=\"thin accent\""
+      Markup 57..58 " "
+      Look 58..66 "margin=6"
+      Markup 66..67 " "
+      Look 67..78 "wrap=around"
+      Markup 78..79 "}"
+    Markup 79..80 "\n"
+    Paragraph 80..103
+      Markup 80..82 "  "
+      Bold 82..102
+        Markup 82..84 "**"
+        Text 84..100 "Reply by 30 June"
+        Markup 100..102 "**"
+      Markup 102..103 "\n"
+    Paragraph 103..128
+      Markup 103..105 "  "
+      Text 105..108 "to "
+      Autolink 108..127
+        Target 108..127 "legal@alder.example"
+      Markup 127..128 "\n"
+  HorizontalLine 128..175
+    Markup 128..134 "[line]"
+    Attributes 134..174
+      Markup 134..136 " {"
+      Look 136..142 "at=0,4"
+      Markup 142..143 " "
+      Look 143..150 "to=16,4"
+      Markup 150..151 " "
+      Look 151..173 "border=\"medium accent\""
+      Markup 173..174 "}"
+    Markup 174..175 "\n"
+  Paragraph 175..190
+    Text 175..189 "Dear Ms Smith,"
+    Markup 189..190 "\n"

@@ -1,0 +1,5 @@
+Document 0..15
+  Heading(2) 0..15
+    Markup 0..4 "\t## "
+    Text 4..14 "Άρθρο"
+    Markup 14..15 "\n"

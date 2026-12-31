@@ -1,0 +1,7 @@
+Slide
+  Title
+    "Potential buyers"
+  Window("Buyers") columns="Buyer, Value, Rating, Why"
+  Row
+    Window("Terms!A1:C8") title="Terms"
+    Window("Payments by month") title="Payments" show="column"

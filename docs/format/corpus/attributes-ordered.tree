@@ -1,0 +1,14 @@
+Document 0..41
+  Clause 0..41
+    AutomaticNumber 0..2 "#."
+    Markup 2..3 " "
+    Text 3..8 "Start"
+    Attributes 8..40
+      Markup 8..16 " {start="
+      Start(7) 16..19 "007"
+      Markup 19..26 " align="
+      Alignment(Some(Right)) 26..31 "right"
+      Markup 31..33 " #"
+      Label 33..39 "target"
+      Markup 39..40 "}"
+    Markup 40..41 "\n"

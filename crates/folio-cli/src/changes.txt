@@ -1,0 +1,13 @@
+For documents:
+{"document": "Agreement", "old": "within 30 days", "new": "within 45 days"} replaces text that is there exactly once in that document (or everywhere in it, with "all": true). An empty "old" adds "new" to its end.
+{"document": "Agreement", "text": "..."} gives a document a whole new text.
+{"new_document": "Schedule 1", "text": "..."} adds a document.
+{"document": "Prices", "pages": {"orientation": "landscape", "paper": "a3", "margins": "2 cm"}} gives one document pages of its own; "" goes back to those of the folio. "columns": 2 or 3 sets its text in columns, and "notes": "end" puts its footnotes after its text. "cover": "top", "middle" or "bottom" makes it a cover, with its text there. A new document can have "pages" too.
+{"field": "price.total", "to": "450000.00"} gives a field a value. It keeps its type. A new one is text, or what "type" says: "number", "percent", "date", "time", "yesno", "money" with "currency": "GBP", or "choice" with "choices": ["Draft", "Signed"]. With "to": "= price.total * 0.1" it is calculated, and with "inputs": "days: number, amount: money" too it is a calculation to use as price.penalty(30, 5000). The settings of the page are fields too: {"field": "paper", "to": "letter"}.
+{"field": "price.total", "from": "Terms!Price"} gives a field its value from a sheet, now and whenever that changes. A new field gets the type that fits: money for a cell that shows £900,000. With "from": "" it keeps the value that it has.
+{"rename": "Schedule 1", "to": "Fees"} gives a document another name, and {"delete": "Schedule 1"} deletes it.
+{"move": "Schedule 1", "after": "Agreement"} puts a document, a sheet or a presentation after another part, and "before" puts it before one. A new part is moved in an edit after the one that adds it.
+{"move": "Notes", "to": "support"} puts it in Support, and "to": "main" takes it out. Support is where a folio keeps what helps to make it and is not sent: it works as before, and an export to PDF or Word leaves it out. A file of fields ("price"), "assets" and "properties" are moved the same ways.
+For presentations:
+{"presentation": "Board deck", "old": "Six buyers", "new": "Five buyers"} changes one as a document is changed, and an empty "old" adds slides to its end. {"presentation": "Board deck", "text": "..."} gives it a whole new text, and {"new_presentation": "Board deck", "text": "..."} adds one. "rename" and "delete" are as for documents.
+For sheets:

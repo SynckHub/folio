@@ -1,0 +1,17 @@
+[package]
+name = "sheet-links"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+folio-format = { path = "../folio-format" }
+sheet-core = { path = "../sheet-core" }
+sheet-format = { path = "../sheet-format" }
+slide-format = { path = "../slide-format" }
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+{
+  "com.synckhub.folio": {
+    "version": 1,
+    "description": "Services agreement with statements of work and a separate fee schedule.",
+    "license": "CC0-1.0",
+    "parts": [
+      {
+        "id": "0728e9a75fdf5396a3fff722a3f87a51",
+        "file": "text.fdoc",
+        "name": "Agreement"
+      },
+      {
+        "id": "06acee8072b55826ab1064c13c56f45c",
+        "file": "schedule-1.fdoc",
+        "name": "Schedule 1 · Fees"
+      }
+    ]
+  }
+}

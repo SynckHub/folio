@@ -1,0 +1,27 @@
+#!/bin/sh
+# Builds what a web page needs to read a folio, into target/web: folio_web.js and
+# folio_web_bg.wasm. synckhub.com takes it from there with FOLIO_WEB_DIR.
+#
+# SQLite is C, and the tools of Apple cannot make it for a browser: brew install llvm binaryen
+set -eu
+cd "$(dirname "$0")/.."
+
+out=target/web
+target=wasm32-unknown-unknown
+llvm=${LLVM:-/opt/homebrew/opt/llvm/bin}
+version=$(sed -n '/^name = "wasm-bindgen"$/{n;s/version = "\(.*\)"/\1/p;}' Cargo.lock)
+tools=target/tools/wasm-bindgen-$version
+
+if [ ! -x "$tools/bin/wasm-bindgen" ]; then
+    cargo install --locked --root "$tools" wasm-bindgen-cli --version "$version"
+fi
+CC_wasm32_unknown_unknown=$llvm/clang AR_wasm32_unknown_unknown=$llvm/llvm-ar \
+    CARGO_PROFILE_RELEASE_OPT_LEVEL=s \
+    cargo build --release --lib --target $target -p folio-web
+rm -rf "$out"
+"$tools/bin/wasm-bindgen" --target web --no-typescript --out-dir "$out" \
+    target/$target/release/folio_web.wasm
+wasm-opt -Os --enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext \
+    --enable-mutable-globals --enable-reference-types --enable-multivalue \
+    "$out/folio_web_bg.wasm" -o "$out/folio_web_bg.wasm"
+ls -l "$out"

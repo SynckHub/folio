@@ -1,0 +1,31 @@
+[package]
+name = "sheet-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+folio-format = { path = "../folio-format" }
+iana-time-zone = "0.1.65"
+ironcalc_base = { path = "../../vendor/ironcalc/base" }
+sheet-format = { path = "../sheet-format" }
+rusqlite = { version = "0.39", features = ["bundled", "column_decltype", "hooks", "limits", "functions"] }
+serde = { version = "1", features = ["derive"] }
+# Numbers come back exactly as they were.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+slide-format = { path = "../slide-format" }
+similar = "=2.7.0"
+web-time = "1.1"
+
+[dev-dependencies]
+ironcalc_base = { path = "../../vendor/ironcalc/base", features = ["mock_time"] }
+proptest = { version = "1", default-features = false, features = ["std"] }
+tempfile = "3"
+
+[lints]
+workspace = true

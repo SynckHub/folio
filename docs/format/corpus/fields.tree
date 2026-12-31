@@ -1,0 +1,17 @@
+Document 0..35
+  Paragraph 0..35
+    Field 0..9
+      Markup 0..2 "{{"
+      FieldName 2..7 "buyer"
+      Markup 7..9 "}}"
+    Text 9..10 " "
+    Field 10..28
+      Markup 10..12 "{{"
+      FieldName 12..26 "field.name_2_x"
+      Markup 26..28 "}}"
+    Text 28..29 " "
+    Field 29..34
+      Markup 29..31 "{{"
+      FieldName 31..32 "x"
+      Markup 32..34 "}}"
+    Markup 34..35 "\n"

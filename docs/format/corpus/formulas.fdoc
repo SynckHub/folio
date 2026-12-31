@@ -1,0 +1,6 @@
+**{{= a.b - 0.1 | number}}** and [{{= 0.25 | percent}}](x).
+
+|= Amount |= Result {align=right} |
+| {{a.b}} | {{= a.b * 3 | words_and_figures}} |
+
+`{{= 1 + 2}}` {{= 1 +}}

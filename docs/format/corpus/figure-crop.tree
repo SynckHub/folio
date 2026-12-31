@@ -1,0 +1,27 @@
+Document 0..95
+  Figure 0..53
+    Markup 0..2 "!["
+    Alt 2..6
+      Text 2..6 "Plan"
+    Markup 6..8 "]("
+    Target 8..23 "assets/plan.png"
+    Markup 23..24 ")"
+    Attributes 24..52
+      Markup 24..31 " {crop="
+      Crop(10,0,5.5,0) 31..41 "10,0,5.5,0"
+      Markup 41..48 " width="
+      Width(60) 48..51 "60%"
+      Markup 51..52 "}"
+    Markup 52..53 "\n"
+  Figure 53..95
+    Markup 53..55 "!["
+    Alt 55..59
+      Text 55..59 "Plan"
+    Markup 59..61 "]("
+    Target 61..76 "assets/plan.png"
+    Markup 76..77 ")"
+    Attributes 77..94
+      Markup 77..79 " {"
+      Unknown 79..93 "crop=60,0,40,0"
+      Markup 93..94 "}"
+    Markup 94..95 "\n"

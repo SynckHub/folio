@@ -1,0 +1,68 @@
+Document 0..198
+  Box 0..65
+    Markup 0..7 "::: box"
+    Attributes 7..64
+      Markup 7..9 " {"
+      Look 9..23 "fill=accent-10"
+      Markup 23..24 " "
+      Look 24..41 "border=\"1 accent\""
+      Markup 41..42 " "
+      Look 42..50 "corner=6"
+      Markup 50..51 " "
+      Look 51..63 "padding=8,12"
+      Markup 63..64 "}"
+    Markup 64..65 "\n"
+  Heading(1) 65..83
+    Markup 65..67 "# "
+    Text 67..82 "Before you sign"
+    Markup 82..83 "\n"
+  Blank 83..84 "\n"
+  Bullet 84..119
+    Markup 84..86 "- "
+    Text 86..89 "One"
+    Markup 89..90 "\n"
+    Box 90..100
+      Markup 90..99 "  ::: box"
+      Markup 99..100 "\n"
+    Paragraph 100..111
+      Markup 100..102 "  "
+      Text 102..110 "Under it"
+      Markup 110..111 "\n"
+    BlockEnd 111..119
+      Markup 111..119 "  :::  \n"
+  Table 119..129
+    Row 119..129
+      Markup 119..120 "|"
+      Cell 120..123
+        Markup 120..121 " "
+        Text 121..122 "a"
+        Markup 122..123 " "
+      Markup 123..124 "|"
+      Cell 124..127
+        Markup 124..125 " "
+        Text 125..126 "b"
+        Markup 126..127 " "
+      Markup 127..129 "|\n"
+  BlockEnd 129..133
+    Markup 129..133 ":::\n"
+  Box 133..143
+    Markup 133..142 ":::\tbox  "
+    Markup 142..143 "\n"
+  Repeat 143..174
+    Markup 143..156 "::: for each "
+    RecordName 156..162 "seller"
+    Markup 162..166 " in "
+    Source 166..173 "Sellers"
+    Markup 173..174 "\n"
+  Paragraph 174..190
+    RecordValue 174..189
+      Markup 174..176 "[["
+      RecordName 176..182 "seller"
+      Text 182..183 "."
+      ColumnName 183..187 "Name"
+      Markup 187..189 "]]"
+    Markup 189..190 "\n"
+  BlockEnd 190..194
+    Markup 190..194 ":::\n"
+  BlockEnd 194..198
+    Markup 194..198 ":::\n"

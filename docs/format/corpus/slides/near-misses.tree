@@ -1,0 +1,68 @@
+Slide
+  Title
+    "What people write by mistake"
+  Text
+    "[row]{fill=accent}"
+    "  Next to it"
+  Text
+    "[Text]"
+    "  With a capital"
+  Text
+    "[image assets/logo.png]"
+    "[chart Payments by month]"
+  Text margin="4"
+    "| A table | in a text |"
+    "| does not | show |"
+    ""
+    "![Logo](assets/logo.png)"
+    "[contents]"
+    "[row]"
+    "  [text] {at=1,1}"
+Slide
+  Title
+    "What is right as it is"
+  Text
+    "The price is payable on"
+    "[date]"
+    "[Number]"
+    "\\[number]"
+    "[name of the buyer] {align=center color=red}"
+    "[text]{color=red}"
+    "With a space before it, this ends nothing:"
+    " :::"
+    " ::: slide"
+  Text
+    "[line]"
+    "[date]"
+Slide
+  Title
+    "How words and cells look"
+  Text
+    "[High]{color=red} and [low]{shade=red}, or {color=red} first"
+  Table
+    "| {fill=orange} High | Low {fill=green} | \\{fill=red} so | {{price}} |"
+    "| | {fill=red} | {name} | {tone=red} |"
+Slide
+  Title
+    "What marks point at"
+  Window("Buyers") columns="Buyer, [Price, net], Why"
+    Circle on="'Smith [UK]'[Price, net]"
+    Circle on="'10:30'"
+    Circle on="[2027]:[2029]"
+    Circle on="Smith [UK] Ltd"
+  Window("Buyers") columns="Buyer,, Why"
+3: `[row]` is shown as text: write a space between it and what follows, `[row] {`
+6: `[Text]` is shown as text: a kind has small letters, `[text]`
+9: `[image assets/logo.png]` is shown as text: a picture is written `![what it shows](assets/photo.jpg)`
+10: `[chart Payments by month]` is shown as text: a part of a sheet is written with its name, `[window Payments by month]`
+13: a table inside a text is not shown: write it below the text, after a blank line and with the spaces of the head
+16: a picture inside a text is not shown: write it below the text, with the spaces of the head
+17: a slide has no table of contents, so nobody sees this
+18: `[row]` stands inside a text, so it is shown as text: give it the spaces of the head above, or fewer
+19: `[text]` stands inside a text, so it is shown as text: give it the spaces of the head above, or fewer
+38: `shade=red` does nothing: it is not known here
+38: `{color=red}` is shown as text: it goes after the words, at the end of the cell or of the line
+39: `{fill=orange}` is shown as text: it goes after the words, at the end of the cell or of the line
+40: `tone=red` does nothing: it is not known here
+48: `on` must be cells such as `C4:E4`, a record, `Alder[Price]` or `[Price]`. A record with `:`, `[` or `]` in it goes between `'`, `'Smith [UK]'[Price]`; now it does nothing
+49: `columns` must be names of columns with commas between them, `Buyer, Price`, and in brackets one that has a comma itself, `[Price, net]`; now it does nothing

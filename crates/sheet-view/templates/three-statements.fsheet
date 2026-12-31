@@ -1,0 +1,157 @@
+::: text About these statements
+# Three statements
+
+Harbour Foods, in millions of pounds. What is typed is blue; everything else is calculated from it.
+
+The interest is on the average of the opening and the closing balances, so it depends on the cash, which depends on the interest. That loop is intended, and settles by itself.
+:::
+
+::: grid Drivers {rows=15 columns=7 freeze=B2}
+A {width=250}
+B:G {width=90}
+1:1 {bold fill=#eef3f8 bottom=thin}
+B1:G1 {align=right}
+C2:G6 {color=#0000ff format="0.0%"}
+C7:G9 {color=#0000ff}
+C10:G13 {color=#0000ff format="0.0%"}
+C14:G15 {color=#0000ff}
+
+| | 2025 | 2026E | 2027E | 2028E | 2029E | 2030E
+| Revenue growth | | 0.08 | 0.07 | 0.06 | 0.05 | 0.04
+| Gross margin | | 0.42 | 0.42 | 0.425 | 0.43 | 0.43
+| Operating costs, % of revenue | | 0.22 | 0.22 | 0.215 | 0.21 | 0.21
+| Capital expenditure, % of revenue | | 0.09 | 0.08 | 0.06 | 0.05 | 0.05
+| Depreciation, % of opening fixed assets | | 0.1 | 0.1 | 0.1 | 0.1 | 0.1
+| Receivable days | | 45 | 45 | 44 | 43 | 42
+| Inventory days | | 60 | 60 | 58 | 56 | 55
+| Payable days | | 50 | 50 | 50 | 50 | 50
+| Tax | | 0.25 | 0.25 | 0.25 | 0.25 | 0.25
+| Dividends, % of net income | | 0.3 | 0.3 | 0.3 | 0.3 | 0.3
+| Interest on debt | | 0.06 | 0.06 | 0.06 | 0.06 | 0.06
+| Interest on cash | | 0.02 | 0.02 | 0.02 | 0.02 | 0.02
+| Minimum cash | | 20 | 20 | 20 | 20 | 20
+| Loan repayment | | 15 | 15 | 15 | 15 | 15
+:::
+
+::: grid Income {rows=12 columns=7 freeze=B2}
+A {width=250}
+B:G {width=90 format="#,##0.0;(#,##0.0);-"}
+1:1 {bold fill=#eef3f8 bottom=thin format=none}
+B1:G1 {align=right}
+B2:B12 {color=#0000ff}
+4:4 {bold top=thin}
+7:7 {bold top=thin}
+12:12 {bold top=thin}
+B4 {color=none}
+B7 {color=none}
+B10 {color=none}
+B12 {color=none}
+
+B1:G1 = Drivers!B1
+C2:G2 = B2*(1+Drivers!C2)
+C3:G3 = -C2*(1-Drivers!C3)
+B4:G4 = B2+B3
+C5:G5 = -C2*Drivers!C4
+C6:G6 = -Balance!B5*Drivers!C6
+B7:G7 = SUM(B4:B6)
+C8:G8 = -AVERAGE(SUM(Balance!B8:B9),SUM(Balance!C8:C9))*Drivers!C12
+C9:G9 = AVERAGE(Balance!B2,Balance!C2)*Drivers!C13
+B10:G10 = SUM(B7:B9)
+C11:G11 = -MAX(C10,0)*Drivers!C10
+B12:G12 = B10+B11
+loop C8:G9
+
+|
+| Revenue | 500
+| Cost of sales | -290
+| Gross profit
+| Operating costs | -112
+| Depreciation | -24
+| Operating profit (EBIT)
+| Interest on debt | -8
+| Interest on cash | 0.5
+| Profit before tax
+| Tax | -16.6
+| Net income
+:::
+
+::: chart Revenue and profit
+[window] {show=column title="Revenue and operating profit" labels=Income!B1:G1 width=640}
+  [series Income!B2:G2] {name="=Income!A2"}
+  [series Income!B7:G7] {name="=Income!A7"}
+:::
+
+::: grid Balance {rows=12 columns=7 freeze=B2}
+A {width=250}
+B:G {width=90 format="#,##0.0;(#,##0.0);-"}
+1:1 {bold fill=#eef3f8 bottom=thin format=none}
+B1:G1 {align=right}
+B2:B11 {color=#0000ff}
+6:6 {bold top=thin color=none}
+12:12 {bold top=thin color=none}
+
+B1:G1 = Drivers!B1
+C2:G2 = 'Cash flow'!C13
+C3:G3 = Income!C2*Drivers!C7/365
+C4:G4 = -Income!C3*Drivers!C8/365
+C5:G5 = B5-'Cash flow'!C8+Income!C6
+B6:G6 = SUM(B2:B5)
+C7:G7 = -Income!C3*Drivers!C9/365
+C8:G8 = B8+'Cash flow'!C12
+C9:G9 = B9+'Cash flow'!C9
+C10:G10 = B10
+C11:G11 = B11+Income!C12+'Cash flow'!C10
+B12:G12 = SUM(B7:B11)
+check B6:G6 = B12:G12
+
+|
+| Cash | 25
+| Receivables | 62
+| Inventory | 48
+| Fixed assets | 240
+| Total assets
+| Payables | 40
+| Revolver | 10
+| Loan | 120
+| Share capital | 100
+| Retained earnings | 105
+| Total liabilities and equity
+:::
+
+::: grid Cash flow {rows=13 columns=7 freeze=B2}
+A {width=250}
+B:G {width=90 format="#,##0.0;(#,##0.0);-"}
+1:1 {bold fill=#eef3f8 bottom=thin format=none}
+B1:G1 {align=right}
+7:7 {bold top=thin}
+11:11 {bold top=thin}
+13:13 {bold top=thin}
+
+B1:G1 = Drivers!B1
+C2:G2 = Income!C12
+C3:G3 = -Income!C6
+C4:G4 = Balance!B3-Balance!C3
+C5:G5 = Balance!B4-Balance!C4
+C6:G6 = Balance!C7-Balance!B7
+C7:G7 = SUM(C2:C6)
+C8:G8 = -Income!C2*Drivers!C5
+C9:G9 = -MIN(Drivers!C15,Balance!B9)
+C10:G10 = -MAX(Income!C12,0)*Drivers!C11
+C11:G11 = Balance!B2+SUM(C7:C10)
+C12:G12 = MAX(Drivers!C14-C11,-Balance!B8)
+C13:G13 = C11+C12
+
+|
+| Net income
+| Depreciation
+| Change in receivables
+| Change in inventory
+| Change in payables
+| Cash from operations
+| Capital expenditure
+| Loan repayment
+| Dividends
+| Cash before the revolver
+| Revolver drawn (repaid)
+| Closing cash
+:::

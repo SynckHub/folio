@@ -1,0 +1,112 @@
+[
+  {
+    "context": "Folio",
+    "bindings": {
+      "ctrl-n": "folio::NewDocument",
+      "ctrl-shift-n": "folio::NewFromTemplate",
+      "ctrl-o": "folio::OpenFile",
+      "ctrl-shift-o": "folio::OpenFolder",
+      "ctrl-s": "folio::Save",
+      "ctrl-shift-s": "folio::SaveAs",
+      "ctrl-w": "folio::CloseTab",
+      "ctrl-b": "folio::Bold",
+      "ctrl-i": "folio::Italic",
+      "ctrl-u": "folio::Underline",
+      "ctrl-shift-=": "folio::Superscript",
+      "ctrl-l": "folio::AlignLeft",
+      "ctrl-e": "folio::AlignCenter",
+      "ctrl-r": "folio::AlignRight",
+      "ctrl-k": "folio::InsertLink",
+      "ctrl-shift-8": "folio::ToggleMarkup",
+      "f12": "folio::GoToDefinition",
+      "ctrl-shift-m": "folio::ShowComments",
+      "ctrl-shift-j": "folio::ShowAgent",
+      "ctrl-f": "folio::ShowFind",
+      "ctrl-g": "folio::FindNext",
+      "ctrl-shift-g": "folio::FindPrevious",
+      "ctrl-shift-e": "folio::ShowExplorer",
+      "ctrl-shift-l": "folio::ShowOutline",
+      "ctrl-shift-f": "folio::SearchWorkspace",
+      "ctrl-shift-h": "folio::ShowHistory",
+      "ctrl-h": "folio::Replace",
+      "ctrl-z": "folio::Undo",
+      "ctrl-y": "folio::Redo",
+      "ctrl-shift-z": "folio::Redo",
+      "ctrl-p": "folio::Print",
+      "ctrl-alt-p": "folio::QuickOpen",
+      "ctrl-shift-p": "folio::Palette",
+      "ctrl-,": "folio::Settings",
+      "ctrl-f1": "folio::ToggleRibbon",
+      "ctrl-=": "folio::ZoomIn",
+      "ctrl--": "folio::ZoomOut",
+      "ctrl-0": "folio::ActualSize",
+      "ctrl-alt-left": "folio::Back",
+      "ctrl-alt-right": "folio::Forward",
+      "ctrl-alt-1": "folio::ShowRichText",
+      "ctrl-alt-2": "folio::ShowPlainText",
+      "ctrl-alt-3": "folio::ToggleOutput",
+      "ctrl-shift-[": "folio::Fold",
+      "ctrl-shift-]": "folio::Unfold",
+      "ctrl-alt-[": "folio::FoldAllHeadings",
+      "ctrl-alt-]": "folio::UnfoldAll",
+      "ctrl-alt-c": "folio::CopyLook",
+      "ctrl-alt-v": "folio::PasteLook",
+      "ctrl-alt-m": "folio::NewComment",
+      "ctrl-alt-f": "folio::InsertFootnote",
+      "alt-]": "folio::NextChange",
+      "alt-[": "folio::PreviousChange",
+      "ctrl-alt-a": "folio::AcceptChange",
+      "ctrl-alt-r": "folio::RejectChange",
+      "ctrl-tab": "folio::NextTab",
+      "ctrl-shift-tab": "folio::PreviousTab",
+      "alt-f4": "folio::Quit"
+    }
+  },
+  {
+    "context": "Folio > Slides",
+    "bindings": {
+      "shift-f5": "folio::Present",
+      "f5": "folio::PresentFromStart"
+    }
+  },
+  {
+    "context": "Folio > Explorer",
+    "bindings": {
+      "shift-f10": "folio::ExplorerContextMenu",
+      "menu": "folio::ExplorerContextMenu",
+      "f2": "folio::RenameExplorerDocument"
+    }
+  },
+  {
+    "context": "Folio > Editor",
+    "bindings": {
+      "ctrl-enter": "folio::InsertPageBreak",
+      "shift-f3": "folio::ChangeCase"
+    }
+  },
+  {
+    "context": "Folio > (Editor || Outline)",
+    "bindings": {
+      "alt-up": "folio::MoveClauseUp",
+      "alt-down": "folio::MoveClauseDown",
+      "alt-shift-left": "folio::PromoteClause",
+      "alt-shift-right": "folio::DemoteClause"
+    }
+  },
+  {
+    "context": "Slides",
+    "bindings": {
+      "ctrl-d": "folio::DuplicateThing",
+      "alt-f9": "folio::SlideGuides",
+      "shift-f9": "folio::SlideGridlines",
+      "ctrl-shift-n": "folio::NewSlide",
+      "ctrl-j": "folio::Justify",
+      "ctrl-g": "folio::GroupThings",
+      "ctrl-shift-g": "folio::UngroupThings",
+      "ctrl-shift-]": "folio::BringToFront",
+      "ctrl-]": "folio::BringForward",
+      "ctrl-[": "folio::SendBackward",
+      "ctrl-shift-[": "folio::SendToBack"
+    }
+  }
+]

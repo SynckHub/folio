@@ -1,0 +1,7 @@
+::: slide
+# Potential buyers
+[window Buyers] {columns="Buyer, Value, Rating, Why"}
+[row]
+  [window Terms!A1:C8] {title="Terms"}
+  [window Payments by month] {title="Payments" show=column}
+:::

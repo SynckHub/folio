@@ -1,0 +1,74 @@
+Document 0..228
+  Clause 0..45
+    AutomaticNumber 0..2 "#."
+    Markup 2..3 " "
+    Text 3..9 "Clause"
+    Attributes 9..44
+      Markup 9..12 " {#"
+      Label 12..16 "fees"
+      Markup 16..23 " color="
+      Color(Some(#c00000)) 23..30 "#c00000"
+      Markup 30..37 " align="
+      Alignment(Some(Center)) 37..43 "center"
+      Markup 43..44 "}"
+    Markup 44..45 "\n"
+  Bullet 45..66
+    Markup 45..47 "- "
+    Text 47..53 "Bullet"
+    Attributes 53..65
+      Markup 53..60 " {size="
+      Size(10.5) 60..64 "10.5"
+      Markup 64..65 "}"
+    Markup 65..66 "\n"
+  Blank 66..67 "\n"
+  Quote 67..88
+    Paragraph 67..88
+      Markup 67..69 "> "
+      Text 69..87 "Quote {color=grey}"
+      Markup 87..88 "\n"
+  Blank 88..89 "\n"
+  Paragraph 89..103
+    Text 89..93 "Size"
+    Attributes 93..102
+      Markup 93..95 " {"
+      Unknown 95..101 "size=5"
+      Markup 101..102 "}"
+    Markup 102..103 "\n"
+  Paragraph 103..120
+    Text 103..107 "Size"
+    Attributes 107..119
+      Markup 107..109 " {"
+      Unknown 109..118 "size=72.5"
+      Markup 118..119 "}"
+    Markup 119..120 "\n"
+  Paragraph 120..138
+    Text 120..124 "Size"
+    Attributes 124..137
+      Markup 124..126 " {"
+      Unknown 126..136 "size=12.25"
+      Markup 136..137 "}"
+    Markup 137..138 "\n"
+  Paragraph 138..166
+    Text 138..165 "Font {font=Times New Roman}"
+    Markup 165..166 "\n"
+  Paragraph 166..195
+    Text 166..171 "Twice"
+    Attributes 171..194
+      Markup 171..173 " {"
+      Unknown 173..182 "color=red"
+      Markup 182..189 " color="
+      Color(Some(blue)) 189..193 "blue"
+      Markup 193..194 "}"
+    Markup 194..195 "\n"
+  Figure 195..228
+    Markup 195..197 "!["
+    Alt 197..200
+      Text 197..200 "Alt"
+    Markup 200..202 "]("
+    Target 202..214 "assets/a.png"
+    Markup 214..215 ")"
+    Attributes 215..227
+      Markup 215..217 " {"
+      Unknown 217..226 "color=red"
+      Markup 226..227 "}"
+    Markup 227..228 "\n"

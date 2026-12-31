@@ -1,0 +1,67 @@
+Document 0..133
+  Table 0..133
+    HeaderRow 0..38
+      Markup 0..1 "|"
+      HeaderCell 1..30
+        Markup 1..3 "= "
+        Text 3..14 "Cover terms"
+        Attributes 14..29
+          Markup 14..22 " {align="
+          Alignment(Some(Center)) 22..28 "center"
+          Markup 28..29 "}"
+        Markup 29..30 " "
+      Markup 30..31 "|"
+      JoinedLeft 31..33
+        Markup 31..33 "< "
+      Markup 33..34 "|"
+      JoinedLeft 34..36
+        Markup 34..36 "< "
+      Markup 36..38 "|\n"
+    HeaderRow 38..70
+      Markup 38..39 "|"
+      HeaderCell 39..47
+        Markup 39..41 "= "
+        Text 41..46 "Party"
+        Markup 46..47 " "
+      Markup 47..48 "|"
+      HeaderCell 48..55
+        Markup 48..50 "= "
+        Text 50..54 "Role"
+        Markup 54..55 " "
+      Markup 55..56 "|"
+      HeaderCell 56..68
+        Markup 56..58 "= "
+        Text 58..67 "Notice to"
+        Markup 67..68 " "
+      Markup 68..70 "|\n"
+    Row 70..113
+      Markup 70..71 "|"
+      Cell 71..82
+        Markup 71..72 " "
+        Text 72..81 "Acme Inc."
+        Markup 81..82 " "
+      Markup 82..83 "|"
+      Cell 83..90
+        Markup 83..84 " "
+        Text 84..89 "Buyer"
+        Markup 89..90 " "
+      Markup 90..91 "|"
+      Cell 91..111
+        Markup 91..92 " "
+        Autolink 92..110
+          Target 92..110 "legal@acme.example"
+        Markup 110..111 " "
+      Markup 111..113 "|\n"
+    Row 113..133
+      Markup 113..114 "|"
+      JoinedAbove 114..116
+        Markup 114..116 "^ "
+      Markup 116..117 "|"
+      Cell 117..128
+        Markup 117..118 " "
+        Text 118..127 "Guarantor"
+        Markup 127..128 " "
+      Markup 128..129 "|"
+      JoinedAbove 129..131
+        Markup 129..131 "^ "
+      Markup 131..133 "|\n"

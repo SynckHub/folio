@@ -1,0 +1,70 @@
+Document 0..170
+  Paragraph 0..20
+    Text 0..6 "Empty "
+    Styled 6..19
+      Markup 6..7 "["
+      Attributes 7..19
+        Markup 7..15 "]{color="
+        Color(Some(red)) 15..18 "red"
+        Markup 18..19 "}"
+    Markup 19..20 "\n"
+  Paragraph 20..26
+    Text 20..25 "[a]{}"
+    Markup 25..26 "\n"
+  Paragraph 26..44
+    Styled 26..43
+      Markup 26..27 "["
+      Text 27..28 "a"
+      Attributes 28..43
+        Markup 28..30 "]{"
+        Unknown 30..42 "align=center"
+        Markup 42..43 "}"
+    Markup 43..44 "\n"
+  Paragraph 44..70
+    Styled 44..69
+      Markup 44..45 "["
+      Text 45..46 "a"
+      Attributes 46..69
+        Markup 46..48 "]{"
+        Unknown 48..57 "color=red"
+        Markup 57..64 " color="
+        Color(Some(blue)) 64..68 "blue"
+        Markup 68..69 "}"
+    Markup 69..70 "\n"
+  Paragraph 70..84
+    Text 70..83 "[a]{color=red"
+    Markup 83..84 "\n"
+  Paragraph 84..100
+    Escape 84..86
+      Markup 84..85 "\\"
+      Text 85..86 "["
+    Text 86..99 "a]{color=red}"
+    Markup 99..100 "\n"
+  Paragraph 100..118
+    Link 100..106
+      Markup 100..101 "["
+      LinkText 101..102
+        Text 101..102 "a"
+      Markup 102..104 "]("
+      Target 104..105 "b"
+      Markup 105..106 ")"
+    Text 106..117 "{color=red}"
+    Markup 117..118 "\n"
+  Paragraph 118..151
+    Text 118..121 "[a "
+    Styled 121..135
+      Markup 121..122 "["
+      Text 122..123 "b"
+      Attributes 123..135
+        Markup 123..131 "]{color="
+        Color(Some(red)) 131..134 "red"
+        Markup 134..135 "}"
+    Text 135..150 " c]{color=blue}"
+    Markup 150..151 "\n"
+  Paragraph 151..170
+    Bold 151..157
+      Markup 151..153 "**"
+      Text 153..155 "[a"
+      Markup 155..157 "**"
+    Text 157..169 "]{color=red}"
+    Markup 169..170 "\n"

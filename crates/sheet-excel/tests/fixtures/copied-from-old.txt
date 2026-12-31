@@ -1,0 +1,60 @@
+::: grid Plan {rows=24 columns=7 freeze=B2}
+A {width=150}
+C {hidden}
+E:F {level=1}
+1:1 {bold color=#ffffff fill=#1f4e79}
+5:7 {level=1 folded}
+9:9 {height=40}
+B2 {format="£#,##0.00"}
+B3 {format="0.0%"}
+B4 {format="d\\ mmm\\ yyyy"}
+B10 {link="https://example.com/?a=1&b=2"}
+D20:D21 {format="yyyy\\-mm\\-dd"}
+A9:B9 {merge}
+D9 {choice="Base, Upside, Downside"}
+D2:D4 {fill=#fff2cc} when D2>10
+
+name Costs = B5:B7
+name Rate = B3
+E2:E8 = B2+C2
+F2:F8 = $B$2*D2
+array G2:G4 = B5:B7*2
+
+| Item | Amount | Hidden | Formula | One | Two | Three
+| Rent | 1240.5 | 1 | =B2*2
+| Rate | *0.125* | 2 | =ROUND(B2*Rate,2)
+| Start | 2020-05-31 | 3 | =EDATE(B4,1)
+| a | 10 | 4 | =SUM(Costs)
+| b | 20 | 5 | =IFERROR(1/0,"none")
+| c | 30 | 6 | =SUM((B5:B7>10)*B5:B7)
+| Quote | TRUE | 7 | =IF(B2>1,"He said ""yes""","é — no")
+| Merged | | | Base
+| Site | Example | | Lower
+| Lookup | =VLOOKUP("b",A5:B7,2,FALSE) | | =INDEX(B5:B7,MATCH(20,B5:B7,0))
+| Array | =SUM({1,2;3,4}) | | =SUMPRODUCT(B5:B7,B5:B7)
+| Power | =-2^2 | | =(1+2)*3-4/5
+| Other | =Lists!A1 | | =SUM(Lists!B1:B3)
+| Error | =1/0 | | =ISERROR(B15)
+| Text | =TEXT(B4,"yyyy") | | =LEFT("hello",2)&"!"
+| Union | =SUM((B5:B6,B7)) | | =COUNTIF(B5:B7,">10")
+| Column | =SUM(B:B B5:B6) | | =50%+1
+| Two | =XIRR(B20:B21,D20:D21)
+| | -100 | | 2020-01-01
+| | 110 | | 2021-01-01
+| Empty | =IF(B2>1,,3) | | =NPV(Rate,B5:B7)
+| Long | =CHOOSE(2,"a","b","c") | Start with **Alder**, *who* knows | =TODAY()-TODAY()
+| Big | 123456789012 | | =1.5e20
+:::
+Ana: Is this – the rate?
+::: grid Lists {rows=3 columns=2}
+| Lower | 1
+| Middle | 2
+| Upper | 3
+:::
+::: grid Sens {rows=3 columns=5}
+vary B2:C3 {across=E1 down=E2}
+
+| =E1*E2 | 1 | 2 | | 10
+| 3 | | | | 20
+| 4
+:::

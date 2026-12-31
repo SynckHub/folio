@@ -1,0 +1,8 @@
+[header] and more
+ [header]
+- Item
+  [header]
+[Header]
+[header] {this}
+[footer]{pages=first}
+[header] {pages=all}

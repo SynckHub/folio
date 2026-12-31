@@ -1,0 +1,26 @@
+Look [("font", Some("Arial")), ("accent", Some("#1f4e79")), ("footer", Some("Project Alder")), ("stamp", Some("Preliminary draft"))]
+Outside "\n"
+Slide cover
+  Title
+    "Project Alder"
+  Text
+    "Board meeting, 14 January 2027"
+Outside "\n"
+Slide
+  Title
+    "Six buyers could pay more than £4.2m"
+  Subtitle
+    "Three of them have bought a company of this size before"
+  Row
+    Column width="40%"
+      Text
+        "- All consents are in"
+        "- Escrow is agreed at 10%"
+      Number
+        "£4.2m"
+        "paid to the sellers in five stages"
+    Window("Payments by month")
+      Note on="Jan" at="2,0.5"
+        "Completion"
+  Source
+    "Management accounts, December 2026"

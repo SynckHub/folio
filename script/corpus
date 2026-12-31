@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Opens every real file in corpus/, writes it back, and opens that again.
+
+script/corpus                 all of them
+script/corpus word/contracts  one folder
+KEEP=folder script/corpus     keeps what it made there
+"""
+import concurrent.futures, os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CORPUS = ROOT / "corpus"
+KINDS = {".docx": ".docx", ".dotx": ".docx", ".xlsx": ".xlsx", ".pptx": ".pptx"}
+
+
+def run(*words):
+    done = subprocess.run([CLI, *map(str, words)], capture_output=True, text=True, timeout=300)
+    if done.returncode:
+        raise RuntimeError((done.stderr or done.stdout).strip().splitlines()[-1])
+
+
+def texts(folio):
+    """What is written in a folio, without the names and the time that each one gets anew."""
+    with zipfile.ZipFile(folio) as package:
+        names = sorted(name for name in package.namelist() if name != "info.json")
+        kinds = (".fdoc", ".fsheet", ".fslides", ".json")
+        parts = [package.read(name).decode() for name in names if name.endswith(kinds)]
+        return sorted(re.sub(r'"calculated":"[^"]*"', "", part) for part in parts)
+
+
+def check(file, out):
+    out = out / file.relative_to(CORPUS)
+    out.mkdir(parents=True)
+    step = "open"
+    try:
+        run("import", file, out / "first.folio")
+        step = "write back"
+        back = out / ("back" + KINDS[file.suffix])
+        run("export", out / "first.folio", back)
+        step = "open again"
+        run("import", back, out / "second.folio")
+    except (RuntimeError, subprocess.TimeoutExpired) as error:
+        return file, f"FAILED to {step}: {error}"
+    same = texts(out / "first.folio") == texts(out / "second.folio")
+    return file, "same" if same else "changed"
+
+
+build = ["cargo", "build", "--package", "folio-cli", "--message-format", "short"]
+built = subprocess.run(build, cwd=ROOT, capture_output=True, text=True)
+if built.returncode:
+    sys.exit(built.stderr)
+CLI = ROOT / "target/debug/folio-cli"
+where = [CORPUS / name for name in sys.argv[1:]] or [CORPUS]
+files = sorted(file for path in where for file in path.rglob("*") if file.suffix in KINDS)
+kept = os.environ.get("KEEP")
+out = pathlib.Path(kept or tempfile.mkdtemp(prefix="corpus-")).resolve()
+with concurrent.futures.ThreadPoolExecutor(os.cpu_count() // 2 or 1) as pool:
+    results = list(pool.map(lambda file: check(file, out), files))
+if not kept:
+    shutil.rmtree(out)
+# These are broken or locked: Folio says so and does not open them.
+refused = set((CORPUS / "refused.txt").read_text().splitlines())
+names = [(str(file.relative_to(CORPUS)), said) for file, said in results]
+failed = [(name, said) for name, said in names if said.startswith("FAILED") and name not in refused]
+failed += [(name, "opens now: take it out of refused.txt")
+           for name, said in names if name in refused and not said.startswith("FAILED")]
+for name, said in failed:
+    print(f"{name}: {said}")
+same = sum(said == "same" for _, said in results)
+print(f"{len(files)} files, {len(failed)} failed, {same} the same after writing back and opening again")
+sys.exit(bool(failed))

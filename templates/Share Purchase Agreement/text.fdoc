@@ -1,0 +1,54 @@
+![Alder Basin Instruments logo](assets/alder-basin-logo.png) {width=21%}
+
+# Share Purchase Agreement
+
+**Agreement date:** {{terms.date}}
+**Company:** {{parties.company.name}} (company number {{parties.company.number}}) (the **“Company”**)
+**Buyer:** {{parties.buyer.name}} (the **“Buyer”**)
+
+This agreement is made between the Buyer and the sellers listed below (the **“Sellers”**). The Sellers agree to sell, and the Buyer agrees to buy, all issued shares in the Company on the terms of this agreement.
+
+|= Seller |= Class |= Shares {align=right} |= Completion payment {align=right} |
+::: for each seller in Sellers
+| [[seller.Name]] | [[seller.Class]] | [[seller.Shares]] | [[seller.Payment]] |
+:::
+| **Total** | | **{{parties.company.total_shares}}** | **{{price.total}}** |
+
+#. **Definitions** {#definitions}
+   #. **“Completion”** means the transfer of the Sale Shares under clause [](#completion). **“Completion Date”** means {{completion.date}} or another date the parties agree in writing.
+   #. **“Disclosure Letter”** means the letter from the Sellers to the Buyer dated {{disclosure.date}}, in the form included as the [Disclosure Letter](#disclosure-letter).
+   #. **“Sale Shares”** means the {{parties.company.total_shares}} ordinary shares listed above, each with a nominal value of {{parties.company.nominal_value}}. The parties will reconcile the amounts against the Company’s register of members.[footnote: The sample share register is included in Assets. Verify it against the current statutory register before signing.]
+   #. **“Long-stop Date”** means {{completion.long_stop_date}}.
+
+#. **Sale and purchase** {#sale}
+   #. At Completion each Seller must transfer the shares shown against that Seller’s name with full title and free from any security interest, option or other third-party right.
+   #. The consideration is {{price.total}} in aggregate, payable in {{price.currency}} in the amounts shown above. The Buyer buys all the Sale Shares at the same time.
+   #. Each Seller waives any transfer restriction that the Seller is entitled to waive in respect of the Sale Shares and will produce evidence of any other waiver required before Completion.
+
+#. **Conditions** {#conditions}
+   #. Completion is conditional on receipt of the consents listed in the [Completion Deliverables](#completion-deliverables). Each party must promptly provide the information and signatures reasonably needed to obtain those consents.
+   #. If a condition is outstanding on the Long-stop Date, either side may terminate by giving written notice. Termination leaves intact rights and liabilities that have already accrued.
+
+#. **Completion** {#completion}
+   #. Completion will take place on the Completion Date at {{completion.location}} or by electronic exchange as the parties agree in writing.
+   #. The Sellers and the Buyer must deliver their respective items in [Schedule 2](#completion-deliverables). The Buyer must pay by cleared funds to the accounts the Sellers have verified in writing.[footnote: Independently confirm payment details with each Seller before releasing funds.]
+   #. The amount to be retained in escrow is {{= price.total * price.escrow_rate | money}}.
+   #. The parties will treat the transfers, deliveries and payments as simultaneous. Each party will confirm when its items are ready for release. If an item is missing, the Buyer and the Sellers may agree in writing to defer Completion.
+
+#. **Warranties and disclosure** {#warranty-clause}
+   #. Each Seller gives the warranties in [Schedule 1](#warranties) at signing and immediately before Completion. A matter disclosed with sufficient detail to identify its nature and scope in the [Disclosure Letter](#disclosure-letter) qualifies the warranty to which it is expressly related.
+   #. A Seller who learns before Completion that a warranty has become inaccurate must give the Buyer written particulars promptly. That notice does not amend the Disclosure Letter unless the Buyer agrees in writing.
+   #. A party giving notice of a warranty claim must identify the warranty, explain the facts relied on and, where reasonably practicable, estimate the amount claimed.
+
+#. **Notices and governing law** {#notices}
+   #. Notices to the Buyer must go to {{parties.buyer.notice_address}}. Notices to the Sellers must go to {{parties.sellers.notice_address}}. A party may designate a replacement address by written notice.
+   #. This agreement and any dispute arising from it are governed by the laws of {{terms.law}}. The courts of {{terms.courts}} have exclusive jurisdiction.
+
+## Signatures
+
+Signed for **{{parties.buyer.name}}** by {{parties.buyer.signatory}}: ........................................
+
+::: for each seller in Sellers
+Signed by **[[seller.Name]]**: ........................................
+
+:::

@@ -1,0 +1,14 @@
+Document 0..27
+  Clause 0..13
+    LiteralNumber 0..3 "00."
+    Text 3..4 " "
+    Bold 4..12
+      Markup 4..6 "**"
+      Text 6..10 "Zero"
+      Markup 10..12 "**"
+    Markup 12..13 "\n"
+  Clause 13..27
+    LiteralNumber 13..20 "04.002."
+    Text 20..21 " "
+    Text 21..26 "Other"
+    Markup 26..27 "\n"

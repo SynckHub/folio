@@ -1,0 +1,45 @@
+# Start here
+This is an example to play with. It is your own copy, so change anything you like.
+::: box {fill=#fff4e3 corner=10 padding=16}
+**Three things to try first** {size=13 color=#c2452a}
+**Write.** Press Enter at the end of a numbered paragraph. The next one gets its number.
+**Change a number.** Open **The Numbers** and write 900 as the price of a day. The text and the slides follow.
+**Move something.** Open **The Slides** and drag a box to another place.
+:::
+## #. Numbers count themselves
+#. Remove this paragraph, and the ones below move up.
+#. References follow. The fee is in paragraph [](#fee), and this number changes when that paragraph moves.
+#. Click a number to start it at another one, change its level, move it or take it away.
+## #. Values are written once
+#. This work is for {{offer.client}}, at {{offer.day_rate}} a day. Both are fields: change one, and it changes everywhere, also on the cover and at the top of every page.
+#. Folio does the sums. The fee is {{= (offer.review_days + offer.training_days) * offer.day_rate | words_and_figures}}. {#fee}
+
+|= Work {width=50% lines="rows thin #d5e0dc" padding=6,8} |= Days {align=center width=20%} |= Fee {align=right width=30%} | {fill=#14524a color=white}
+| Review of contracts | {{offer.review_days}} | {{= offer.review_days * offer.day_rate}} |
+| Training | {{offer.training_days}} | {{= offer.training_days * offer.day_rate}} |
+| **Total for {{offer.client}}** | **{{= offer.review_days + offer.training_days}}** | **{{= (offer.review_days + offer.training_days) * offer.day_rate}}** | {fill=#fff4e3 color=#14524a}
+## #. It looks the way you want
+#. Most text needs only a word in **bold**, one in *italic* or a ==highlight==.
+#. A word can have [a color]{color=#c2452a}, [another font]{font=Georgia size=13} or [another size]{size=15}. Select it and look in **Home**.
+#. Choose **Output** to see the printed pages beside the text. The paper, the margins and the font of the whole folio are set there.
+#. Choose **Plain Text** to see how this is written. It is text that any program can read, so it never depends on Folio.[footnote: Choose **Insert** and **Footnote** to add one like this, and click its number to change it.]
+## #. Others can work on it
+#. Open a Word file as a Folio document, and export yours as Word or PDF.
+#. Turn on **Track Changes** in the Review tab, and every change waits for a yes or a no.
+#. If you have Claude or ChatGPT on this computer, ask it to change something here. It suggests, and you decide.
+
+The next page puts it all together. When you are done, close this folio and start your own.
+
+[page break]
+{{offer.client}} {align=center color=#c2452a size=11}
+**Contracts Week** {align=center color=#14524a size=40 below=4}
+Four days of review, two of training, one clear result {align=center color=#3f5a54 size=14 below=14}
+
+![Hills, a lake and trees in the evening sun](assets/hills.png) {width=100% crop=24,0,0,0}
+
+| [**Review**]{size=15} \ We read every contract you use and mark what to change. {width=33% lines=none padding=12,12 fill=#14524a} | [**Training**]{size=15} \ Your team learns to write the next one without us. {width=34% fill=#c2452a} | [**Follow-up**]{size=15} \ A month later we look at what still gets in the way. {width=33% fill=#f4b942 color=#3a2a00} |
+
+“Now we know what we sign.” {align=center font=Georgia size=22 color=#14524a above=22 below=18}
+
+**All for {{= (offer.review_days + offer.training_days) * offer.day_rate}}** {align=center color=#14524a size=30 below=2}
+[**Book before 1 June**]{color=#c2452a} and choose your own dates. {align=center size=12}

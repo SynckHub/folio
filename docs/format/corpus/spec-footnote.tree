@@ -1,0 +1,16 @@
+Document 0..92
+  Paragraph 0..92
+    Text 0..19 "The price is fixed."
+    Footnote 19..71
+      Markup 19..30 "[footnote: "
+      Text 30..46 "VAT is included."
+      LineBreak 46..49 " \\ "
+      Text 49..60 "Except for "
+      Italic 60..69
+        Markup 60..61 "*"
+        Text 61..68 "exports"
+        Markup 68..69 "*"
+      Text 69..70 "."
+      Markup 70..71 "]"
+    Text 71..91 " It is paid in June."
+    Markup 91..92 "\n"

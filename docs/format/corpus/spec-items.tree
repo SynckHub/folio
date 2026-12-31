@@ -1,0 +1,21 @@
+Document 0..87
+  Bullet 0..71
+    Markup 0..2 "- "
+    Text 2..8 "Parent"
+    Markup 8..9 "\n"
+    Paragraph 9..33
+      Markup 9..11 "  "
+      Text 11..32 "First child paragraph"
+      Markup 32..33 "\n"
+    Bullet 33..71
+      Markup 33..37 "  - "
+      Text 37..49 "Child bullet"
+      Markup 49..50 "\n"
+      Paragraph 50..71
+        Markup 50..54 "    "
+        Text 54..70 "Nested paragraph"
+        Markup 70..71 "\n"
+  Paragraph 71..87
+    Markup 71..72 " "
+    Text 72..86 "Next paragraph"
+    Markup 86..87 "\n"

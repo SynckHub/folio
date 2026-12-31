@@ -1,0 +1,2 @@
+|= Fee {lines=rows padding=6,4 width=30%} |= Amount {width=30% align=right} |
+| Entry | £500 | {height=1.2 vertical=middle}

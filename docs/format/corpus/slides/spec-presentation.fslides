@@ -1,0 +1,25 @@
+::: look {font=Arial accent=#1f4e79 footer="Project Alder" stamp="Preliminary draft"}
+:::
+
+::: slide {cover}
+# Project Alder
+Board meeting, 14 January 2027
+:::
+
+::: slide
+# Six buyers could pay more than £4.2m
+## Three of them have bought a company of this size before
+[row]
+  [column] {width=40%}
+    - All consents are in
+    - Escrow is agreed at 10%
+
+    [number]
+      £4.2m
+      paid to the sellers in five stages
+  [window Payments by month]
+    [note] {on=Jan at=2,0.5}
+      Completion
+[source]
+  Management accounts, December 2026
+:::

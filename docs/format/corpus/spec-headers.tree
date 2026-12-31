@@ -1,0 +1,58 @@
+Document 0..230
+  Header 0..140
+    Markup 0..8 "[header]"
+    Attributes 8..22
+      Markup 8..16 " {pages="
+      Pages(First) 16..21 "first"
+      Markup 21..22 "}"
+    Markup 22..23 "\n"
+    Figure 23..69
+      Markup 23..27 "  !["
+      Alt 27..38
+        Text 27..38 "Alder Basin"
+      Markup 38..40 "]("
+      Target 40..55 "assets/logo.png"
+      Markup 55..56 ")"
+      Attributes 56..68
+        Markup 56..64 " {width="
+        Width(20) 64..67 "20%"
+        Markup 67..68 "}"
+      Markup 68..69 "\n"
+    Paragraph 69..140
+      Markup 69..71 "  "
+      Text 71..98 "Alder Basin Instruments Ltd"
+      Attributes 98..139
+        Markup 98..106 " {color="
+        Color(Some(grey)) 106..110 "grey"
+        Markup 110..116 " size="
+        Size(9) 116..117 "9"
+        Markup 117..125 " bottom="
+        Border(Bottom, Some(thin accent)) 125..138 "\"thin accent\""
+        Markup 138..139 "}"
+      Markup 139..140 "\n"
+  Header 140..206
+    Markup 140..148 "[header]"
+    Markup 148..149 "\n"
+    Paragraph 149..206
+      Markup 149..151 "  "
+      Text 151..166 "Agreement\tPage "
+      Field 166..174
+        Markup 166..168 "{{"
+        FieldName 168..172 "page"
+        Markup 172..174 "}}"
+      Text 174..178 " of "
+      Field 178..187
+        Markup 178..180 "{{"
+        FieldName 180..185 "pages"
+        Markup 185..187 "}}"
+      Attributes 187..205
+        Markup 187..194 " {tabs="
+        Tabs 194..204 "\"16 right\""
+        Markup 204..205 "}"
+      Markup 205..206 "\n"
+  Footer 206..215
+    Markup 206..214 "[footer]"
+    Markup 214..215 "\n"
+  Paragraph 215..230
+    Text 215..229 "Dear Ms Smith,"
+    Markup 229..230 "\n"

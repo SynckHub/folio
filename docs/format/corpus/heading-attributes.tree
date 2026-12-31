@@ -1,0 +1,11 @@
+Document 0..36
+  Heading(2) 0..36
+    Markup 0..3 "## "
+    Text 3..10 "Payment"
+    Attributes 10..35
+      Markup 10..13 " {#"
+      Label 13..21 "payments"
+      Markup 21..28 " align="
+      Alignment(Some(Center)) 28..34 "center"
+      Markup 34..35 "}"
+    Markup 35..36 "\n"

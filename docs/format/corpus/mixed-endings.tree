@@ -1,0 +1,11 @@
+Document 0..17
+  Paragraph 0..5
+    Text 0..3 "One"
+    Markup 3..5 "\r\n"
+  Paragraph 5..9
+    Text 5..8 "Two"
+    Markup 8..9 "\n"
+  Blank 9..10 "\n"
+  Paragraph 10..17
+    Text 10..15 "Three"
+    Markup 15..17 "\r\n"

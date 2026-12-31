@@ -1,0 +1,7 @@
+[header] {pages=first}
+  ![Alder Basin](assets/logo.png) {width=20%}
+  Alder Basin Instruments Ltd {color=grey size=9 bottom="thin accent"}
+[header]
+  Agreement	Page {{page}} of {{pages}} {tabs="16 right"}
+[footer]
+Dear Ms Smith,

@@ -1,0 +1,20 @@
+Document 0..51
+  Quote 0..42
+    Paragraph 0..14
+      Markup 0..2 "> "
+      Text 2..13 "First *line"
+      Markup 13..14 "\n"
+    Paragraph 14..30
+      Markup 14..16 "> "
+      Text 16..29 "still italic*"
+      Markup 29..30 "\n"
+    Paragraph 30..42
+      Markup 30..32 "> "
+      Escape 32..34
+        Markup 32..33 "\\"
+        Text 33..34 "*"
+      Text 34..41 "escaped"
+      Markup 41..42 "\n"
+  Paragraph 42..51
+    Text 42..50 "Unquoted"
+    Markup 50..51 "\n"

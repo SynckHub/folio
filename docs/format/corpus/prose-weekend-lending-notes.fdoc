@@ -1,0 +1,21 @@
+# Weekend equipment lending notes
+
+The library can lend three equipment kits on Saturdays using the existing pickup desk. Two staff members already overlap from 10 a.m. to noon.
+
+## Conditions
+
+- Inspect every returned kit before making it available again.
+- Keep one spare power cord at the desk.
+- Review the staffing impact after four Saturdays.
+
+The [loan checklist](https://example.org/library/loan-checklist) covers inspection and escalation.
+
+## Tracking
+
+Use this header in the shared checkout log.
+
+```csv
+date,kit_id,pickup_time,return_time,inspection_passed
+```
+
+The desk lead reviews the log each Monday.

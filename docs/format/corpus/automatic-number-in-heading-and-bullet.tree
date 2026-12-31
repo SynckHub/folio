@@ -1,0 +1,17 @@
+Document 0..30
+  Heading(1) 0..20
+    Markup 0..2 "# "
+    AutomaticNumber 2..4 "#."
+    Markup 4..5 " "
+    Text 5..10 "Terms"
+    Attributes 10..19
+      Markup 10..13 " {#"
+      Label 13..18 "terms"
+      Markup 18..19 "}"
+    Markup 19..20 "\n"
+  Bullet 20..30
+    Markup 20..22 "- "
+    AutomaticNumber 22..24 "#."
+    Markup 24..25 " "
+    Text 25..29 "Item"
+    Markup 29..30 "\n"

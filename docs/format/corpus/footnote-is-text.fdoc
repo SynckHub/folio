@@ -1,0 +1,5 @@
+[footnote:] [footnote: ] [Footnote: x] \[footnote: x]
+[footnote: not closed
+[a [footnote: b]](https://example.com)
+`[footnote: code]`
+Outer[footnote: in [footnote: inner] out]

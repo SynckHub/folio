@@ -1,0 +1,20 @@
+{
+  "date": {
+    "type": "date"
+  },
+  "review_days": {
+    "type": "number"
+  },
+  "confidentiality_years": {
+    "type": "number"
+  },
+  "liability_cap": "",
+  "cure_days": {
+    "type": "number"
+  },
+  "notice_days": {
+    "type": "number"
+  },
+  "law": "",
+  "courts": ""
+}

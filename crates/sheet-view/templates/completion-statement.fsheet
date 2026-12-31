@@ -1,0 +1,57 @@
+::: text About this statement
+# Completion statement
+
+What each seller of Alder Foods receives on completion, and what stays in escrow. Pennies are shared out so that the parts always add up to the price.
+:::
+
+::: grid Terms {rows=8 columns=2 lines=no}
+A {width=240}
+B {width=140 color=#0000ff}
+B2:B6 {format="£#,##0.00"}
+B7 {format="0.0%"}
+B8 {format="d mmm yyyy"}
+1:1 {bold fill=#f0f4fa}
+A6:B6 {bold top=thin}
+B6 {color=#000000}
+
+name Price = Terms!B6
+name Escrow = Terms!B7
+
+| Terms
+| Price, cash-free and debt-free | 4200000
+| Cash | 310500
+| Debt | -640000
+| Working capital adjustment | 58200
+| Price of the shares | =SUM(B2:B5)
+| Escrow, % of price | 0.1
+| Completion | 2026-12-18
+:::
+
+::: grid Sellers {rows=6 columns=6 freeze=B2}
+A {width=180}
+C {format="0.00%"}
+D:F {format="£#,##0.00" width=140}
+1:1 {bold fill=#f0f4fa}
+B1:F1 {align=right}
+B2:B5 {color=#0000ff format="#,##0"}
+A6:F6 {bold top=thin}
+B6 {format="#,##0"}
+
+C2:C5 = B2/$B$6
+D2:D5 = ROUND(ROUND(SUM(B$2:B2)/$B$6*Price,2)-SUM(D$1:D1),2)
+E2:E5 = ROUND(D2*Escrow,2)
+F2:F5 = D2-E2
+check D6 = Price
+check C6 = 1
+
+| Seller | Shares | Stake | Price | Escrow | Paid on completion
+| Anna Ruiz | 4000
+| Ben Cole | 2500
+| Carla Weiss | 2500
+| Alder Employees Trust | 1000
+| Total | =SUM(B2:B5) | =SUM(C2:C5) | =SUM(D2:D5) | =SUM(E2:E5) | =SUM(F2:F5)
+:::
+
+::: text About the escrow
+The escrow is released twelve months after completion, less any claims.
+:::

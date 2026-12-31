@@ -1,0 +1,28 @@
+Document 0..85
+  Clause 0..29
+    LiteralNumber 0..3 "4.2"
+    Text 3..4 " "
+    Text 4..11 "Payment"
+    Markup 11..12 "\n"
+    Clause 12..29
+      Markup 12..16 "    "
+      LiteralNumber 16..19 "(a)"
+      Text 19..20 " "
+      Text 20..28 "Deadline"
+      Markup 28..29 "\n"
+  Heading(2) 29..46
+    Markup 29..32 "## "
+    LiteralNumber 32..37 "04.2."
+    Text 37..38 " "
+    Text 38..45 "Heading"
+    Markup 45..46 "\n"
+  Bullet 46..66
+    Markup 46..48 "- "
+    AutomaticNumber 48..50 "#."
+    Markup 50..51 " "
+    Text 51..65 "Automatic item"
+    Markup 65..66 "\n"
+  Paragraph 66..85
+    ClauseEscape 66..67 "\\"
+    Text 67..84 "1. Ordinary prose"
+    Markup 84..85 "\n"

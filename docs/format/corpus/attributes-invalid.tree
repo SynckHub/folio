@@ -1,0 +1,20 @@
+Document 0..65
+  Paragraph 0..15
+    Text 0..14 "First {#UPPER}"
+    Markup 14..15 "\n"
+  Blank 15..16 "\n"
+  Paragraph 16..34
+    Text 16..33 "Second {.unknown}"
+    Markup 33..34 "\n"
+  Blank 34..35 "\n"
+  Paragraph 35..47
+    Text 35..46 "Third {x=1}"
+    Markup 46..47 "\n"
+  Blank 47..48 "\n"
+  Paragraph 48..65
+    Text 48..54 "Fourth"
+    Attributes 54..64
+      Markup 54..56 " {"
+      Unknown 56..63 "start=0"
+      Markup 63..64 "}"
+    Markup 64..65 "\n"

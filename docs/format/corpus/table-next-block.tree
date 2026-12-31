@@ -1,0 +1,28 @@
+Document 0..47
+  Table 0..12
+    HeaderRow 0..12
+      Markup 0..1 "|"
+      HeaderCell 1..5
+        Markup 1..3 "= "
+        Text 3..4 "A"
+        Markup 4..5 " "
+      Markup 5..6 "|"
+      HeaderCell 6..10
+        Markup 6..8 "= "
+        Text 8..9 "B"
+        Markup 9..10 " "
+      Markup 10..12 "|\n"
+  Heading(1) 12..34
+    Markup 12..14 "# "
+    Text 14..33 "Heading | with pipe"
+    Markup 33..34 "\n"
+  HorizontalLine 34..41
+    Markup 34..41 "[line]\n"
+  Table 41..47
+    Row 41..47
+      Markup 41..42 "|"
+      Cell 42..45
+        Markup 42..43 " "
+        Text 43..44 "B"
+        Markup 44..45 " "
+      Markup 45..47 "|\n"

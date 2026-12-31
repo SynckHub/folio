@@ -1,0 +1,31 @@
+::: text How to use this
+# Sellers
+
+Write each seller on a line. The agreement, the disclosure letter and the signatures follow.
+:::
+
+::: table Sellers
+Name {key width=190}
+Class {choice="Ordinary, Preference" width=110}
+Shares {number total=sum}
+Payment {money=GBP total=sum width=130} = Shares*price.per_share
+
+| Elin Voss | Ordinary | 600
+| Tomas Bellan | Ordinary | 400
+:::
+
+::: text About the price
+The price of a share is a field of the folio. The agreement takes these two from here.
+:::
+
+::: grid Sale {rows=2 columns=2}
+A {width=190}
+B {width=130}
+B2 {money=GBP}
+
+name Shares = B1
+name Price = B2
+
+| Shares sold | =SUM(Sellers[Shares])
+| Total price | =SUM(Sellers[Payment])
+:::

@@ -1,0 +1,15 @@
+Document 0..42
+  Paragraph 0..42
+    Code 0..26
+      Markup 0..1 "`"
+      CodeText 1..25 "**raw** {{buyer}} \\* <b>"
+      Markup 25..26 "`"
+    Text 26..31 " and "
+    Bold 31..41
+      Markup 31..33 "**"
+      Code 33..39
+        Markup 33..34 "`"
+        CodeText 34..38 "code"
+        Markup 38..39 "`"
+      Markup 39..41 "**"
+    Markup 41..42 "\n"

@@ -1,0 +1,9 @@
+|= Client {from="Open by client" align=center} |= Due {align=right} |
+
+| {width=30% from=Terms!A1:C8} | a |
+
+| x {from="'Two words'!A1:B2"} |
+
+#. Prices
+   |= A {from="Plain"} |< |
+   | b | c |

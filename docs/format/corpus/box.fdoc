@@ -1,0 +1,14 @@
+::: box {fill=accent-10 border="1 accent" corner=6 padding=8,12}
+# Before you sign
+
+- One
+  ::: box
+  Under it
+  :::  
+| a | b |
+:::
+:::	box  
+::: for each seller in Sellers
+[[seller.Name]]
+:::
+:::

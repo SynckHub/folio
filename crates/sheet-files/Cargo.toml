@@ -1,0 +1,23 @@
+[package]
+name = "sheet-files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+folio-docx = { path = "../folio-docx" }
+folio-format = { path = "../folio-format" }
+folio-package = { path = "../folio-package" }
+pdfcraft-render = { git = "https://github.com/storytold/pdfcraft", rev = "8778116e1c3861c8e5f0a4448ae739941ef7b6c8" }
+sha2 = "0.10"
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+folio-print = { path = "../folio-print" }
+tempfile = "3"
+
+[lints]
+workspace = true

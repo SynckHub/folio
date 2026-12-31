@@ -1,0 +1,14 @@
+{
+  "com.synckhub.folio": {
+    "version": 1,
+    "description": "Board meeting minutes with an attendance register, a reporting chart and numbered resolutions.",
+    "license": "CC0-1.0",
+    "parts": [
+      {
+        "id": "eddce4e9abdb4128a494efcf917a2791",
+        "file": "text.fdoc",
+        "name": "Minutes"
+      }
+    ]
+  }
+}

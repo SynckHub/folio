@@ -1,0 +1,822 @@
+# functions-numbers
+SUM(number, …) Adds numbers
+  SUM(10, 20, 30)
+AVERAGE(number, …) The average of numbers
+  AVERAGE(10, 20, 60)
+MIN(number, …) The smallest number
+  MIN(10, 20, 30)
+MAX(number, …) The largest number
+  MAX(10, 20, 30)
+COUNT(value, …) How many cells have a number
+  COUNT({10, "ten", 30})
+COUNTA(value, …) How many cells are not empty
+  COUNTA({10, "ten", 30})
+COUNTBLANK(range) How many cells are empty
+  COUNTBLANK(A2:A20)
+COUNTIF(range, criterion) How many cells meet a condition
+  COUNTIF(A2:A20, "Paid")
+COUNTIFS(range, criterion, …) How many cells meet several conditions
+  COUNTIFS(A2:A20, "Paid", B2:B20, ">100")
+SUMIF(range, criterion, [sum_range]) Adds the cells that meet a condition
+  SUMIF(A2:A20, "Paid", B2:B20)
+SUMIFS(sum_range, range, criterion, …) Adds the cells that meet several conditions
+  SUMIFS(C2:C20, A2:A20, "Paid", B2:B20, ">100")
+AVERAGEIF(range, criterion, [average_range]) The average of the cells that meet a condition
+  AVERAGEIF(A2:A20, "Paid", B2:B20)
+AVERAGEIFS(average_range, range, criterion, …) The average of the cells that meet several conditions
+  AVERAGEIFS(C2:C20, A2:A20, "Paid", B2:B20, ">100")
+MINIFS(min_range, range, criterion, …) The smallest of the cells that meet several conditions
+  MINIFS(C2:C20, A2:A20, "Paid")
+MAXIFS(max_range, range, criterion, …) The largest of the cells that meet several conditions
+  MAXIFS(C2:C20, A2:A20, "Paid")
+SUMPRODUCT(array, …) Multiplies ranges cell by cell and adds the results
+  SUMPRODUCT({2, 3}, {10, 20})
+SUBTOTAL(function, range, …) A total that leaves out other subtotals
+  SUBTOTAL(9, B2:B20)
+AGGREGATE(function, options, range, …) A total that can leave out errors and hidden rows
+  AGGREGATE(9, 6, B2:B20)
+PRODUCT(number, …) Multiplies numbers
+  PRODUCT(2, 3, 4)
+ROUND(number, digits) Rounds a number
+  ROUND(2.345, 2)
+ROUNDUP(number, digits) Rounds a number away from zero
+  ROUNDUP(2.341, 2)
+ROUNDDOWN(number, digits) Rounds a number towards zero
+  ROUNDDOWN(2.349, 2)
+MROUND(number, multiple) Rounds to a multiple
+  MROUND(17, 5)
+CEILING(number, multiple) Rounds up to a multiple
+  CEILING(12, 5)
+FLOOR(number, multiple) Rounds down to a multiple
+  FLOOR(12, 5)
+INT(number) The whole number below
+  INT(2.9)
+TRUNC(number, [digits]) Cuts the decimals
+  TRUNC(-2.9)
+ABS(number) A number without its sign
+  ABS(-5)
+SIGN(number) 1, 0 or -1
+  SIGN(-5)
+MOD(number, divisor) What is left after a division
+  MOD(10, 3)
+QUOTIENT(number, divisor) The whole part of a division
+  QUOTIENT(10, 3)
+POWER(number, power) A number to a power
+  POWER(2, 10)
+SQRT(number) The square root
+  SQRT(81)
+EXP(number) e to a power
+  EXP(1)
+LN(number) The natural logarithm
+  LN(10)
+LOG(number, [base]) The logarithm in a base
+  LOG(8, 2)
+LOG10(number) The logarithm in base 10
+  LOG10(1000)
+PI() 3.14159…
+  PI()
+RAND() A random number from 0 to 1
+RANDBETWEEN(bottom, top) A random whole number
+  RANDBETWEEN(1, 6)
+SUMSQ(number, …) Adds the squares
+  SUMSQ(3, 4)
+MMULT(array, array) Multiplies two matrices
+  MMULT({1, 2}, {3; 4})
+SEQUENCE(rows, [columns], [start], [step]) Numbers in a row
+  SEQUENCE(1, 5)
+RANDARRAY([rows], [columns], [min], [max], [whole]) Random numbers in many cells
+PERCENTOF(part, all) What part some numbers are of all
+  PERCENTOF({20, 30}, {20, 30, 50})
+EVEN(number) Rounds up to an even number
+  EVEN(3)
+ODD(number) Rounds up to an odd number
+  ODD(4)
+CEILING.MATH(number, [multiple], [mode]) Rounds up to a multiple, also below zero
+  CEILING.MATH(-5.5, 2)
+CEILING.PRECISE(number, [multiple]) Rounds up to a multiple, whatever the sign
+ISO.CEILING(number, [multiple]) Rounds up to a multiple, whatever the sign
+ECMA.CEILING(number, multiple) Rounds up to a multiple, whatever the sign
+FLOOR.MATH(number, [multiple], [mode]) Rounds down to a multiple, also below zero
+  FLOOR.MATH(-5.5, 2)
+FLOOR.PRECISE(number, [multiple]) Rounds down to a multiple, whatever the sign
+GCD(number, …) The largest number that divides them all
+  GCD(24, 36)
+LCM(number, …) The smallest number that all of them divide
+  LCM(4, 6)
+FACT(number) Multiplies all whole numbers up to one
+  FACT(5)
+FACTDOUBLE(number) Multiplies every other whole number up to one
+  FACTDOUBLE(7)
+COMBIN(number, chosen) How many groups can be made, in any order
+  COMBIN(5, 2)
+COMBINA(number, chosen) How many groups can be made, with repeats
+  COMBINA(5, 2)
+MULTINOMIAL(number, …) In how many ways things can be put in groups
+  MULTINOMIAL(2, 3)
+SQRTPI(number) The square root of a number times π
+SERIESSUM(x, power, step, coefficients) The sum of a power series
+SUMX2MY2(range, range) Adds the differences of the squares of two ranges
+SUMX2PY2(range, range) Adds the squares of two ranges
+SUMXMY2(range, range) Adds the squares of the differences of two ranges
+MDETERM(array) The determinant of a matrix
+  MDETERM({1, 2; 3, 4})
+MINVERSE(array) The inverse of a matrix
+  MINVERSE({2, 0; 0, 4})
+MUNIT(size) A matrix with ones on its diagonal
+  MUNIT(2)
+ROMAN(number, [form]) A number in Roman numerals
+  ROMAN(2026)
+ARABIC(text) The number that Roman numerals say
+  ARABIC("MMXXVI")
+BASE(number, base, [length]) A number written in another base
+  BASE(255, 16)
+DECIMAL(text, base) The number that a text in another base says
+  DECIMAL("FF", 16)
+# functions-logic
+IF(test, value_if_true, [value_if_false]) One value or another, by a condition
+  IF(80 >= 50, "Pass", "Fail")
+IFS(test, value, …) The value of the first condition that is true
+  IFS(5 > 10, "High", 5 > 3, "Middle")
+IFERROR(value, value_if_error) A value, or another one when it is an error
+  IFERROR(1 / 0, "None")
+IFNA(value, value_if_na) A value, or another one when it is #N/A
+  IFNA(NA(), "Not found")
+AND(test, …) True if all conditions are true
+  AND(5 > 3, 2 > 1)
+OR(test, …) True if any condition is true
+  OR(5 > 3, 1 > 2)
+NOT(test) The opposite of a condition
+  NOT(5 > 3)
+XOR(test, …) True if an odd number of conditions are true
+  XOR(5 > 3, 2 > 1)
+SWITCH(value, case, result, …, [default]) The result that goes with a value
+  SWITCH(2, 1, "One", 2, "Two", "Other")
+LET(name, value, …, calculation) Gives names to parts of a calculation
+  LET(x, 5, x * x + x)
+LAMBDA(parameter, …, calculation) A calculation of your own
+  LAMBDA(x, x * 2)(5)
+MAP(array, …, lambda) A calculation on each value
+  MAP({1, 2, 3}, LAMBDA(x, x * 10))
+REDUCE([initial], array, lambda) One result from many values
+  REDUCE(0, {1, 2, 3}, LAMBDA(total, x, total + x))
+SCAN([initial], array, lambda) Each step of a running result
+  SCAN(0, {1, 2, 3}, LAMBDA(total, x, total + x))
+BYROW(array, lambda) A calculation on each row
+  BYROW({1, 2; 3, 4}, LAMBDA(row, SUM(row)))
+BYCOL(array, lambda) A calculation on each column
+  BYCOL({1, 2; 3, 4}, LAMBDA(column, SUM(column)))
+MAKEARRAY(rows, columns, lambda) Values from their row and column
+  MAKEARRAY(2, 2, LAMBDA(row, column, row * column))
+TRUE() The value TRUE
+FALSE() The value FALSE
+ISOMITTED(parameter) Whether a LAMBDA was not given a parameter
+# functions-find
+XLOOKUP(value, lookup, return, [if_not_found], [match_mode], [search_mode]) Finds a value and gives what goes with it
+  XLOOKUP("Ben", {"Anna", "Ben"}, {4000, 6000})
+VLOOKUP(value, table, column, [approximate]) Finds a row by its first column
+  VLOOKUP("Ben", {"Anna", 4000; "Ben", 6000}, 2, FALSE)
+HLOOKUP(value, table, row, [approximate]) Finds a column by its first row
+  HLOOKUP("Q2", {"Q1", "Q2"; 100, 110}, 2, FALSE)
+INDEX(range, row, [column]) The cell at a row and a column of a range
+  INDEX({"a", "b", "c"}, 2)
+MATCH(value, range, [match_type]) The place of a value in a range
+  MATCH("b", {"a", "b", "c"}, 0)
+XMATCH(value, lookup, [match_mode], [search_mode]) The place of a value in a range
+  XMATCH("b", {"a", "b", "c"})
+LOOKUP(value, lookup, [result]) Finds a value in sorted cells
+  LOOKUP(25, {0, 20, 40}, {"Low", "Middle", "High"})
+CHOOSE(index, value, …) One of several values by its number
+  CHOOSE(2, "Red", "Green", "Blue")
+FILTER(range, include, [if_empty]) The rows that meet a condition
+  FILTER({10, 25, 40}, {10, 25, 40} > 20)
+SORT(range, [column], [order], [by_column]) The rows in order
+  SORT({3; 1; 2})
+SORTBY(range, by, [order], …) The rows in the order of others
+  SORTBY({"a"; "b"; "c"}, {3; 1; 2})
+UNIQUE(range, [by_column], [once]) Each different value once
+  UNIQUE({"a"; "b"; "a"})
+OFFSET(reference, rows, columns, [height], [width]) A range at a distance from another
+  OFFSET(A1, 2, 1)
+INDIRECT(text, [a1]) The cell that a text names
+  INDIRECT("B" & 2)
+TAKE(range, rows, [columns]) The first or last rows
+  TAKE({1; 2; 3; 4}, 2)
+DROP(range, rows, [columns]) All but the first or last rows
+  DROP({1; 2; 3; 4}, 2)
+VSTACK(range, …) Ranges one under another
+  VSTACK({1, 2}, {3, 4})
+HSTACK(range, …) Ranges side by side
+  HSTACK({1, 2}, {3, 4})
+TRANSPOSE(range) Turns rows into columns
+  TRANSPOSE({1, 2, 3})
+ROW([reference]) The number of a row
+  ROW(B5)
+COLUMN([reference]) The number of a column
+  COLUMN(B5)
+ROWS(range) How many rows a range has
+  ROWS({1, 2; 3, 4; 5, 6})
+COLUMNS(range) How many columns a range has
+  COLUMNS({1, 2; 3, 4; 5, 6})
+ADDRESS(row, column, [absolute], [a1], [sheet]) The name of a cell as text
+  ADDRESS(2, 3)
+HYPERLINK(address, [text]) A link
+  HYPERLINK("https://example.org", "Example")
+FORMULATEXT(reference) The formula of a cell as text
+  FORMULATEXT(B2)
+CHOOSECOLS(range, column, …) Some columns of a range
+  CHOOSECOLS({1, 2, 3}, 1, 3)
+CHOOSEROWS(range, row, …) Some rows of a range
+  CHOOSEROWS({1; 2; 3}, 1, 3)
+EXPAND(range, rows, [columns], [pad]) Makes a range larger
+  EXPAND({1, 2}, 1, 3, 0)
+TOCOL(range, [ignore], [by_column]) All values in one column
+  TOCOL({1, 2; 3, 4})
+TOROW(range, [ignore], [by_column]) All values in one row
+  TOROW({1, 2; 3, 4})
+WRAPCOLS(values, count, [pad]) Values in columns of a height
+  WRAPCOLS({1, 2, 3, 4}, 2)
+WRAPROWS(values, count, [pad]) Values in rows of a width
+  WRAPROWS({1, 2, 3, 4}, 2)
+TRIMRANGE(range, [rows], [columns]) A range without the empty cells around it
+AREAS(reference) How many ranges a reference has
+# functions-dates
+TODAY() The date of today
+  TODAY()
+NOW() The date and the time now
+  NOW()
+DATE(year, month, day) A date from its parts
+  DATE(2026, 12, 31)
+YEAR(date) The year of a date
+  YEAR(DATE(2026, 12, 31))
+MONTH(date) The month of a date
+  MONTH(DATE(2026, 12, 31))
+DAY(date) The day of a date
+  DAY(DATE(2026, 12, 31))
+HOUR(time) The hour of a time
+  HOUR(TIME(14, 30, 0))
+MINUTE(time) The minute of a time
+  MINUTE(TIME(14, 30, 0))
+SECOND(time) The second of a time
+  SECOND(TIME(14, 30, 15))
+TIME(hour, minute, second) A time from its parts
+  TEXT(TIME(14, 30, 0), "hh:mm")
+DATEVALUE(text) The date that a text says
+  DATEVALUE("2026-12-31")
+WEEKDAY(date, [type]) The day of the week
+  WEEKDAY(DATE(2026, 12, 31))
+WEEKNUM(date, [type]) The week of the year
+  WEEKNUM(DATE(2026, 12, 31))
+ISOWEEKNUM(date) The ISO week of the year
+  ISOWEEKNUM(DATE(2026, 12, 31))
+EDATE(date, months) The same day some months later
+  TEXT(EDATE(DATE(2026, 1, 31), 1), "d mmmm yyyy")
+EOMONTH(date, months) The last day of a month
+  TEXT(EOMONTH(DATE(2026, 2, 10), 0), "d mmmm yyyy")
+DAYS(end, start) The days between two dates
+  DAYS(DATE(2026, 12, 31), DATE(2026, 12, 1))
+DAYS360(start, end, [european]) The days between two dates in years of 360
+  DAYS360(DATE(2026, 1, 1), DATE(2026, 12, 31))
+DATEDIF(start, end, unit) The years, months or days between two dates
+  DATEDIF(DATE(2020, 3, 1), DATE(2026, 12, 31), "Y")
+YEARFRAC(start, end, [basis]) The part of a year between two dates
+  YEARFRAC(DATE(2026, 1, 1), DATE(2026, 7, 1))
+NETWORKDAYS(start, end, [holidays]) The working days between two dates
+  NETWORKDAYS(DATE(2026, 12, 1), DATE(2026, 12, 31))
+NETWORKDAYS.INTL(start, end, [weekend], [holidays]) The working days with your own weekend
+  NETWORKDAYS.INTL(DATE(2026, 12, 1), DATE(2026, 12, 31), 11)
+WORKDAY(start, days, [holidays]) The date some working days later
+  TEXT(WORKDAY(DATE(2026, 12, 1), 10), "d mmmm yyyy")
+WORKDAY.INTL(start, days, [weekend], [holidays]) The date some working days later with your own weekend
+  TEXT(WORKDAY.INTL(DATE(2026, 12, 1), 10, 11), "d mmmm yyyy")
+TIMEVALUE(text) The time that a text says
+# functions-text
+TEXT(value, format) A number as text with a format
+  TEXT(1234.5, "#,##0.00")
+TEXTJOIN(delimiter, ignore_empty, text, …) Joins texts with something between them
+  TEXTJOIN(", ", TRUE, "Anna", "Ben")
+CONCAT(text, …) Joins texts
+  CONCAT("Q", 1)
+CONCATENATE(text, …) Joins texts
+  CONCATENATE("Q", 1)
+LEFT(text, [characters]) The start of a text
+  LEFT("Agreement", 5)
+RIGHT(text, [characters]) The end of a text
+  RIGHT("Agreement", 4)
+MID(text, start, characters) The middle of a text
+  MID("Agreement", 3, 4)
+LEN(text) How long a text is
+  LEN("Agreement")
+TRIM(text) Takes away the spaces that are too many
+  TRIM("  Anna   Ruiz ")
+UPPER(text) In capitals
+  UPPER("Anna")
+LOWER(text) Without capitals
+  LOWER("Anna")
+PROPER(text) With a capital in each word
+  PROPER("anna ruiz")
+FIND(find, text, [start]) Where a text is in another, minding capitals
+  FIND("r", "Agreement")
+SEARCH(find, text, [start]) Where a text is in another
+  SEARCH("M", "Agreement")
+SUBSTITUTE(text, old, new, [instance]) Changes a text for another
+  SUBSTITUTE("1-2-3", "-", "/")
+REPLACE(text, start, characters, new) Changes a part of a text
+  REPLACE("Agreement", 1, 5, "Settl")
+TEXTBEFORE(text, delimiter, [instance]) The text before something
+  TEXTBEFORE("ana@example.org", "@")
+TEXTAFTER(text, delimiter, [instance]) The text after something
+  TEXTAFTER("ana@example.org", "@")
+TEXTSPLIT(text, columns, [rows], [ignore_empty], [match_mode], [pad]) Cuts a text in cells
+  TEXTSPLIT("a,b,c", ",")
+CLEAN(text) Takes away characters that are not printed
+VALUE(text) The number that a text says
+  VALUE("12.5")
+NUMBERVALUE(text, [decimal], [group]) The number that a text says, with your own separators
+  NUMBERVALUE("1.234,5", ",", ".")
+FIXED(number, [decimals], [no_commas]) A number as text with decimals
+  FIXED(1234.567, 1)
+REPT(text, times) Repeats a text
+  REPT("ab", 3)
+EXACT(text, text) Whether two texts are the same
+  EXACT("Anna", "anna")
+CHAR(number) The character with a number
+  CHAR(65)
+CODE(text) The number of a character
+  CODE("A")
+REGEXTEST(text, pattern, [case]) Whether a text matches a pattern
+  REGEXTEST("Invoice 42", "[0-9]+")
+REGEXEXTRACT(text, pattern, [mode], [case]) What matches a pattern
+  REGEXEXTRACT("Invoice 42", "[0-9]+")
+REGEXREPLACE(text, pattern, new, [instance], [case]) Changes what matches a pattern
+  REGEXREPLACE("Invoice 42", "[0-9]+", "43")
+SPARKLINE(numbers, [kind]) A small chart in the cell: "line", "column" or "winloss"
+  SPARKLINE(B2:F2, "column")
+DOLLAR(number, [decimals]) A number as text with money
+  DOLLAR(1234.5)
+UNICHAR(number) The Unicode character with a number
+  UNICHAR(8364)
+UNICODE(text) The Unicode number of a character
+  UNICODE("€")
+VALUETOTEXT(value, [format]) A value as text
+  VALUETOTEXT(12)
+ARRAYTOTEXT(range, [format]) A range as one text
+  ARRAYTOTEXT({1, 2, 3})
+ENCODEURL(text) A text ready to be part of a web address
+  ENCODEURL("a b&c")
+ASC(text) Wide characters as narrow ones
+LEFTB(text, [bytes]) The start of a text, counted in bytes
+RIGHTB(text, [bytes]) The end of a text, counted in bytes
+MIDB(text, start, bytes) The middle of a text, counted in bytes
+LENB(text) How many bytes a text has
+FINDB(find, text, [start]) Where a text is in another, counted in bytes
+SEARCHB(find, text, [start]) Where a text is in another, counted in bytes and not minding capitals
+REPLACEB(text, start, bytes, new) Changes a part of a text, counted in bytes
+# functions-money
+PMT(rate, periods, present, [future], [at_start]) The payment of a loan
+  PMT(5% / 12, 360, 200000)
+IPMT(rate, period, periods, present, [future], [at_start]) The interest in one payment of a loan
+  IPMT(5% / 12, 1, 360, 200000)
+PPMT(rate, period, periods, present, [future], [at_start]) The principal in one payment of a loan
+  PPMT(5% / 12, 1, 360, 200000)
+PV(rate, periods, payment, [future], [at_start]) What future payments are worth today
+  PV(5%, 10, -1000)
+FV(rate, periods, payment, [present], [at_start]) What payments will be worth
+  FV(5%, 10, -1000)
+NPER(rate, payment, present, [future], [at_start]) How many payments a loan needs
+  NPER(1%, -500, 10000)
+RATE(periods, payment, present, [future], [at_start], [guess]) The interest rate of a loan
+  RATE(48, -250, 10000)
+NPV(rate, value, …) What later cash flows are worth today
+  NPV(10%, 100, 200, 300)
+XNPV(rate, values, dates) What cash flows at given dates are worth
+  XNPV(5%, B2:B10, A2:A10)
+IRR(values, [guess]) The rate of return of cash flows
+  IRR({-1000, 400, 400, 400})
+XIRR(values, dates, [guess]) The rate of return of cash flows at given dates
+  XIRR(B2:B10, A2:A10)
+MIRR(values, finance_rate, reinvest_rate) The rate of return with other rates for costs and gains
+  MIRR({-1000, 400, 400, 400}, 10%, 12%)
+CUMIPMT(rate, periods, present, start, end, at_start) The interest paid between two payments
+  CUMIPMT(5% / 12, 360, 200000, 1, 12, 0)
+CUMPRINC(rate, periods, present, start, end, at_start) The principal paid between two payments
+  CUMPRINC(5% / 12, 360, 200000, 1, 12, 0)
+EFFECT(nominal_rate, periods) The effective yearly rate
+  EFFECT(5%, 12)
+NOMINAL(effective_rate, periods) The nominal yearly rate
+  NOMINAL(5%, 12)
+RRI(periods, present, future) The rate of growth between two values
+  RRI(5, 1000, 1500)
+SLN(cost, salvage, life) Depreciation in equal parts
+  SLN(10000, 1000, 5)
+SYD(cost, salvage, life, period) Depreciation by the sum of years
+  SYD(10000, 1000, 5, 1)
+DB(cost, salvage, life, period, [months]) Depreciation by a fixed rate
+  DB(10000, 1000, 5, 1)
+DDB(cost, salvage, life, period, [factor]) Depreciation by a double rate
+  DDB(10000, 1000, 5, 1)
+VDB(cost, salvage, life, start, end, [factor], [no_switch]) Depreciation between two periods
+  VDB(10000, 1000, 5, 0, 1)
+PRICE(settlement, maturity, rate, yield, redemption, frequency, [basis]) The price of a bond
+  PRICE(DATE(2026, 1, 1), DATE(2031, 1, 1), 5%, 4%, 100, 2)
+YIELD(settlement, maturity, rate, price, redemption, frequency, [basis]) The yield of a bond
+  YIELD(DATE(2026, 1, 1), DATE(2031, 1, 1), 5%, 104, 100, 2)
+DURATION(settlement, maturity, coupon, yield, frequency, [basis]) The duration of a bond
+  DURATION(DATE(2026, 1, 1), DATE(2031, 1, 1), 5%, 4%, 2)
+MDURATION(settlement, maturity, coupon, yield, frequency, [basis]) The modified duration of a bond
+  MDURATION(DATE(2026, 1, 1), DATE(2031, 1, 1), 5%, 4%, 2)
+PDURATION(rate, present, future) How many periods a sum needs to reach a value
+  PDURATION(5%, 1000, 2000)
+ISPMT(rate, period, periods, present) The interest of one period when the principal is paid in equal parts
+  ISPMT(5%, 1, 10, 1000)
+FVSCHEDULE(principal, rates) What a sum will be worth with different rates
+  FVSCHEDULE(1000, {0.03, 0.04, 0.05})
+ACCRINT(issue, first_interest, settlement, rate, par, frequency, [basis], [from_issue]) The interest of a bond since it was issued
+ACCRINTM(issue, maturity, rate, [par], [basis]) The interest of a bond that pays it at the end
+AMORDEGRC(cost, purchased, first_period, salvage, period, rate, [basis]) French depreciation with a coefficient
+AMORLINC(cost, purchased, first_period, salvage, period, rate, [basis]) French depreciation in equal parts
+COUPDAYBS(settlement, maturity, frequency, [basis]) The days from the last coupon to the purchase
+COUPDAYS(settlement, maturity, frequency, [basis]) The days in the coupon period of the purchase
+COUPDAYSNC(settlement, maturity, frequency, [basis]) The days from the purchase to the next coupon
+COUPNCD(settlement, maturity, frequency, [basis]) The date of the next coupon
+COUPNUM(settlement, maturity, frequency, [basis]) How many coupons are left
+  COUPNUM(DATE(2026, 1, 1), DATE(2031, 1, 1), 2)
+COUPPCD(settlement, maturity, frequency, [basis]) The date of the last coupon before the purchase
+DISC(settlement, maturity, price, redemption, [basis]) The discount rate of a bond
+  DISC(DATE(2026, 1, 1), DATE(2027, 1, 1), 95, 100)
+INTRATE(settlement, maturity, investment, redemption, [basis]) The interest rate of a bond without coupons
+  INTRATE(DATE(2026, 1, 1), DATE(2027, 1, 1), 1000, 1050)
+RECEIVED(settlement, maturity, investment, discount, [basis]) What a bond without coupons pays at its end
+  RECEIVED(DATE(2026, 1, 1), DATE(2027, 1, 1), 1000, 5%)
+PRICEDISC(settlement, maturity, discount, redemption, [basis]) The price of a bond sold at a discount
+PRICEMAT(settlement, maturity, issue, rate, yield, [basis]) The price of a bond that pays its interest at the end
+YIELDDISC(settlement, maturity, price, redemption, [basis]) The yield of a bond sold at a discount
+YIELDMAT(settlement, maturity, issue, rate, price, [basis]) The yield of a bond that pays its interest at the end
+ODDFPRICE(settlement, maturity, issue, first_coupon, rate, yield, redemption, frequency, [basis]) The price of a bond with an odd first period
+ODDFYIELD(settlement, maturity, issue, first_coupon, rate, price, redemption, frequency, [basis]) The yield of a bond with an odd first period
+ODDLPRICE(settlement, maturity, last_interest, rate, yield, redemption, frequency, [basis]) The price of a bond with an odd last period
+ODDLYIELD(settlement, maturity, last_interest, rate, price, redemption, frequency, [basis]) The yield of a bond with an odd last period
+TBILLEQ(settlement, maturity, discount) The yield of a Treasury bill as that of a bond
+  TBILLEQ(DATE(2026, 1, 1), DATE(2026, 7, 1), 4%)
+TBILLPRICE(settlement, maturity, discount) The price of a Treasury bill
+  TBILLPRICE(DATE(2026, 1, 1), DATE(2026, 7, 1), 4%)
+TBILLYIELD(settlement, maturity, price) The yield of a Treasury bill
+  TBILLYIELD(DATE(2026, 1, 1), DATE(2026, 7, 1), 98)
+DOLLARDE(price, fraction) A price with a fraction as a decimal number
+  DOLLARDE(1.02, 16)
+DOLLARFR(price, fraction) A decimal price as one with a fraction
+  DOLLARFR(1.125, 16)
+# functions-statistics
+MEDIAN(number, …) The number in the middle
+  MEDIAN(1, 2, 30)
+LARGE(range, k) The k-th largest number
+  LARGE({10, 40, 30}, 2)
+SMALL(range, k) The k-th smallest number
+  SMALL({10, 40, 30}, 2)
+RANK.EQ(number, range, [ascending]) The place of a number among others
+  RANK.EQ(B2, B2:B20)
+STDEV.S(number, …) How far numbers are from their average, for a sample
+  STDEV.S(2, 4, 6)
+STDEV.P(number, …) How far numbers are from their average, for all of them
+  STDEV.P(2, 4, 6)
+VAR.S(number, …) The variance of a sample
+  VAR.S(2, 4, 6)
+VAR.P(number, …) The variance of all the numbers
+  VAR.P(2, 4, 6)
+PERCENTILE.INC(range, k) The number below which a part of the others are
+  PERCENTILE.INC({1, 2, 3, 4, 5}, 0.9)
+QUARTILE.INC(range, quarter) The number at a quarter of the others
+  QUARTILE.INC({1, 2, 3, 4, 5}, 1)
+CORREL(range, range) How two sets of numbers move together
+  CORREL({1, 2, 3}, {2, 4, 7})
+SLOPE(known_y, known_x) The slope of the line through some points
+  SLOPE({3, 5, 7}, {1, 2, 3})
+INTERCEPT(known_y, known_x) Where the line through some points starts
+  INTERCEPT({3, 5, 7}, {1, 2, 3})
+FORECAST.LINEAR(x, known_y, known_x) The value that follows a straight line
+  FORECAST.LINEAR(4, {3, 5, 7}, {1, 2, 3})
+TREND(known_y, [known_x], [new_x], [constant]) Values along a straight line
+  TREND({3; 5; 7}, {1; 2; 3}, {4; 5})
+LINEST(known_y, [known_x], [constant], [statistics]) The numbers of the line that fits best
+FREQUENCY(data, bins) How many values are in each range
+  FREQUENCY({1, 5, 8, 9}, {3, 6})
+NORM.DIST(x, mean, deviation, cumulative) The normal distribution
+  NORM.DIST(110, 100, 15, TRUE)
+NORM.S.DIST(z, cumulative) The standard normal distribution
+  NORM.S.DIST(1.96, TRUE)
+NORM.INV(probability, mean, deviation) The value at a probability
+  NORM.INV(0.9, 100, 15)
+NORM.S.INV(probability) The standard value at a probability
+  NORM.S.INV(0.975)
+MODE.SNGL(number, …) The number that comes most often
+  MODE.SNGL(1, 2, 2, 3)
+MODE.MULT(number, …) All the numbers that come most often
+RANK.AVG(number, range, [ascending]) The place of a number among others, with the average place of equal ones
+AVERAGEA(value, …) The average, with text as 0 and TRUE as 1
+MAXA(value, …) The largest value, with text as 0 and TRUE as 1
+MINA(value, …) The smallest value, with text as 0 and TRUE as 1
+TRIMMEAN(range, part) The average without the most extreme values
+  TRIMMEAN({1, 5, 6, 7, 50}, 0.4)
+GEOMEAN(number, …) The geometric mean
+  GEOMEAN(2, 8)
+HARMEAN(number, …) The harmonic mean
+  HARMEAN(2, 6)
+AVEDEV(number, …) The average distance to the average
+  AVEDEV(2, 4, 6)
+DEVSQ(number, …) The sum of the squared distances to the average
+  DEVSQ(2, 4, 6)
+STDEVA(value, …) The deviation of a sample, with text as 0 and TRUE as 1
+STDEVPA(value, …) The deviation of all values, with text as 0 and TRUE as 1
+VARA(value, …) The variance of a sample, with text as 0 and TRUE as 1
+VARPA(value, …) The variance of all values, with text as 0 and TRUE as 1
+SKEW(number, …) How uneven the two sides of a sample are
+SKEW.P(number, …) How uneven the two sides of all the numbers are
+KURT(number, …) How much a sample has extreme values
+STANDARDIZE(x, mean, deviation) How many deviations a value is from the mean
+  STANDARDIZE(110, 100, 5)
+PERCENTILE.EXC(range, k) The number below which a part of the others are, without the ends
+QUARTILE.EXC(range, quarter) The number at a quarter of the others, without the ends
+PERCENTRANK.INC(range, x, [digits]) Which part of the numbers are below one
+  PERCENTRANK.INC({1, 2, 3, 4, 5}, 4)
+PERCENTRANK.EXC(range, x, [digits]) Which part of the numbers are below one, without the ends
+COVARIANCE.S(range, range) How two samples change together
+  COVARIANCE.S({1, 2, 3}, {2, 4, 6})
+COVARIANCE.P(range, range) How two whole sets of numbers change together
+  COVARIANCE.P({1, 2, 3}, {2, 4, 6})
+PEARSON(range, range) How two sets of numbers move together
+RSQ(known_y, known_x) How well a straight line fits, from 0 to 1
+  RSQ({3, 5, 8}, {1, 2, 3})
+STEYX(known_y, known_x) The usual error of a straight line
+GROWTH(known_y, [known_x], [new_x], [constant]) Values along a line of constant growth
+  GROWTH({2; 4; 8}, {1; 2; 3}, {4; 5})
+LOGEST(known_y, [known_x], [constant], [statistics]) The numbers of the growth line that fits best
+FORECAST.ETS(date, values, dates, [season], [gaps], [repeats]) The value that follows, by trend and season
+FORECAST.ETS.CONFINT(date, values, dates, [confidence], [season], [gaps], [repeats]) How far a forecast can be off
+FORECAST.ETS.SEASONALITY(values, dates, [gaps], [repeats]) How long the season that repeats is
+FORECAST.ETS.STAT(values, dates, statistic, [season], [gaps], [repeats]) A number about how a forecast is made
+CONFIDENCE.NORM(alpha, deviation, size) How far the mean can be off, by the normal distribution
+  CONFIDENCE.NORM(0.05, 15, 50)
+CONFIDENCE.T(alpha, deviation, size) How far the mean can be off, by Student's t
+PERMUT(number, chosen) How many groups can be made, minding the order
+  PERMUT(5, 2)
+PERMUTATIONA(number, chosen) How many groups can be made, minding the order and with repeats
+  PERMUTATIONA(5, 2)
+PROB(values, probabilities, lower, [upper]) The probability of being between two limits
+BINOM.DIST(successes, trials, probability, cumulative) The binomial distribution
+  BINOM.DIST(3, 10, 0.5, FALSE)
+BINOM.DIST.RANGE(trials, probability, successes, [successes_to]) The probability of a number of successes
+BINOM.INV(trials, probability, alpha) The fewest successes that reach a probability
+NEGBINOM.DIST(failures, successes, probability, cumulative) The probability of some failures before the successes
+HYPGEOM.DIST(successes, sample, population_successes, population, cumulative) The hypergeometric distribution
+POISSON.DIST(x, mean, cumulative) The Poisson distribution
+  POISSON.DIST(2, 5, FALSE)
+EXPON.DIST(x, lambda, cumulative) The exponential distribution
+  EXPON.DIST(1, 2, TRUE)
+GAMMA.DIST(x, alpha, beta, cumulative) The gamma distribution
+GAMMA.INV(probability, alpha, beta) The value at a probability of the gamma distribution
+GAMMA(number) The gamma function
+  GAMMA(5)
+GAMMALN(x) The natural logarithm of the gamma function
+GAMMALN.PRECISE(x) The natural logarithm of the gamma function
+BETA.DIST(x, alpha, beta, cumulative, [from], [to]) The beta distribution
+BETA.INV(probability, alpha, beta, [from], [to]) The value at a probability of the beta distribution
+WEIBULL.DIST(x, alpha, beta, cumulative) The Weibull distribution
+LOGNORM.DIST(x, mean, deviation, cumulative) The distribution of numbers whose logarithm is normal
+LOGNORM.INV(probability, mean, deviation) The value at a probability of the lognormal distribution
+CHISQ.DIST(x, freedom, cumulative) The chi-squared distribution
+CHISQ.DIST.RT(x, freedom) The right side of the chi-squared distribution
+  CHISQ.DIST.RT(3.84, 1)
+CHISQ.INV(probability, freedom) The value at a probability of the chi-squared distribution
+CHISQ.INV.RT(probability, freedom) The value at a probability of its right side
+CHISQ.TEST(actual, expected) Whether what happened fits what was expected
+F.DIST(x, freedom, freedom_below, cumulative) The F distribution
+F.DIST.RT(x, freedom, freedom_below) The right side of the F distribution
+F.INV(probability, freedom, freedom_below) The value at a probability of the F distribution
+F.INV.RT(probability, freedom, freedom_below) The value at a probability of its right side
+F.TEST(range, range) Whether two samples vary as much
+T.DIST(x, freedom, cumulative) Student's t distribution
+T.DIST.2T(x, freedom) Both sides of Student's t distribution
+  T.DIST.2T(2, 10)
+T.DIST.RT(x, freedom) The right side of Student's t distribution
+T.INV(probability, freedom) The value at a probability of Student's t
+T.INV.2T(probability, freedom) The value at a probability of both sides
+  T.INV.2T(0.05, 10)
+T.TEST(range, range, sides, type) Whether two samples have the same mean
+Z.TEST(range, x, [deviation]) The probability of a mean larger than that of the sample
+FISHER(x) The Fisher transformation
+FISHERINV(y) The Fisher transformation back
+GAUSS(z) The probability between the mean and some deviations
+PHI(x) The height of the standard normal curve
+# functions-angles
+SIN(angle) The sine of an angle in radians
+  SIN(RADIANS(30))
+COS(angle) The cosine of an angle in radians
+  COS(RADIANS(60))
+TAN(angle) The tangent of an angle in radians
+  TAN(RADIANS(45))
+ASIN(number) The angle with a sine
+  ASIN(1)
+ACOS(number) The angle with a cosine
+  ACOS(0)
+ATAN(number) The angle with a tangent
+  ATAN(1)
+ATAN2(x, y) The angle to a point
+  ATAN2(1, 1)
+RADIANS(degrees) Degrees as radians
+  RADIANS(180)
+DEGREES(radians) Radians as degrees
+  DEGREES(PI())
+COT(angle) The cotangent of an angle
+SEC(angle) The secant of an angle
+CSC(angle) The cosecant of an angle
+ACOT(number) The angle with a cotangent
+SINH(number) The hyperbolic sine
+  SINH(1)
+COSH(number) The hyperbolic cosine
+  COSH(1)
+TANH(number) The hyperbolic tangent
+  TANH(1)
+COTH(number) The hyperbolic cotangent
+SECH(number) The hyperbolic secant
+CSCH(number) The hyperbolic cosecant
+ASINH(number) The inverse hyperbolic sine
+ACOSH(number) The inverse hyperbolic cosine
+ATANH(number) The inverse hyperbolic tangent
+ACOTH(number) The inverse hyperbolic cotangent
+# functions-about
+ISBLANK(value) Whether a cell is empty
+  ISBLANK(A2)
+ISNUMBER(value) Whether it is a number
+  ISNUMBER(12)
+ISTEXT(value) Whether it is text
+  ISTEXT("Anna")
+ISERROR(value) Whether it is an error
+  ISERROR(1 / 0)
+ISERR(value) Whether it is an error other than #N/A
+  ISERR(1 / 0)
+ISNA(value) Whether it is #N/A
+  ISNA(NA())
+ISLOGICAL(value) Whether it is true or false
+  ISLOGICAL(TRUE)
+ISFORMULA(reference) Whether a cell has a formula
+  ISFORMULA(A2)
+NA() The error #N/A
+N(value) A value as a number
+  N(TRUE)
+ISEVEN(number) Whether a number is even
+  ISEVEN(4)
+ISODD(number) Whether a number is odd
+  ISODD(4)
+ISNONTEXT(value) Whether it is anything but text
+  ISNONTEXT(12)
+ISREF(value) Whether it is a reference
+T(value) A value if it is text, and nothing otherwise
+  T("Anna")
+TYPE(value) What kind of value it is, as a number
+  TYPE("Anna")
+ERROR.TYPE(error) Which error it is, as a number
+  ERROR.TYPE(1 / 0)
+CELL(what, [reference]) Something about a cell, such as its "address"
+INFO(what) Something about the program
+SHEET([value]) The number of a sheet
+SHEETS([reference]) How many sheets there are
+# functions-database
+DSUM(database, field, criteria) Adds a column of the records that meet some conditions
+  DSUM(A1:D20, "Amount", F1:F2)
+DAVERAGE(database, field, criteria) The average of a column of the records that meet some conditions
+DCOUNT(database, field, criteria) How many of the records that meet some conditions have a number
+  DCOUNT(A1:D20, "Amount", F1:F2)
+DCOUNTA(database, field, criteria) How many of the records that meet some conditions are not empty
+DGET(database, field, criteria) The value of the only record that meets some conditions
+  DGET(A1:D20, "Amount", F1:F2)
+DMAX(database, field, criteria) The largest value of the records that meet some conditions
+DMIN(database, field, criteria) The smallest value of the records that meet some conditions
+DPRODUCT(database, field, criteria) Multiplies a column of the records that meet some conditions
+DSTDEV(database, field, criteria) The deviation of a sample of records that meet some conditions
+DSTDEVP(database, field, criteria) The deviation of all the records that meet some conditions
+DVAR(database, field, criteria) The variance of a sample of records that meet some conditions
+DVARP(database, field, criteria) The variance of all the records that meet some conditions
+# functions-engineering
+CONVERT(number, from, to) A number in another unit
+  CONVERT(10, "km", "mi")
+BIN2DEC(number) A binary number as a decimal one
+  BIN2DEC("1010")
+BIN2HEX(number, [places]) A binary number as a hexadecimal one
+  BIN2HEX("1010")
+BIN2OCT(number, [places]) A binary number as an octal one
+  BIN2OCT("1010")
+DEC2BIN(number, [places]) A decimal number as a binary one
+  DEC2BIN(10)
+DEC2HEX(number, [places]) A decimal number as a hexadecimal one
+  DEC2HEX(255)
+DEC2OCT(number, [places]) A decimal number as an octal one
+  DEC2OCT(8)
+HEX2BIN(number, [places]) A hexadecimal number as a binary one
+  HEX2BIN("A")
+HEX2DEC(number) A hexadecimal number as a decimal one
+  HEX2DEC("FF")
+HEX2OCT(number, [places]) A hexadecimal number as an octal one
+  HEX2OCT("F")
+OCT2BIN(number, [places]) An octal number as a binary one
+  OCT2BIN("7")
+OCT2DEC(number) An octal number as a decimal one
+  OCT2DEC("17")
+OCT2HEX(number, [places]) An octal number as a hexadecimal one
+  OCT2HEX("17")
+BITAND(number, number) The bits that both numbers have
+  BITAND(12, 10)
+BITOR(number, number) The bits that any of two numbers has
+  BITOR(12, 10)
+BITXOR(number, number) The bits that only one of two numbers has
+  BITXOR(12, 10)
+BITLSHIFT(number, bits) Moves the bits of a number to the left
+  BITLSHIFT(3, 2)
+BITRSHIFT(number, bits) Moves the bits of a number to the right
+  BITRSHIFT(12, 2)
+DELTA(number, [number]) 1 if two numbers are equal, and 0 otherwise
+  DELTA(5, 5)
+GESTEP(number, [step]) 1 if a number reaches a step, and 0 otherwise
+  GESTEP(5, 4)
+ERF(lower, [upper]) The error function
+  ERF(1)
+ERF.PRECISE(x) The error function from 0
+ERFC(x) What the error function leaves up to 1
+ERFC.PRECISE(x) What the error function leaves up to 1
+BESSELI(x, order) The modified Bessel function I
+BESSELJ(x, order) The Bessel function J
+BESSELK(x, order) The modified Bessel function K
+BESSELY(x, order) The Bessel function Y
+COMPLEX(real, imaginary, [suffix]) A complex number from its parts
+  COMPLEX(3, 4)
+IMREAL(complex) The real part of a complex number
+  IMREAL("3+4i")
+IMAGINARY(complex) The imaginary part of a complex number
+  IMAGINARY("3+4i")
+IMABS(complex) The size of a complex number
+  IMABS("3+4i")
+IMARGUMENT(complex) The angle of a complex number
+IMCONJUGATE(complex) The conjugate of a complex number
+  IMCONJUGATE("3+4i")
+IMSUM(complex, …) Adds complex numbers
+  IMSUM("3+4i", "1+2i")
+IMSUB(complex, complex) Subtracts a complex number from another
+  IMSUB("3+4i", "1+2i")
+IMPRODUCT(complex, …) Multiplies complex numbers
+  IMPRODUCT("3+4i", "1+2i")
+IMDIV(complex, complex) Divides a complex number by another
+  IMDIV("3+4i", "1+2i")
+IMPOWER(complex, power) A complex number to a power
+IMSQRT(complex) The square root of a complex number
+IMEXP(complex) e to a complex power
+IMLN(complex) The natural logarithm of a complex number
+IMLOG10(complex) The logarithm in base 10 of a complex number
+IMLOG2(complex) The logarithm in base 2 of a complex number
+IMSIN(complex) The sine of a complex number
+IMCOS(complex) The cosine of a complex number
+IMTAN(complex) The tangent of a complex number
+IMCOT(complex) The cotangent of a complex number
+IMSEC(complex) The secant of a complex number
+IMCSC(complex) The cosecant of a complex number
+IMSINH(complex) The hyperbolic sine of a complex number
+IMCOSH(complex) The hyperbolic cosine of a complex number
+IMSECH(complex) The hyperbolic secant of a complex number
+IMCSCH(complex) The hyperbolic cosecant of a complex number
+# functions-old
+BETADIST(x, alpha, beta, [from], [to]) The old name of BETA.DIST, always cumulative
+BETAINV(probability, alpha, beta, [from], [to]) The old name of BETA.INV
+BINOMDIST(successes, trials, probability, cumulative) The old name of BINOM.DIST
+CHIDIST(x, freedom) The old name of CHISQ.DIST.RT
+CHIINV(probability, freedom) The old name of CHISQ.INV.RT
+CHITEST(actual, expected) The old name of CHISQ.TEST
+CONFIDENCE(alpha, deviation, size) The old name of CONFIDENCE.NORM
+COVAR(range, range) The old name of COVARIANCE.P
+CRITBINOM(trials, probability, alpha) The old name of BINOM.INV
+EXPONDIST(x, lambda, cumulative) The old name of EXPON.DIST
+FDIST(x, freedom, freedom_below) The old name of F.DIST.RT
+FINV(probability, freedom, freedom_below) The old name of F.INV.RT
+FORECAST(x, known_y, known_x) The old name of FORECAST.LINEAR
+FTEST(range, range) The old name of F.TEST
+GAMMADIST(x, alpha, beta, cumulative) The old name of GAMMA.DIST
+GAMMAINV(probability, alpha, beta) The old name of GAMMA.INV
+HYPGEOMDIST(successes, sample, population_successes, population) The old name of HYPGEOM.DIST, never cumulative
+LOGINV(probability, mean, deviation) The old name of LOGNORM.INV
+LOGNORMDIST(x, mean, deviation) The old name of LOGNORM.DIST, always cumulative
+MODE(number, …) The old name of MODE.SNGL
+NEGBINOMDIST(failures, successes, probability) The old name of NEGBINOM.DIST, never cumulative
+NORMDIST(x, mean, deviation, cumulative) The old name of NORM.DIST
+NORMINV(probability, mean, deviation) The old name of NORM.INV
+NORMSDIST(z) The old name of NORM.S.DIST, always cumulative
+NORMSINV(probability) The old name of NORM.S.INV
+PERCENTILE(range, k) The old name of PERCENTILE.INC
+PERCENTRANK(range, x, [digits]) The old name of PERCENTRANK.INC
+POISSON(x, mean, cumulative) The old name of POISSON.DIST
+QUARTILE(range, quarter) The old name of QUARTILE.INC
+RANK(number, range, [ascending]) The old name of RANK.EQ
+STDEV(number, …) The old name of STDEV.S
+STDEVP(number, …) The old name of STDEV.P
+TDIST(x, freedom, sides) The old name of T.DIST.RT and T.DIST.2T
+TINV(probability, freedom) The old name of T.INV.2T
+TTEST(range, range, sides, type) The old name of T.TEST
+VAR(number, …) The old name of VAR.S
+VARP(number, …) The old name of VAR.P
+WEIBULL(x, alpha, beta, cumulative) The old name of WEIBULL.DIST
+ZTEST(range, x, [deviation]) The old name of Z.TEST

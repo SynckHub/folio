@@ -1,0 +1,88 @@
+Document 0..194
+  Table 0..70
+    HeaderRow 0..70
+      Markup 0..1 "|"
+      HeaderCell 1..47
+        Markup 1..3 "= "
+        Text 3..9 "Client"
+        Attributes 9..46
+          Markup 9..16 " {from="
+          Source 16..32 "\"Open by client\""
+          Markup 32..39 " align="
+          Alignment(Some(Center)) 39..45 "center"
+          Markup 45..46 "}"
+        Markup 46..47 " "
+      Markup 47..48 "|"
+      HeaderCell 48..68
+        Markup 48..50 "= "
+        Text 50..53 "Due"
+        Attributes 53..67
+          Markup 53..61 " {align="
+          Alignment(Some(Right)) 61..66 "right"
+          Markup 66..67 "}"
+        Markup 67..68 " "
+      Markup 68..70 "|\n"
+  Blank 70..71 "\n"
+  Table 71..108
+    Row 71..108
+      Markup 71..72 "|"
+      Cell 72..102
+        Attributes 72..101
+          Markup 72..80 " {width="
+          Width(30) 80..83 "30%"
+          Markup 83..89 " from="
+          Source 89..100 "Terms!A1:C8"
+          Markup 100..101 "}"
+        Markup 101..102 " "
+      Markup 102..103 "|"
+      Cell 103..106
+        Markup 103..104 " "
+        Text 104..105 "a"
+        Markup 105..106 " "
+      Markup 106..108 "|\n"
+  Blank 108..109 "\n"
+  Table 109..142
+    Row 109..142
+      Markup 109..110 "|"
+      Cell 110..140
+        Markup 110..111 " "
+        Text 111..112 "x"
+        Attributes 112..139
+          Markup 112..119 " {from="
+          Source 119..138 "\"'Two words'!A1:B2\""
+          Markup 138..139 "}"
+        Markup 139..140 " "
+      Markup 140..142 "|\n"
+  Blank 142..143 "\n"
+  Clause 143..194
+    AutomaticNumber 143..145 "#."
+    Markup 145..146 " "
+    Text 146..152 "Prices"
+    Markup 152..153 "\n"
+    Table 153..194
+      HeaderRow 153..181
+        Markup 153..157 "   |"
+        HeaderCell 157..176
+          Markup 157..159 "= "
+          Text 159..160 "A"
+          Attributes 160..175
+            Markup 160..167 " {from="
+            Source 167..174 "\"Plain\""
+            Markup 174..175 "}"
+          Markup 175..176 " "
+        Markup 176..177 "|"
+        JoinedLeft 177..179
+          Markup 177..179 "< "
+        Markup 179..181 "|\n"
+      Row 181..194
+        Markup 181..185 "   |"
+        Cell 185..188
+          Markup 185..186 " "
+          Text 186..187 "b"
+          Markup 187..188 " "
+        Markup 188..189 "|"
+        Cell 189..192
+          Markup 189..190 " "
+          Text 190..191 "c"
+          Markup 191..192 " "
+        Markup 192..194 "|\n"

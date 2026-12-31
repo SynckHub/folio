@@ -1,0 +1,11 @@
+Document 0..45
+  CodeFence 0..38
+    Markup 0..3 "```"
+    CodeInfo 3..7 "rust"
+    Markup 7..8 "\n"
+    CodeText 8..34 "# No heading\n**No bold**\n\n"
+    Markup 34..38 "```\n"
+  Heading(1) 38..45
+    Markup 38..40 "# "
+    Text 40..44 "Real"
+    Markup 44..45 "\n"

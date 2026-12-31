@@ -1,0 +1,7 @@
+Document 0..25
+  Paragraph 0..8
+    Text 0..7 "A `code"
+    Markup 7..8 "\n"
+  Paragraph 8..25
+    Text 8..24 "stays text` end."
+    Markup 24..25 "\n"

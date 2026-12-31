@@ -1,0 +1,11 @@
+[text]
+[text] of the notice
+[text]{fill=red}
+[text] {fill=red}
+  Without a place
+[text] {at=1 box=2x2}
+[text] {at=1,1 box=2 shape=cloud arrow=end}
+  Held
+[line] {fill=red}
+[line]{at=1,1}
+[text] {this}

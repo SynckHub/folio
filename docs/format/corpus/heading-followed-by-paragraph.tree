@@ -1,0 +1,8 @@
+Document 0..38
+  Heading(1) 0..10
+    Markup 0..2 "# "
+    Text 2..9 "Heading"
+    Markup 9..10 "\n"
+  Paragraph 10..38
+    Text 10..37 "Paragraph immediately below"
+    Markup 37..38 "\n"

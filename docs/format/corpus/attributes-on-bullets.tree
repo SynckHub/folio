@@ -1,0 +1,19 @@
+Document 0..39
+  Bullet 0..16
+    Markup 0..2 "- "
+    Text 2..6 "Item"
+    Attributes 6..15
+      Markup 6..9 " {#"
+      Label 9..14 "plain"
+      Markup 14..15 "}"
+    Markup 15..16 "\n"
+  Bullet 16..39
+    Markup 16..18 "- "
+    LiteralNumber 18..21 "(b)"
+    Text 21..22 " "
+    Text 22..26 "Item"
+    Attributes 26..38
+      Markup 26..29 " {#"
+      Label 29..37 "numbered"
+      Markup 37..38 "}"
+    Markup 38..39 "\n"

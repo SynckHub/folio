@@ -1,0 +1,93 @@
+Document 0..115
+  Paragraph 0..6
+    Text 0..5 "a \\ b"
+    Markup 5..6 "\n"
+  Table 6..115
+    Row 6..43
+      Markup 6..7 "|"
+      Cell 7..14
+        Markup 7..8 " "
+        Text 8..9 "a"
+        LineBreak 9..12 " \\ "
+        Text 12..13 "b"
+        Markup 13..14 " "
+      Markup 14..15 "|"
+      Cell 15..22
+        Markup 15..16 " "
+        LineBreak 16..18 "\\ "
+        Text 18..19 "c"
+        LineBreak 19..21 " \\"
+        Markup 21..22 " "
+      Markup 22..23 "|"
+      Cell 23..27
+        LineBreak 23..25 "\\ "
+        Text 25..26 "d"
+        Markup 26..27 " "
+      Markup 27..28 "|"
+      Cell 28..34
+        Markup 28..29 " "
+        Text 29..33 "a\\ b"
+        Markup 33..34 " "
+      Markup 34..35 "|"
+      Cell 35..41
+        Markup 35..36 " "
+        Text 36..40 "a \\b"
+        Markup 40..41 " "
+      Markup 41..43 "|\n"
+    Row 43..109
+      Markup 43..44 "|"
+      HeaderCell 44..76
+        Markup 44..46 "= "
+        Bold 46..55
+          Markup 46..48 "**"
+          Text 48..49 "a"
+          LineBreak 49..52 " \\ "
+          Text 52..53 "b"
+          Markup 53..55 "**"
+        LineBreak 55..58 " \\ "
+        LineBreak 58..60 "\\ "
+        Text 60..61 "c"
+        Attributes 61..75
+          Markup 61..69 " {align="
+          Alignment(Some(Right)) 69..74 "right"
+          Markup 74..75 "}"
+        Markup 75..76 " "
+      Markup 76..77 "|"
+      Cell 77..86
+        Markup 77..78 " "
+        Code 78..85
+          Markup 78..79 "`"
+          CodeText 79..84 "a \\ b"
+          Markup 84..85 "`"
+        Markup 85..86 " "
+      Markup 86..87 "|"
+      Cell 87..102
+        Markup 87..88 " "
+        Link 88..94
+          Markup 88..89 "["
+          LinkText 89..90
+            Text 89..90 "a"
+          Markup 90..92 "]("
+          Target 92..93 "x"
+          Markup 93..94 ")"
+        LineBreak 94..97 " \\ "
+        Text 97..98 "x"
+        Superscript 98..101
+          Markup 98..99 "^"
+          Text 99..100 "2"
+          Markup 100..101 "^"
+        Markup 101..102 " "
+      Markup 102..103 "|"
+      Cell 103..107
+        Markup 103..104 " "
+        Escape 104..106
+          Markup 104..105 "\\"
+          Text 105..106 "\\"
+        Markup 106..107 " "
+      Markup 107..109 "|\n"
+    Row 109..115
+      Markup 109..110 "|"
+      Cell 110..114
+        Markup 110..111 " "
+        Text 111..114 "a \\"
+      Markup 114..115 "\n"

@@ -1,0 +1,122 @@
+Document 0..178
+  Paragraph 0..49
+    Text 0..1 "x"
+    Superscript 1..4
+      Markup 1..2 "^"
+      Text 2..3 "2"
+      Markup 3..4 "^"
+    Text 4..6 " H"
+    Subscript 6..9
+      Markup 6..7 "~"
+      Text 7..8 "2"
+      Markup 8..9 "~"
+    Text 9..11 "O "
+    Strike 11..21
+      Markup 11..13 "~~"
+      Text 13..19 "struck"
+      Markup 19..21 "~~"
+    Text 21..22 " "
+    Subscript 22..27
+      Markup 22..23 "~"
+      Text 23..26 "sub"
+      Markup 26..27 "~"
+    Text 27..28 " "
+    Bold 28..36
+      Markup 28..30 "**"
+      Text 30..31 "x"
+      Superscript 31..34
+        Markup 31..32 "^"
+        Text 32..33 "2"
+        Markup 33..34 "^"
+      Markup 34..36 "**"
+    Text 36..37 " "
+    Subscript 37..47
+      Markup 37..38 "~"
+      Bold 38..46
+        Markup 38..40 "**"
+        Text 40..44 "bold"
+        Markup 44..46 "**"
+      Markup 46..47 "~"
+    Text 47..48 "."
+    Markup 48..49 "\n"
+  Blank 49..50 "\n"
+  Paragraph 50..62
+    Text 50..61 "2^10 and 3^"
+    Markup 61..62 "\n"
+  Blank 62..63 "\n"
+  Paragraph 63..71
+    Text 63..70 "~5 days"
+    Markup 70..71 "\n"
+  Blank 71..72 "\n"
+  Paragraph 72..122
+    Escape 72..74
+      Markup 72..73 "\\"
+      Text 73..74 "^"
+    Text 74..81 "literal"
+    Escape 81..83
+      Markup 81..82 "\\"
+      Text 82..83 "^"
+    Text 83..84 " "
+    Escape 84..86
+      Markup 84..85 "\\"
+      Text 85..86 "~"
+    Text 86..93 "literal"
+    Escape 93..95
+      Markup 93..94 "\\"
+      Text 94..95 "~"
+    Text 95..96 " "
+    Superscript 96..102
+      Markup 96..97 "^"
+      Text 97..98 "a"
+      Escape 98..100
+        Markup 98..99 "\\"
+        Text 99..100 " "
+      Text 100..101 "b"
+      Markup 101..102 "^"
+    Text 102..103 " "
+    Subscript 103..109
+      Markup 103..104 "~"
+      Text 104..105 "a"
+      Escape 105..107
+        Markup 105..106 "\\"
+        Text 106..107 "~"
+      Text 107..108 "b"
+      Markup 108..109 "~"
+    Text 109..110 " "
+    Superscript 110..116
+      Markup 110..111 "^"
+      Text 111..112 "a"
+      Escape 112..114
+        Markup 112..113 "\\"
+        Text 113..114 "^"
+      Text 114..115 "b"
+      Markup 115..116 "^"
+    Text 116..121 " a\\ b"
+    Markup 121..122 "\n"
+  Blank 122..123 "\n"
+  Paragraph 123..130
+    Text 123..129 "^first"
+    Markup 129..130 "\n"
+  Paragraph 130..145
+    Text 130..144 "second^ ~a\u{a0}b~"
+    Markup 144..145 "\n"
+  Blank 145..146 "\n"
+  Paragraph 146..178
+    Subscript 146..151
+      Markup 146..147 "~"
+      Text 147..150 "sub"
+      Markup 150..151 "~"
+    Strike 151..161
+      Markup 151..153 "~~"
+      Text 153..159 "struck"
+      Markup 159..161 "~~"
+    Text 161..162 " "
+    Strike 162..172
+      Markup 162..164 "~~"
+      Text 164..170 "struck"
+      Markup 170..172 "~~"
+    Subscript 172..177
+      Markup 172..173 "~"
+      Text 173..176 "sub"
+      Markup 176..177 "~"
+    Markup 177..178 "\n"

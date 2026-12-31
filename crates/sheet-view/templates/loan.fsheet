@@ -1,0 +1,66 @@
+::: text About this loan
+# Loan
+
+Change what is blue, for up to thirty years. The same is paid every month until nothing is owed.
+:::
+
+::: grid Loan {rows=7 columns=2 lines=no}
+A {width=220}
+B {width=140}
+B2:B5 {color=#0000ff}
+B2 {format="£#,##0"}
+B3 {format="0.00%"}
+B5 {format="d mmm yyyy"}
+B6:B7 {format="£#,##0.00" bold}
+1:1 {bold fill=#f0f4fa}
+
+name Amount = Loan!B2
+name Rate = Loan!B3
+name Years = Loan!B4
+
+| The loan
+| Amount | 250000
+| Interest of a year | 0.0475
+| Years | 10
+| First payment | 2027-01-31
+| Paid every month | =ROUND(-PMT(Rate/12,Years*12,Amount),2)
+| Interest of all years | =SUM(Payments!D2:D361)
+:::
+
+::: text About other terms
+What one pays with other rates and other terms:
+:::
+
+::: grid Choices {rows=6 columns=5}
+A {width=120 format="0.00%"}
+B:E {format="£#,##0" width=110}
+A1 {format="£#,##0" color=#888888}
+B1:E1 {bold fill=#f0f4fa format="0\" years\"" align=right}
+A2:A6 {bold fill=#f0f4fa}
+vary B2:E6 {across=Years down=Rate}
+
+| =Loan!B6 | 5 | 10 | 15 | 20
+| 0.035
+| 0.04
+| 0.0475
+| 0.055
+| 0.06
+:::
+
+::: grid Payments {rows=361 columns=6 freeze=B2}
+A {format="0;;"}
+B {format="d mmm yyyy;;" width=110}
+C:F {format="£#,##0.00;;" width=120}
+1:1 {bold fill=#f0f4fa align=right}
+
+A3:A361 = IF(A2<Years*12,A2+1,0)*(A2>0)
+B2:B361 = IF(A2=0,0,EOMONTH(Loan!$B$5,A2-1))
+C3:C361 = F2
+D2:D361 = ROUND(C2*Rate/12,2)
+E2:E361 = IF(A2=Years*12,C2,Loan!$B$6-D2)*(A2>0)
+F2:F361 = C2-E2
+check F361 = 0
+
+| Number | Date | Owed | Interest | Repaid | Left
+| 1 | | =Amount
+:::

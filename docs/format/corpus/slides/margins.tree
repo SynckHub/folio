@@ -1,0 +1,18 @@
+Look [("size", Some("16")), ("line-spacing", Some("0.96")), ("paragraph-spacing", Some("0")), ("color", Some("#333333"))]
+Outside "\n"
+Slide
+  Title
+    "Words with room"
+  Text margin="6" line-spacing="1.5" at="1,2" box="4x2"
+    "The same on each side"
+  Text margin="4,6,4,30" paragraph-spacing="12.5" shape="rounded" at="6,2" box="4x2"
+    "Beside an icon"
+  Text margin="4,6" line-spacing="9" paragraph-spacing="-1"
+    "What cannot be"
+  Table margin="6" line-spacing="1"
+    "| A | B |"
+10: `margin` must be what is free around the words in points, `6`, or above, right, below and left of them, `4,6,4,30`, from 0 to 200; now it does nothing
+10: `line-spacing` must be the distance between lines, where 1 is the usual one, from 0.5 to 3; now it does nothing
+10: `paragraph-spacing` must be what is free between lines, in points, from 0 to 200; now it does nothing
+12: `margin` is not known here and does nothing
+12: `line-spacing` is not known here and does nothing

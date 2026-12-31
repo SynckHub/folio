@@ -1,0 +1,16 @@
+Document 0..60
+  Paragraph 0..13
+    Text 0..12 "1 standalone"
+    Markup 12..13 "\n"
+  Paragraph 13..25
+    Text 13..24 "4..2 broken"
+    Markup 24..25 "\n"
+  Paragraph 25..38
+    Text 25..37 "(fivee) long"
+    Markup 37..38 "\n"
+  Paragraph 38..45
+    Text 38..44 "1.\tTab"
+    Markup 44..45 "\n"
+  Paragraph 45..60
+    Text 45..59 "(á) non-ASCII"
+    Markup 59..60 "\n"

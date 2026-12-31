@@ -1,0 +1,7 @@
+Document 0..13
+  Paragraph 0..8
+    Text 0..6 "First\\"
+    Markup 6..8 "\r\n"
+  Paragraph 8..13
+    Text 8..12 "next"
+    Markup 12..13 "\n"

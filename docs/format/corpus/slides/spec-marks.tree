@@ -1,0 +1,7 @@
+Slide
+  Window("Valuation")
+    Circle on="C4"
+    Frame on="E1:G9"
+  Window("Buyers")
+    Note on="Alder[Price]" at="9,1" box="3x1"
+      "Has raised its offer twice"

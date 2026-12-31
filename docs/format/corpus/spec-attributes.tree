@@ -1,0 +1,17 @@
+Document 0..70
+  Clause 0..46
+    AutomaticNumber 0..2 "#."
+    Markup 2..3 " "
+    Text 3..11 "Due date"
+    Attributes 11..45
+      Markup 11..19 " {start="
+      Start(7) 19..22 "007"
+      Markup 22..29 " align="
+      Alignment(Some(Right)) 29..34 "right"
+      Markup 34..36 " #"
+      Label 36..44 "due-date"
+      Markup 44..45 "}"
+    Markup 45..46 "\n"
+  Paragraph 46..70
+    Text 46..69 "Next {#ordinary please}"
+    Markup 69..70 "\n"

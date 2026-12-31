@@ -1,0 +1,32 @@
+Document 0..101
+  Contents 0..22
+    Markup 0..10 "[contents]"
+    Attributes 10..21
+      Markup 10..19 " {levels="
+      Levels(1) 19..20 "1"
+      Markup 20..21 "}"
+    Markup 21..22 "\n"
+  Paragraph 22..49
+    Text 22..48 "[contents] {only=documents"
+    Markup 48..49 "\n"
+  Paragraph 49..70
+    Styled 49..69
+      Markup 49..50 "["
+      Text 50..58 "contents"
+      Attributes 58..69
+        Markup 58..60 "]{"
+        Unknown 60..68 "levels=2"
+        Markup 68..69 "}"
+    Markup 69..70 "\n"
+  Bullet 70..101
+    Markup 70..72 "- "
+    Text 72..76 "Item"
+    Markup 76..77 "\n"
+    Paragraph 77..101
+      Markup 77..79 "  "
+      Text 79..89 "[contents]"
+      Attributes 89..100
+        Markup 89..91 " {"
+        Unknown 91..99 "levels=2"
+        Markup 99..100 "}"
+      Markup 100..101 "\n"

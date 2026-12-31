@@ -1,0 +1,3 @@
+| plain | first | round | amount |
+|= Default |= Left |= Center {align=center} |= Right {align=right} |
+|= Later {align=right} | b |= Ignored {align=right} | d |

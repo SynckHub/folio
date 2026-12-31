@@ -1,0 +1,4 @@
+Document 0..34
+  Paragraph 0..34
+    Text 0..33 "{{Buyer}} {{1x}} {{ buyer }} {{}}"
+    Markup 33..34 "\n"

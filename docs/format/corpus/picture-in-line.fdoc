@@ -1,0 +1,5 @@
+Text with ![Alt](image.png) in prose.
+![A](a.png){box=2x1} ![B](b.png "Title"){box=0x1.5 crop=1,2,3,4}
+- ![Tick](tick.png){box=0.4x0} Done {align=right}
+|= ![Logo](logo.png){box=3x0} Alder {width=40%} |
+| Text[footnote: See ![map](map.png).] |

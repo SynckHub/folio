@@ -1,0 +1,401 @@
+Document 0..1585
+  Heading(1) 0..29
+    Markup 0..2 "# "
+    Text 2..28 "Library queue observations"
+    Markup 28..29 "\n"
+  Blank 29..30 "\n"
+  Paragraph 30..65
+    Text 30..64 "Operations report · November 2026"
+    Markup 64..65 "\n"
+  Blank 65..66 "\n"
+  Heading(2) 66..81
+    Markup 66..69 "## "
+    Text 69..80 "Desk checks"
+    Markup 80..81 "\n"
+  Blank 81..82 "\n"
+  Paragraph 82..193
+    Text 82..192 "The pilot team recorded one check per station. Items still open go to the desk lead at the next shift handoff."
+    Markup 192..193 "\n"
+  Blank 193..194 "\n"
+  Table 194..1488
+    HeaderRow 194..216
+      Markup 194..195 "|"
+      HeaderCell 195..205
+        Markup 195..197 "= "
+        Text 197..204 "Station"
+        Markup 204..205 " "
+      Markup 205..206 "|"
+      HeaderCell 206..214
+        Markup 206..208 "= "
+        Text 208..213 "Check"
+        Markup 213..214 " "
+      Markup 214..216 "|\n"
+    Row 216..259
+      Markup 216..217 "|"
+      Cell 217..233
+        Markup 217..218 " "
+        Text 218..232 "Main reception"
+        Markup 232..233 " "
+      Markup 233..234 "|"
+      Cell 234..257
+        Markup 234..235 " "
+        Text 235..256 "Request cards stocked"
+        Markup 256..257 " "
+      Markup 257..259 "|\n"
+    Row 259..302
+      Markup 259..260 "|"
+      Cell 260..277
+        Markup 260..261 " "
+        Text 261..276 "Returns counter"
+        Markup 276..277 " "
+      Markup 277..278 "|"
+      Cell 278..300
+        Markup 278..279 " "
+        Text 279..299 "Return shelf labeled"
+        Markup 299..300 " "
+      Markup 300..302 "|\n"
+    Row 302..344
+      Markup 302..303 "|"
+      Cell 303..317
+        Markup 303..304 " "
+        Text 304..316 "Reading room"
+        Markup 316..317 " "
+      Markup 317..318 "|"
+      Cell 318..342
+        Markup 318..319 " "
+        Text 319..341 "Visitor list available"
+        Markup 341..342 " "
+      Markup 342..344 "|\n"
+    Row 344..386
+      Markup 344..345 "|"
+      Cell 345..361
+        Markup 345..346 " "
+        Text 346..360 "Equipment desk"
+        Markup 360..361 " "
+      Markup 361..362 "|"
+      Cell 362..384
+        Markup 362..363 " "
+        Text 363..383 "Spare cables counted"
+        Markup 383..384 " "
+      Markup 384..386 "|\n"
+    Row 386..421
+      Markup 386..387 "|"
+      Cell 387..399
+        Markup 387..388 " "
+        Text 388..398 "Quiet room"
+        Markup 398..399 " "
+      Markup 399..400 "|"
+      Cell 400..419
+        Markup 400..401 " "
+        Text 401..418 "Door sign updated"
+        Markup 418..419 " "
+      Markup 419..421 "|\n"
+    Row 421..458
+      Markup 421..422 "|"
+      Cell 422..433
+        Markup 422..423 " "
+        Text 423..432 "Card desk"
+        Markup 432..433 " "
+      Markup 433..434 "|"
+      Cell 434..456
+        Markup 434..435 " "
+        Text 435..455 "Blank cards supplied"
+        Markup 455..456 " "
+      Markup 456..458 "|\n"
+    Row 458..489
+      Markup 458..459 "|"
+      Cell 459..474
+        Markup 459..460 " "
+        Text 460..473 "West entrance"
+        Markup 473..474 " "
+      Markup 474..475 "|"
+      Cell 475..487
+        Markup 475..476 " "
+        Text 476..486 "Ramp clear"
+        Markup 486..487 " "
+      Markup 487..489 "|\n"
+    Row 489..531
+      Markup 489..490 "|"
+      Cell 490..505
+        Markup 490..491 " "
+        Text 491..504 "East entrance"
+        Markup 504..505 " "
+      Markup 505..506 "|"
+      Cell 506..529
+        Markup 506..507 " "
+        Text 507..528 "Entrance hours posted"
+        Markup 528..529 " "
+      Markup 529..531 "|\n"
+    Row 531..577
+      Markup 531..532 "|"
+      Cell 532..547
+        Markup 532..533 " "
+        Text 533..546 "Print station"
+        Markup 546..547 " "
+      Markup 547..548 "|"
+      Cell 548..575
+        Markup 548..549 " "
+        Text 549..574 "Instruction card replaced"
+        Markup 574..575 " "
+      Markup 575..577 "|\n"
+    Row 577..616
+      Markup 577..578 "|"
+      Cell 578..592
+        Markup 578..579 " "
+        Text 579..591 "Copy station"
+        Markup 591..592 " "
+      Markup 592..593 "|"
+      Cell 593..614
+        Markup 593..594 " "
+        Text 594..613 "Paper stock checked"
+        Markup 613..614 " "
+      Markup 614..616 "|\n"
+    Row 616..655
+      Markup 616..617 "|"
+      Cell 617..630
+        Markup 617..618 " "
+        Text 618..629 "Holds shelf"
+        Markup 629..630 " "
+      Markup 630..631 "|"
+      Cell 631..653
+        Markup 631..632 " "
+        Text 632..652 "Pickup dates legible"
+        Markup 652..653 " "
+      Markup 653..655 "|\n"
+    Row 655..695
+      Markup 655..656 "|"
+      Cell 656..673
+        Markup 656..657 " "
+        Text 657..672 "Children's desk"
+        Markup 672..673 " "
+      Markup 673..674 "|"
+      Cell 674..693
+        Markup 674..675 " "
+        Text 675..692 "Lost items logged"
+        Markup 692..693 " "
+      Markup 693..695 "|\n"
+    Row 695..741
+      Markup 695..696 "|"
+      Cell 696..712
+        Markup 696..697 " "
+        Text 697..711 "Meeting room A"
+        Markup 711..712 " "
+      Markup 712..713 "|"
+      Cell 713..739
+        Markup 713..714 " "
+        Text 714..738 "Reservation list printed"
+        Markup 738..739 " "
+      Markup 739..741 "|\n"
+    Row 741..778
+      Markup 741..742 "|"
+      Cell 742..758
+        Markup 742..743 " "
+        Text 743..757 "Meeting room B"
+        Markup 757..758 " "
+      Markup 758..759 "|"
+      Cell 759..776
+        Markup 759..760 " "
+        Text 760..775 "Chairs returned"
+        Markup 775..776 " "
+      Markup 776..778 "|\n"
+    Row 778..814
+      Markup 778..779 "|"
+      Cell 779..790
+        Markup 779..780 " "
+        Text 780..789 "Help desk"
+        Markup 789..790 " "
+      Markup 790..791 "|"
+      Cell 791..812
+        Markup 791..792 " "
+        Text 792..811 "Callback card ready"
+        Markup 811..812 " "
+      Markup 812..814 "|\n"
+    Row 814..860
+      Markup 814..815 "|"
+      Cell 815..831
+        Markup 815..816 " "
+        Text 816..830 "Reference desk"
+        Markup 830..831 " "
+      Markup 831..832 "|"
+      Cell 832..858
+        Markup 832..833 " "
+        Text 833..857 "Opening checklist signed"
+        Markup 857..858 " "
+      Markup 858..860 "|\n"
+    Row 860..907
+      Markup 860..861 "|"
+      Cell 861..875
+        Markup 861..862 " "
+        Text 862..874 "Study booths"
+        Markup 874..875 " "
+      Markup 875..876 "|"
+      Cell 876..905
+        Markup 876..877 " "
+        Text 877..904 "Reservation screens working"
+        Markup 904..905 " "
+      Markup 905..907 "|\n"
+    Row 907..952
+      Markup 907..908 "|"
+      Cell 908..923
+        Markup 908..909 " "
+        Text 909..922 "Café counter"
+        Markup 922..923 " "
+      Markup 923..924 "|"
+      Cell 924..950
+        Markup 924..925 " "
+        Text 925..949 "Collection point labeled"
+        Markup 949..950 " "
+      Markup 950..952 "|\n"
+    Row 952..998
+      Markup 952..953 "|"
+      Cell 953..970
+        Markup 953..954 " "
+        Text 954..969 "Garden entrance"
+        Markup 969..970 " "
+      Markup 970..971 "|"
+      Cell 971..996
+        Markup 971..972 " "
+        Text 972..995 "Closing reminder posted"
+        Markup 995..996 " "
+      Markup 996..998 "|\n"
+    Row 998..1041
+      Markup 998..999 "|"
+      Cell 999..1015
+        Markup 999..1000 " "
+        Text 1000..1014 "North corridor"
+        Markup 1014..1015 " "
+      Markup 1015..1016 "|"
+      Cell 1016..1039
+        Markup 1016..1017 " "
+        Text 1017..1038 "Room directions clear"
+        Markup 1038..1039 " "
+      Markup 1039..1041 "|\n"
+    Row 1041..1085
+      Markup 1041..1042 "|"
+      Cell 1042..1058
+        Markup 1042..1043 " "
+        Text 1043..1057 "South corridor"
+        Markup 1057..1058 " "
+      Markup 1058..1059 "|"
+      Cell 1059..1083
+        Markup 1059..1060 " "
+        Text 1060..1082 "Substitute desk marked"
+        Markup 1082..1083 " "
+      Markup 1083..1085 "|\n"
+    Row 1085..1126
+      Markup 1085..1086 "|"
+      Cell 1086..1098
+        Markup 1086..1087 " "
+        Text 1087..1097 "Lift lobby"
+        Markup 1097..1098 " "
+      Markup 1098..1099 "|"
+      Cell 1099..1124
+        Markup 1099..1100 " "
+        Text 1100..1123 "Floor directory updated"
+        Markup 1123..1124 " "
+      Markup 1124..1126 "|\n"
+    Row 1126..1178
+      Markup 1126..1127 "|"
+      Cell 1127..1141
+        Markup 1127..1128 " "
+        Text 1128..1140 "Computer lab"
+        Markup 1140..1141 " "
+      Markup 1141..1142 "|"
+      Cell 1142..1176
+        Markup 1142..1143 " "
+        Text 1143..1175 "Accessible workstation available"
+        Markup 1175..1176 " "
+      Markup 1176..1178 "|\n"
+    Row 1178..1222
+      Markup 1178..1179 "|"
+      Cell 1179..1194
+        Markup 1179..1180 " "
+        Text 1180..1193 "Learning room"
+        Markup 1193..1194 " "
+      Markup 1194..1195 "|"
+      Cell 1195..1220
+        Markup 1195..1196 " "
+        Text 1196..1219 "Session roster complete"
+        Markup 1219..1220 " "
+      Markup 1220..1222 "|\n"
+    Row 1222..1261
+      Markup 1222..1223 "|"
+      Cell 1223..1237
+        Markup 1223..1224 " "
+        Text 1224..1236 "Archive desk"
+        Markup 1236..1237 " "
+      Markup 1237..1238 "|"
+      Cell 1238..1259
+        Markup 1238..1239 " "
+        Text 1239..1258 "Cart handoff logged"
+        Markup 1258..1259 " "
+      Markup 1259..1261 "|\n"
+    Row 1261..1305
+      Markup 1261..1262 "|"
+      Cell 1262..1276
+        Markup 1262..1263 " "
+        Text 1263..1275 "Storage room"
+        Markup 1275..1276 " "
+      Markup 1276..1277 "|"
+      Cell 1277..1303
+        Markup 1277..1278 " "
+        Text 1278..1302 "Equipment count recorded"
+        Markup 1302..1303 " "
+      Markup 1303..1305 "|\n"
+    Row 1305..1353
+      Markup 1305..1306 "|"
+      Cell 1306..1322
+        Markup 1306..1307 " "
+        Text 1307..1321 "Volunteer desk"
+        Markup 1321..1322 " "
+      Markup 1322..1323 "|"
+      Cell 1323..1351
+        Markup 1323..1324 " "
+        Text 1324..1350 "Shift handoff acknowledged"
+        Markup 1350..1351 " "
+      Markup 1351..1353 "|\n"
+    Row 1353..1400
+      Markup 1353..1354 "|"
+      Cell 1354..1369
+        Markup 1354..1355 " "
+        Text 1355..1368 "Security desk"
+        Markup 1368..1369 " "
+      Markup 1369..1370 "|"
+      Cell 1370..1398
+        Markup 1370..1371 " "
+        Text 1371..1397 "After-hours contact tested"
+        Markup 1397..1398 " "
+      Markup 1398..1400 "|\n"
+    Row 1400..1446
+      Markup 1400..1401 "|"
+      Cell 1401..1415
+        Markup 1401..1402 " "
+        Text 1402..1414 "Closing desk"
+        Markup 1414..1415 " "
+      Markup 1415..1416 "|"
+      Cell 1416..1444
+        Markup 1416..1417 " "
+        Text 1417..1443 "Final queue counts pending"
+        Markup 1443..1444 " "
+      Markup 1444..1446 "|\n"
+    Row 1446..1488
+      Markup 1446..1447 "|"
+      Cell 1447..1461
+        Markup 1447..1448 " "
+        Text 1448..1460 "Weekend desk"
+        Markup 1460..1461 " "
+      Markup 1461..1462 "|"
+      Cell 1462..1486
+        Markup 1462..1463 " "
+        Text 1463..1485 "Opening queue assigned"
+        Markup 1485..1486 " "
+      Markup 1486..1488 "|\n"
+  Blank 1488..1489 "\n"
+  Heading(2) 1489..1504
+    Markup 1489..1492 "## "
+    Text 1492..1503 "Next review"
+    Markup 1503..1504 "\n"
+  Blank 1504..1505 "\n"
+  Paragraph 1505..1585
+    Text 1505..1584 "Operations will reconcile the station log against the handoff record on Monday."
+    Markup 1584..1585 "\n"

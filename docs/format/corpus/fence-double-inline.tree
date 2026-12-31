@@ -1,0 +1,9 @@
+Document 0..19
+  Paragraph 0..19
+    Text 0..2 "A "
+    Code 2..11
+      Markup 2..3 "`"
+      CodeText 3..10 "literal"
+      Markup 10..11 "`"
+    Text 11..18 " and ``"
+    Markup 18..19 "\n"

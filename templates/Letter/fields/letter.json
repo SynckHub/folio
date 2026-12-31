@@ -1,0 +1,13 @@
+{
+  "sender.name": "",
+  "sender.organisation": "",
+  "sender.address": "",
+  "date": {
+    "type": "date"
+  },
+  "recipient.name": "",
+  "recipient.organisation": "",
+  "recipient.address": "",
+  "subject": "",
+  "sender.title": ""
+}

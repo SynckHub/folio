@@ -1,0 +1,29 @@
+Document 0..74
+  Clause 0..64
+    LiteralNumber 0..3 "4.2"
+    Text 3..4 " "
+    Text 4..10 "Parent"
+    Markup 10..11 "\n"
+    Clause 11..48
+      Markup 11..15 "    "
+      LiteralNumber 15..18 "(a)"
+      Text 18..19 " "
+      Text 19..24 "Child"
+      Markup 24..25 "\n"
+      Clause 25..48
+        Markup 25..33 "        "
+        LiteralNumber 33..36 "(i)"
+        Text 36..37 " "
+        Text 37..47 "Grandchild"
+        Markup 47..48 "\n"
+    Clause 48..64
+      Markup 48..52 "    "
+      LiteralNumber 52..55 "(b)"
+      Text 55..56 " "
+      Text 56..63 "Sibling"
+      Markup 63..64 "\n"
+  Clause 64..74
+    LiteralNumber 64..67 "4.3"
+    Text 67..68 " "
+    Text 68..73 "Other"
+    Markup 73..74 "\n"

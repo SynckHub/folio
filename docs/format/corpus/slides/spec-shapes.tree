@@ -1,0 +1,13 @@
+Slide
+  Title
+    "Three steps to completion"
+  Row
+    Text shape="pentagon" fill="accent" align="center" vertical="middle"
+      "Sign the letter"
+    Text shape="chevron" fill="accent" align="center" vertical="middle"
+      "Pay the price"
+  Text shape="rounded" fill="#fdf3d7" at="0.5,3" box="6x2" layer="-1" name="letter"
+  Line at="7,6" to="10,4.5" border="medium accent" arrow
+  Text shape="rounded" corner="6" fill="accent-20" border="dashed accent" at="11,3" box="4x2" turn="-15" name="seal"
+    "Signed and sealed"
+  Line at="letter.right" to="seal.left" border="medium accent" arrow

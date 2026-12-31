@@ -1,0 +1,8 @@
+|= Item |= 2026 {align=right} | {fill=accent color=white}
+| Net debt | 640 | {bottom="1 dotted"}
+| Total {fill=none} | 1,240 | {fill=accent-10 border="double 3 #888" top=none}
+| Not closed | {fill=red}
+| Text | {a note}
+| {fill=red}
+  | Wide |< | {top="thick thin" glow=yes width=20%} 
+| One | | {}

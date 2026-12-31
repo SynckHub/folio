@@ -1,0 +1,34 @@
+{
+  "com.synckhub.folio": {
+    "version": 1,
+    "description": "Four-document share sale agreement with warranties, completion deliverables and a disclosure letter, and a table of the sellers that they all follow.",
+    "license": "CC0-1.0",
+    "parts": [
+      {
+        "id": "18fb8273db6f40748852c5e332714567",
+        "file": "text.fdoc",
+        "name": "Agreement"
+      },
+      {
+        "id": "c75f1b8354904814bc32be47857eb89a",
+        "file": "schedule-1.fdoc",
+        "name": "Schedule 1 · Warranties"
+      },
+      {
+        "id": "2262ce9db5e248ac8287a9b32c4f973f",
+        "file": "schedule-2.fdoc",
+        "name": "Schedule 2 · Completion Deliverables"
+      },
+      {
+        "id": "6126e257ef0340c6a4a119402bc48d8c",
+        "file": "disclosure-letter.fdoc",
+        "name": "Disclosure Letter"
+      },
+      {
+        "id": "5c0e7a91d3f84b26a9b1e84f60d2c735",
+        "file": "sellers.fsheet",
+        "name": "Sellers"
+      }
+    ]
+  }
+}

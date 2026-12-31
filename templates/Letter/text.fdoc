@@ -1,0 +1,23 @@
+**{{letter.sender.name}}**
+{{letter.sender.organisation}}
+{{letter.sender.address}}
+
+{{letter.date}}
+
+{{letter.recipient.name}}
+{{letter.recipient.organisation}}
+{{letter.recipient.address}}
+
+**Re: {{letter.subject}}**
+
+Dear {{letter.recipient.name}},
+
+*State why you are writing. Identify the matter and any earlier correspondence or document the recipient needs to locate.*
+
+*Set out the relevant facts and your position or proposal. State what response or action you seek, by when, and how the recipient should respond.*
+
+Yours sincerely,
+
+
+{{letter.sender.name}}
+{{letter.sender.title}}

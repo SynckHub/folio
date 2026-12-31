@@ -1,0 +1,82 @@
+Document 0..374
+  Repeat 0..38
+    Markup 0..13 "::: for each "
+    RecordName 13..19 "seller"
+    Markup 19..23 " in "
+    Source 23..37 "\"Every seller\""
+    Markup 37..38 "\n"
+  Paragraph 38..152
+    Styled 38..66
+      Markup 38..39 "["
+      RecordValue 39..54
+        Markup 39..41 "[["
+        RecordName 41..47 "seller"
+        Text 47..48 "."
+        ColumnName 48..52 "Name"
+        Markup 52..54 "]]"
+      Attributes 54..66
+        Markup 54..62 "]{color="
+        Color(Some(red)) 62..65 "red"
+        Markup 65..66 "}"
+    Text 66..68 ", "
+    RecordValue 68..90
+      Markup 68..70 "[["
+      RecordName 70..76 "seller"
+      Text 76..77 "."
+      ColumnName 77..88 "Share count"
+      Markup 88..90 "]]"
+    Text 90..134 " of [[x]], [[Seller.Name]], [[seller.]] and "
+    Code 134..151
+      Markup 134..135 "`"
+      CodeText 135..150 "[[seller.Name]]"
+      Markup 150..151 "`"
+    Markup 151..152 "\n"
+  BlockEnd 152..156
+    Markup 152..156 ":::\n"
+  Bullet 156..249
+    Markup 156..158 "- "
+    Text 158..165 "An item"
+    Markup 165..166 "\n"
+    Repeat 166..205
+      Markup 166..182 "  :::  for each "
+      RecordName 182..186 "line"
+      Markup 186..190 " in "
+      Source 190..202 "Prices!A1:C5"
+      Markup 202..205 "  \n"
+    Table 205..235
+      Row 205..235
+        Markup 205..208 "  |"
+        Cell 208..229
+          Markup 208..209 " "
+          RecordValue 209..228
+            Markup 209..211 "[["
+            RecordName 211..215 "line"
+            Text 215..216 "."
+            ColumnName 216..226 "What it is"
+            Markup 226..228 "]]"
+          Markup 228..229 " "
+        Markup 229..230 "|"
+        Cell 230..233
+          Markup 230..231 " "
+          Text 231..232 "b"
+          Markup 232..233 " "
+        Markup 233..235 "|\n"
+    BlockEnd 235..242
+      Markup 235..242 "  ::: \n"
+    Paragraph 242..249
+      Markup 242..244 "  "
+      Text 244..248 ":::x"
+      Markup 248..249 "\n"
+  Paragraph 249..281
+    Text 249..280 ":::: for each seller in Sellers"
+    Markup 280..281 "\n"
+  Paragraph 281..309
+    Text 281..308 "::: for each a b in Sellers"
+    Markup 308..309 "\n"
+  Paragraph 309..342
+    Text 309..341 "::: for each seller in {Sellers}"
+    Markup 341..342 "\n"
+  Paragraph 342..374
+    Markup 342..343 " "
+    Text 343..373 "::: for each seller in Sellers"
+    Markup 373..374 "\n"

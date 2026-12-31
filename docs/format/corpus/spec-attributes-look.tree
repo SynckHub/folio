@@ -1,0 +1,27 @@
+Document 0..154
+  Heading(1) 0..43
+    Markup 0..2 "# "
+    Text 2..9 "Warning"
+    Attributes 9..42
+      Markup 9..17 " {color="
+      Color(Some(red)) 17..20 "red"
+      Markup 20..26 " font="
+      Font(Georgia) 26..33 "Georgia"
+      Markup 33..39 " size="
+      Size(20) 39..41 "20"
+      Markup 41..42 "}"
+    Markup 42..43 "\n"
+  Paragraph 43..92
+    Text 43..66 "A line in another font."
+    Attributes 66..91
+      Markup 66..73 " {font="
+      Font(Times New Roman) 73..90 "\"Times New Roman\""
+      Markup 90..91 "}"
+    Markup 91..92 "\n"
+  Paragraph 92..154
+    Text 92..137 "Not a colour of Folio, so it is as the others"
+    Attributes 137..153
+      Markup 137..139 " {"
+      Unknown 139..152 "color=crimson"
+      Markup 152..153 "}"
+    Markup 153..154 "\n"

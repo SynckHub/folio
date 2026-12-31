@@ -1,0 +1,22 @@
+{
+  "company.name": "Alder Basin Instruments Ltd",
+  "company.number": "00000000",
+  "buyer.name": "Juniper Sound Holdings Ltd",
+  "company.total_shares": {
+    "type": "number",
+    "from": "Sale!Shares",
+    "value": "1000"
+  },
+  "company.nominal_value": {
+    "type": "money",
+    "currency": "GBP",
+    "value": "1.00"
+  },
+  "buyer.notice_address": "",
+  "sellers.notice_address": "",
+  "buyer.signatory": "",
+  "company.accounts_date": {
+    "type": "date",
+    "value": "2026-12-31"
+  }
+}

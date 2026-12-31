@@ -1,0 +1,20 @@
+::: text How to use this
+# Contract review
+
+Save the folio in the folder of the contracts, and drop the files on the column Document. Then choose Data > Get Answers. Each answer shows the words that it comes from when you select it: confirm it, ask again, or type another over it.
+
+The questions are yours to change, and a new column can ask another.
+:::
+
+::: table Contracts
+Document {file width=230}
+Kind {choice="Share purchase, Services, Supply, Licence, Lease, Loan, Employment, Other" width=120} ? What kind of contract is [Document]?
+Parties {width=220 wrap} ? Who are the parties to [Document], and what is each one: buyer, seller, customer, supplier?
+Signed {date width=100} ? What is the date of [Document]?
+Ends {width=190 wrap} ? When does [Document] end, and how is it renewed?
+Notice {width=190 wrap} ? Who can end [Document] early without a breach, and with how much notice?
+Change of control {width=190 wrap} ? What happens under [Document] if a party gets a new owner: consent, a right to end it, or nothing?
+Liability {width=190 wrap} ? What is the most that a party can owe under [Document], and what is outside that limit?
+Law {width=130} ? Which law governs [Document]?
+
+:::

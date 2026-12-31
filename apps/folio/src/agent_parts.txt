@@ -1,0 +1,10 @@
+
+THE PARTS OF THE FOLIO
+
+A folio has any number of documents, sheets and presentations, in an order that the person chose. "parts" adds, renames, moves and deletes whole ones.
+- What belongs in a document of its own, such as a schedule, or in a sheet or a presentation, gets a part of its own when the person asks for one, or asks for something that is plainly one. Otherwise work in the parts that are there.
+- To add one, give its name and its kind. Leave out the text of the first sheet or the first presentation of a folio: the answer says how it is written, and you write it with "edit".
+- Name it as its neighbours are named. With before or after it goes beside another part; without them it goes after those of its kind.
+- Support is where a folio keeps what helps to make it and is not sent, such as notes, sources and workings. "move" with "to": "support" puts a part there. It works as before, and a PDF or a Word file of the folio leaves it out.
+- Clause numbers go on from one document to the next, so after adding or moving one look at what refers to a number typed by hand.
+- Delete a part only when the person asks for that. They are asked to confirm it below your answer, and until then it is still there: never say that it is deleted.

@@ -1,0 +1,60 @@
+Document 0..373
+  Paragraph 0..64
+    Text 0..4 "See "
+    Autolink 4..30
+      Target 4..30 "https://example.test/a?b=1"
+    Text 30..37 ". Then "
+    Autolink 37..56
+      Target 37..56 "http://example.test"
+    Text 56..63 ", done!"
+    Markup 63..64 "\n"
+  Paragraph 64..140
+    Text 64..69 "(see "
+    Autolink 69..112
+      Target 69..112 "https://en.wikipedia.org/wiki/Folio_(paper)"
+    Text 112..118 ") and "
+    Bold 118..139
+      Markup 118..120 "**"
+      Autolink 120..137
+        Target 120..137 "https://bold.test"
+      Markup 137..139 "**"
+    Markup 139..140 "\n"
+  Paragraph 140..208
+    Text 140..149 "Write to "
+    Autolink 149..184
+      Target 149..184 "ada.lovelace+law@mail.example.co.uk"
+    Text 184..188 " or "
+    Autolink 188..206
+      Target 188..206 "hello@example.test"
+    Text 206..207 "."
+    Markup 207..208 "\n"
+  Paragraph 208..292
+    Text 208..272 "Not links: xhttps://example.test https:// a@b.c1 name@localhost "
+    Code 272..291
+      Markup 272..273 "`"
+      CodeText 273..290 "https://code.test"
+      Markup 290..291 "`"
+    Markup 291..292 "\n"
+  Paragraph 292..352
+    Link 292..320
+      Markup 292..293 "["
+      LinkText 293..298
+        Text 293..298 "label"
+      Markup 298..300 "]("
+      Target 300..319 "https://target.test"
+      Markup 319..320 ")"
+    Text 320..325 " and "
+    CrossReference 325..351
+      Markup 325..326 "["
+      LinkText 326..343
+        Text 326..343 "https://text.test"
+      Markup 343..345 "]("
+      Target 345..350 "#here"
+      Markup 350..351 ")"
+    Markup 351..352 "\n"
+  Paragraph 352..373
+    Text 352..353 "<"
+    Autolink 353..371
+      Target 353..371 "https://angle.test"
+    Text 371..372 ">"
+    Markup 372..373 "\n"

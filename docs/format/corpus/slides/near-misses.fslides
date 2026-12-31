@@ -1,0 +1,50 @@
+::: slide
+# What people write by mistake
+[row]{fill=accent}
+  Next to it
+
+[Text]
+  With a capital
+
+[image assets/logo.png]
+[chart Payments by month]
+
+[text] {margin=4}
+  | A table | in a text |
+  | does not | show |
+
+  ![Logo](assets/logo.png)
+  [contents]
+  [row]
+    [text] {at=1,1}
+:::
+::: slide
+# What is right as it is
+The price is payable on
+[date]
+[Number]
+\[number]
+[name of the buyer] {align=center color=red}
+[text]{color=red}
+With a space before it, this ends nothing:
+ :::
+ ::: slide
+[text]
+  [line]
+  [date]
+:::
+::: slide
+# How words and cells look
+[High]{color=red} and [low]{shade=red}, or {color=red} first
+| {fill=orange} High | Low {fill=green} | \{fill=red} so | {{price}} |
+| | {fill=red} | {name} | {tone=red} |
+:::
+::: slide
+# What marks point at
+[window Buyers] {columns="Buyer, [Price, net], Why"}
+  [circle] {on="'Smith [UK]'[Price, net]"}
+  [circle] {on="'10:30'"}
+  [circle] {on=[2027]:[2029]}
+  [circle] {on="Smith [UK] Ltd"}
+[window Buyers] {columns="Buyer,, Why"}
+:::

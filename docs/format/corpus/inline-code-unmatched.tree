@@ -1,0 +1,8 @@
+Document 0..32
+  Paragraph 0..32
+    Text 0..23 "One ` unterminated and "
+    Italic 23..31
+      Markup 23..24 "*"
+      Text 24..30 "italic"
+      Markup 30..31 "*"
+    Markup 31..32 "\n"

@@ -1,0 +1,9 @@
+{
+  "payment_days": {
+    "type": "number"
+  },
+  "currency": "",
+  "item": "",
+  "amount": "",
+  "invoice_trigger": ""
+}

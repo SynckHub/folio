@@ -1,0 +1,55 @@
+Document 0..377
+  Heading(1) 0..16
+    Markup 0..2 "# "
+    Text 2..15 "Decision memo"
+    Markup 15..16 "\n"
+  Blank 16..17 "\n"
+  Paragraph 17..82
+    Text 17..81 "This memo records the proposed billing change and its tradeoffs."
+    Markup 81..82 "\n"
+  Blank 82..83 "\n"
+  Heading(2) 83..94
+    Markup 83..86 "## "
+    Text 86..93 "Payment"
+    Markup 93..94 "\n"
+  Blank 94..95 "\n"
+  Paragraph 95..141
+    Text 95..117 "Payment is due within "
+    Bold 117..128
+      Markup 117..119 "**"
+      Text 119..126 "30 days"
+      Markup 126..128 "**"
+    Text 128..140 " of invoice."
+    Markup 140..141 "\n"
+  Blank 141..142 "\n"
+  Heading(3) 142..157
+    Markup 142..146 "### "
+    Text 146..156 "Exceptions"
+    Markup 156..157 "\n"
+  Blank 157..158 "\n"
+  Paragraph 158..211
+    Text 158..210 "Finance may approve a different schedule in writing."
+    Markup 210..211 "\n"
+  Blank 211..212 "\n"
+  Heading(2) 212..227
+    Markup 212..215 "## "
+    Text 215..226 "Termination"
+    Markup 226..227 "\n"
+  Blank 227..228 "\n"
+  Paragraph 228..279
+    Text 228..278 "Either party may terminate with 30 days’ notice."
+    Markup 278..279 "\n"
+  Blank 279..280 "\n"
+  Heading(2) 280..294
+    Markup 280..283 "## "
+    Text 283..293 "Next steps"
+    Markup 293..294 "\n"
+  Blank 294..295 "\n"
+  Bullet 295..336
+    Markup 295..297 "- "
+    Text 297..335 "Confirm the payment term with Finance."
+    Markup 335..336 "\n"
+  Bullet 336..377
+    Markup 336..338 "- "
+    Text 338..376 "Ask Legal to review the final wording."
+    Markup 376..377 "\n"

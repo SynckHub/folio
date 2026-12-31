@@ -1,0 +1,17 @@
+Document 0..41
+  Bullet 0..31
+    Markup 0..2 "- "
+    Text 2..8 "Parent"
+    Markup 8..9 "\n"
+    Bullet 9..31
+      Markup 9..12 "\t- "
+      Text 12..17 "Child"
+      Markup 17..18 "\n"
+      Paragraph 18..31
+        Markup 18..21 "\t  "
+        Text 21..30 "continues"
+        Markup 30..31 "\n"
+  Bullet 31..41
+    Markup 31..33 "- "
+    Text 33..40 "Sibling"
+    Markup 40..41 "\n"

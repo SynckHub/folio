@@ -1,0 +1,20 @@
+Document 0..56
+  Bullet 0..56
+    Markup 0..2 "- "
+    Text 2..8 "Parent"
+    Markup 8..9 "\n"
+    Heading(1) 9..21
+      Markup 9..13 "  # "
+      Text 13..20 "Heading"
+      Markup 20..21 "\n"
+    Quote 21..31
+      Paragraph 21..31
+        Markup 21..25 "  > "
+        Text 25..30 "Quote"
+        Markup 30..31 "\n"
+    PageBreak 31..46
+      Markup 31..46 "  [page break]\n"
+    Bullet 46..56
+      Markup 46..50 "  - "
+      Text 50..55 "Child"
+      Markup 55..56 "\n"

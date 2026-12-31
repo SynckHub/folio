@@ -1,0 +1,14 @@
+{
+  "com.synckhub.folio": {
+    "version": 1,
+    "description": "Formal correspondence.",
+    "license": "CC0-1.0",
+    "parts": [
+      {
+        "id": "4b8735b2b8245cce87c5180316b83737",
+        "file": "text.fdoc",
+        "name": "Letter"
+      }
+    ]
+  }
+}

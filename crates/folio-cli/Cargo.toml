@@ -1,0 +1,33 @@
+[package]
+name = "folio-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+folio-docx = { path = "../folio-docx" }
+folio-format = { path = "../folio-format" }
+folio-merge = { path = "../folio-merge" }
+folio-package = { path = "../folio-package" }
+folio-print = { path = "../folio-print" }
+publish.workspace = true
+serde_json = "1"
+sha2 = "0.10"
+sheet-core = { path = "../sheet-core" }
+sheet-excel = { path = "../sheet-excel" }
+sheet-format = { path = "../sheet-format" }
+sheet-links = { path = "../sheet-links" }
+sheet-tools = { path = "../sheet-tools" }
+slide-powerpoint = { path = "../slide-powerpoint" }
+slide-format = { path = "../slide-format" }
+
+[dev-dependencies]
+publish = { workspace = true, features = ["test-support"] }
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,35 @@
+{
+  "com.synckhub.folio": {
+    "version": 1,
+    "description": "An example of what Folio does: a text, a sheet and slides that share their numbers, with a cover, colors, fonts and a picture.",
+    "license": "CC0-1.0",
+    "parts": [
+      {
+        "id": "2b90d6f1c75e4a3894d0ab6e13f7c852",
+        "file": "cover.fdoc",
+        "name": "Cover Page",
+        "cover": "middle"
+      },
+      {
+        "id": "e46a08c35d1f4972b8a07c95f2d3611b",
+        "file": "contents.fdoc",
+        "name": "Contents"
+      },
+      {
+        "id": "7c1e5a90d2b84f63a0e9417bd5c2f836",
+        "file": "text.fdoc",
+        "name": "Start Here"
+      },
+      {
+        "id": "b3c94f07e8d14a62957a1e6cd2083bf5",
+        "file": "numbers.fsheet",
+        "name": "The Numbers"
+      },
+      {
+        "id": "0f6ad2b85c3e4719a8e27d904b61ce3f",
+        "file": "slides.fslides",
+        "name": "The Slides"
+      }
+    ]
+  }
+}

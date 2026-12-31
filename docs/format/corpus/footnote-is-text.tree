@@ -1,0 +1,35 @@
+Document 0..176
+  Paragraph 0..54
+    Text 0..39 "[footnote:] [footnote: ] [Footnote: x] "
+    Escape 39..41
+      Markup 39..40 "\\"
+      Text 40..41 "["
+    Text 41..53 "footnote: x]"
+    Markup 53..54 "\n"
+  Paragraph 54..76
+    Text 54..75 "[footnote: not closed"
+    Markup 75..76 "\n"
+  Paragraph 76..115
+    Text 76..79 "[a "
+    Footnote 79..92
+      Markup 79..90 "[footnote: "
+      Text 90..91 "b"
+      Markup 91..92 "]"
+    Text 92..94 "]("
+    Autolink 94..113
+      Target 94..113 "https://example.com"
+    Text 113..114 ")"
+    Markup 114..115 "\n"
+  Paragraph 115..134
+    Code 115..133
+      Markup 115..116 "`"
+      CodeText 116..132 "[footnote: code]"
+      Markup 132..133 "`"
+    Markup 133..134 "\n"
+  Paragraph 134..176
+    Text 134..139 "Outer"
+    Footnote 139..175
+      Markup 139..150 "[footnote: "
+      Text 150..174 "in [footnote: inner] out"
+      Markup 174..175 "]"
+    Markup 175..176 "\n"

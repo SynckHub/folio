@@ -1,0 +1,10 @@
+Document 0..18
+  Figure 0..18
+    Markup 0..2 "!["
+    Alt 2..2 ""
+    Markup 2..4 "]("
+    Target 4..13 "image.png"
+    Markup 13..15 " \""
+    Caption 15..15 ""
+    Markup 15..17 "\")"
+    Markup 17..18 "\n"

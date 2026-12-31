@@ -1,0 +1,118 @@
+[
+  {
+    "context": "Folio",
+    "bindings": {
+      "cmd-n": "folio::NewDocument",
+      "cmd-shift-n": "folio::NewFromTemplate",
+      "cmd-o": "folio::OpenFile",
+      "cmd-shift-o": "folio::OpenFolder",
+      "cmd-s": "folio::Save",
+      "cmd-shift-s": "folio::SaveAs",
+      "cmd-w": "folio::CloseTab",
+      "cmd-b": "folio::Bold",
+      "cmd-i": "folio::Italic",
+      "cmd-u": "folio::Underline",
+      "cmd-+": "folio::Superscript",
+      "cmd-l": "folio::AlignLeft",
+      "cmd-e": "folio::AlignCenter",
+      "cmd-r": "folio::AlignRight",
+      "cmd-k": "folio::InsertLink",
+      "cmd-8": "folio::ToggleMarkup",
+      "f12": "folio::GoToDefinition",
+      "cmd-shift-m": "folio::ShowComments",
+      "cmd-shift-j": "folio::ShowAgent",
+      "cmd-f": "folio::ShowFind",
+      "cmd-g": "folio::FindNext",
+      "cmd-shift-g": "folio::FindPrevious",
+      "cmd-shift-e": "folio::ShowExplorer",
+      "cmd-shift-l": "folio::ShowOutline",
+      "cmd-shift-f": "folio::SearchWorkspace",
+      "cmd-shift-h": "folio::ShowHistory",
+      "cmd-h": "folio::Replace",
+      "cmd-z": "folio::Undo",
+      "cmd-y": "folio::Redo",
+      "cmd-shift-z": "folio::Redo",
+      "cmd-p": "folio::Print",
+      "cmd-alt-p": "folio::QuickOpen",
+      "cmd-shift-p": "folio::Palette",
+      "cmd-,": "folio::Settings",
+      "cmd-alt-r": "folio::ToggleRibbon",
+      "cmd-=": "folio::ZoomIn",
+      "cmd--": "folio::ZoomOut",
+      "cmd-0": "folio::ActualSize",
+      "cmd-alt-left": "folio::Back",
+      "cmd-alt-right": "folio::Forward",
+      "cmd-alt-1": "folio::ShowRichText",
+      "cmd-alt-2": "folio::ShowPlainText",
+      "cmd-alt-3": "folio::ToggleOutput",
+      "cmd-alt-[": "folio::Fold",
+      "cmd-alt-]": "folio::Unfold",
+      "cmd-alt-shift-[": "folio::FoldAllHeadings",
+      "cmd-alt-shift-]": "folio::UnfoldAll",
+      "cmd-alt-c": "folio::CopyLook",
+      "cmd-alt-v": "folio::PasteLook",
+      "cmd-alt-m": "folio::NewComment",
+      "cmd-alt-f": "folio::InsertFootnote",
+      "ctrl-cmd-]": "folio::NextChange",
+      "ctrl-cmd-[": "folio::PreviousChange",
+      "cmd-alt-a": "folio::AcceptChange",
+      "cmd-alt-shift-r": "folio::RejectChange",
+      "ctrl-tab": "folio::NextTab",
+      "ctrl-shift-tab": "folio::PreviousTab",
+      "cmd-q": "folio::Quit"
+    }
+  },
+  {
+    "context": "Folio > Slides",
+    "bindings": {
+      "cmd-enter": "folio::Present",
+      "cmd-shift-enter": "folio::PresentFromStart"
+    }
+  },
+  {
+    "context": "Folio > Explorer",
+    "bindings": {
+      "shift-f10": "folio::ExplorerContextMenu",
+      "f2": "folio::RenameExplorerDocument"
+    }
+  },
+  {
+    "context": "Folio > Editor",
+    "bindings": {
+      "cmd-enter": "folio::InsertPageBreak",
+      "shift-f3": "folio::ChangeCase"
+    }
+  },
+  {
+    "context": "Folio > (Slides || SlideNotes) > Editor",
+    "bindings": {
+      "cmd-enter": "folio::Present",
+      "cmd-shift-enter": "folio::PresentFromStart"
+    }
+  },
+  {
+    "context": "Folio > (Editor || Outline)",
+    "bindings": {
+      "ctrl-alt-up": "folio::MoveClauseUp",
+      "ctrl-alt-down": "folio::MoveClauseDown",
+      "ctrl-shift-left": "folio::PromoteClause",
+      "ctrl-shift-right": "folio::DemoteClause"
+    }
+  },
+  {
+    "context": "Slides",
+    "bindings": {
+      "cmd-d": "folio::DuplicateThing",
+      "ctrl-alt-cmd-g": "folio::SlideGuides",
+      "shift-f9": "folio::SlideGridlines",
+      "cmd-shift-n": "folio::NewSlide",
+      "cmd-j": "folio::Justify",
+      "cmd-g": "folio::GroupThings",
+      "cmd-shift-g": "folio::UngroupThings",
+      "cmd-shift-]": "folio::BringToFront",
+      "cmd-]": "folio::BringForward",
+      "cmd-[": "folio::SendBackward",
+      "cmd-shift-[": "folio::SendToBack"
+    }
+  }
+]

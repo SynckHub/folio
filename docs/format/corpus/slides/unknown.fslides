@@ -1,0 +1,42 @@
+::: look {paper=A3 font="Times New Roman" box=12 size=big}
+Nothing goes here.
+:::
+::: slide {cover=yes glow}
+# Title {color=red}
+[video] {at=1,1}
+[text] {at=1 width=40% at=2,2 color="dark red" title="A \"quoted\" one"}
+  \[row]
+  [row]
+[text] {at=2,2
+[page break]
+[A date]{color=red} and [text]{color=red} in a line
+[text]{color=red}
+[window]
+[window ]
+[note] {on=B2}
+  Not on anything
+[number] {title}
+  1
+  [text]
+[window Buyers] {show=all columns=""}
+  [note]
+    Where?
+  ![Logo](assets/logo.png)
+![Not a picture](x
+![Picture](assets/a.png "A caption") {height=30% box=0x2}
+[row]
+  Text {width=40%}
+  [line] {fill=red height=20%}
+    [text]
+      In a line
+[text] {shape=heart layer=-1}
+  No such form
+[line] {to=4,4 arrow}
+[line] {at=1,1 to=4,4 box=3x3 color=red arrow=left layer=top}
+[text] {shape=oval title="No strip"}
+[text] {shape=oval corner=3 margin=-1 border="0 wavy" transparency=half turn=20 group=1 crop=1,1,1,1}
+[text] {at=1,1 turn=400 fill=accent-30 border="double accent-10"}
+![Picture](a.png) {at=1,1 box=2x2 shape=oval crop=50,0,50,0 fit=cover turn=90 transparency=40% group="Logos"}
+:::
+::: look
+:::

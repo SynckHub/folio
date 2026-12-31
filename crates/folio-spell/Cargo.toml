@@ -1,0 +1,27 @@
+[package]
+name = "folio-spell"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+folio-format = { path = "../folio-format" }
+languages.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSSpellChecker", "std"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSArray", "NSEnumerator", "NSString", "NSTextCheckingResult", "std"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = ["Win32_Globalization", "Win32_System_Com"] }
+
+[[test]]
+name = "macos"
+harness = false
+
+[lints]
+workspace = true

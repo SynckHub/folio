@@ -1,0 +1,25 @@
+Outside "Text before the slides.\n\n"
+Slide
+  Title
+    "Spaces before a title"
+  Text
+    "- A bullet"
+    "    - A deeper one"
+    " One that goes less far"
+  Row
+    Text
+      ""
+      "First"
+      ""
+      "  Two more spaces"
+    Line
+  Number
+  Table
+    "| a | b |"
+    "| c | d |"
+  Table
+    "| another table |"
+Slide section
+  Text
+    "## Not a subtitle, there is no title"
+1: it is outside the slides, so nobody sees it

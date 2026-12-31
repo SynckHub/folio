@@ -1,0 +1,17 @@
+[package]
+name = "office-chart"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+folio-docx = { path = "../folio-docx" }
+folio-format = { path = "../folio-format" }
+folio-print = { path = "../folio-print" }
+roxmltree = "=0.21.2"
+
+[lints]
+workspace = true

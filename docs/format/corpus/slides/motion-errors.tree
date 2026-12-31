@@ -1,0 +1,18 @@
+Slide transition="fade left" next="soon"
+  Text enter="fade"
+    "No turn"
+  Text enter="1 fly up"
+    "No such way"
+  Text emphasis="1 fill"
+    "No colour"
+  Text move="1 1s"
+    "No place"
+  Text enter="1 fade" exit="1.1 shrink"
+    "One is right and one is not"
+1: `left` means nothing for `fade`, which can have `black`, seconds, `0.5s`; now it does nothing
+1: `next` must be after how long the next slide comes by itself, such as `10s`; now it does nothing
+2: `enter` starts with when it happens, which is the number of the click: `1 fade`; now it does nothing
+4: `up` means nothing for `fly`, which can have `bottom`, `left`, `right`, `top`, `bottom-left`, `bottom-right`, `top-left`, `top-right`, seconds, `0.5s`; now it does nothing
+6: `fill` needs a colour: `1 fill accent`; now it does nothing
+8: `move` says where it goes, in squares from its place: `1 4,0` goes four to the right; now it does nothing
+10: `exit` is one of these: appear, fade, fly, float, wipe, split, zoom, grow-turn, bounce, swivel, spiral, flip, stretch, circle, box, diamond, plus, wheel, wedge, bars, blinds, checkerboard, strips, dissolve, peek; now it does nothing

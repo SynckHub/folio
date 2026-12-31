@@ -1,0 +1,11 @@
+Document 0..16
+  Paragraph 0..4
+    Text 0..3 "One"
+    Markup 3..4 "\n"
+  Heading(1) 4..10
+    Markup 4..6 "# "
+    Text 6..9 "Two"
+    Markup 9..10 "\n"
+  Paragraph 10..16
+    Text 10..15 "Three"
+    Markup 15..16 "\n"

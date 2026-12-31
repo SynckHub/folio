@@ -1,0 +1,11 @@
+unfilled-formula = Unfilled formula
+formula-error = Formula error
+formula-syntax = Invalid formula syntax at byte { $byte }
+formula-unknown-name = Unknown field { $name }
+formula-unknown-function = Unknown function { $name }
+formula-arguments = Invalid arguments to { $name }
+formula-type = Incompatible types for { $name }
+formula-division-by-zero = Division by zero
+formula-cycle = Calculated field cycle through { $name }
+formula-range = Formula result out of range
+formula-format = Invalid result format “{ $name }”

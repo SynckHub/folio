@@ -1,0 +1,106 @@
+Document 0..290
+  Heading(1) 0..28
+    Markup 0..2 "# "
+    Text 2..10 "Contrato"
+    Attributes 10..27
+      Markup 10..21 " {language="
+      Language(es-ES) 21..26 "es-ES"
+      Markup 26..27 "}"
+    Markup 27..28 "\n"
+  Paragraph 28..69
+    Text 28..37 "El precio"
+    Attributes 37..68
+      Markup 37..45 " {align="
+      Alignment(Some(Center)) 45..51 "center"
+      Markup 51..61 " language="
+      Language(es-419) 61..67 "es-419"
+      Markup 67..68 "}"
+    Markup 68..69 "\n"
+  Clause 69..101
+    AutomaticNumber 69..71 "#."
+    Markup 71..72 " "
+    Text 72..81 "Cláusula"
+    Attributes 81..100
+      Markup 81..92 " {language="
+      Language(sr-Latn) 92..99 "sr-latn"
+      Markup 99..100 "}"
+    Markup 100..101 "\n"
+  Bullet 101..168
+    Markup 101..103 "- "
+    Styled 103..141
+      Markup 103..104 "["
+      Text 104..117 "Force majeure"
+      Attributes 117..141
+        Markup 117..128 "]{language="
+        Language(fr) 128..130 "fr"
+        Markup 130..137 " color="
+        Color(Some(red)) 137..140 "red"
+        Markup 140..141 "}"
+    Text 141..146 " and "
+    Styled 146..167
+      Markup 146..147 "["
+      Text 147..151 "Zubr"
+      Attributes 151..167
+        Markup 151..162 "]{language="
+        Language(none) 162..166 "none"
+        Markup 166..167 "}"
+    Markup 167..168 "\n"
+  Blank 168..169 "\n"
+  Table 169..241
+    Row 169..203
+      Markup 169..170 "|"
+      Cell 170..177
+        Markup 170..171 " "
+        Text 171..176 "Price"
+        Markup 176..177 " "
+      Markup 177..178 "|"
+      Cell 178..201
+        Markup 178..179 " "
+        Styled 179..200
+          Markup 179..180 "["
+          Text 180..186 "Precio"
+          Attributes 186..200
+            Markup 186..197 "]{language="
+            Language(es) 197..199 "es"
+            Markup 199..200 "}"
+        Markup 200..201 " "
+      Markup 201..203 "|\n"
+    Row 203..213
+      Markup 203..204 "|"
+      Cell 204..207
+        Text 204..207 "---"
+      Markup 207..208 "|"
+      Cell 208..211
+        Text 208..211 "---"
+      Markup 211..213 "|\n"
+    Row 213..241
+      Markup 213..214 "|"
+      Cell 214..219
+        Markup 214..215 " "
+        Text 215..218 "One"
+        Markup 218..219 " "
+      Markup 219..220 "|"
+      Cell 220..239
+        Markup 220..221 " "
+        Text 221..224 "Two"
+        Attributes 224..238
+          Markup 224..226 " {"
+          Unknown 226..237 "language=es"
+          Markup 237..238 "}"
+        Markup 238..239 " "
+      Markup 239..241 "|\n"
+  Blank 241..242 "\n"
+  Paragraph 242..267
+    Text 242..247 "Wrong"
+    Attributes 247..266
+      Markup 247..249 " {"
+      Unknown 249..265 "language=spanish"
+      Markup 265..266 "}"
+    Markup 266..267 "\n"
+  Paragraph 267..290
+    Text 267..272 "Wrong"
+    Attributes 272..289
+      Markup 272..274 " {"
+      Unknown 274..288 "language=es_ES"
+      Markup 288..289 "}"
+    Markup 289..290 "\n"

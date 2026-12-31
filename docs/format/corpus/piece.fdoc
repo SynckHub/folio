@@ -1,0 +1,4 @@
+[One]{color=red}[two]{size=8}
+**[bold]{color=green} more** and ==[*both*]{color=blue}==
+[a [link](https://example.com) and `code`]{font=Arial}
+[{{name}}]{color=purple}[footnote: A [note]{color=red}.]

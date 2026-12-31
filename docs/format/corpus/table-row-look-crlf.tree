@@ -1,0 +1,14 @@
+Document 0..24
+  Table 0..24
+    Row 0..24
+      Markup 0..1 "|"
+      Cell 1..4
+        Markup 1..2 " "
+        Text 2..3 "A"
+        Markup 3..4 " "
+      Markup 4..5 "|"
+      Attributes 5..22
+        Markup 5..12 " {fill="
+        Fill(Some(accent-10)) 12..21 "accent-10"
+        Markup 21..22 "}"
+      Markup 22..24 "\r\n"

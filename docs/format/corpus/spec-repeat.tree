@@ -1,0 +1,35 @@
+Document 0..106
+  Heading(1) 0..10
+    Markup 0..2 "# "
+    Text 2..9 "Sellers"
+    Markup 9..10 "\n"
+  Blank 10..11 "\n"
+  Repeat 11..42
+    Markup 11..24 "::: for each "
+    RecordName 24..30 "seller"
+    Markup 30..34 " in "
+    Source 34..41 "Sellers"
+    Markup 41..42 "\n"
+  Clause 42..102
+    AutomaticNumber 42..44 "#."
+    Markup 44..45 " "
+    Bold 45..64
+      Markup 45..47 "**"
+      RecordValue 47..62
+        Markup 47..49 "[["
+        RecordName 49..55 "seller"
+        Text 55..56 "."
+        ColumnName 56..60 "Name"
+        Markup 60..62 "]]"
+      Markup 62..64 "**"
+    Text 64..71 " sells "
+    RecordValue 71..93
+      Markup 71..73 "[["
+      RecordName 73..79 "seller"
+      Text 79..80 "."
+      ColumnName 80..91 "Share count"
+      Markup 91..93 "]]"
+    Text 93..101 " shares."
+    Markup 101..102 "\n"
+  BlockEnd 102..106
+    Markup 102..106 ":::\n"

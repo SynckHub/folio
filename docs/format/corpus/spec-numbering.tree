@@ -1,0 +1,45 @@
+Document 0..108
+  Clause 0..100
+    AutomaticNumber 0..2 "#."
+    Markup 2..3 " "
+    Text 3..8 "First"
+    Attributes 8..18
+      Markup 8..16 " {start="
+      Start(5) 16..17 "5"
+      Markup 17..18 "}"
+    Markup 18..19 "\n"
+    Clause 19..65
+      Markup 19..22 "   "
+      AutomaticNumber 22..24 "#."
+      Markup 24..25 " "
+      Text 25..30 "Child"
+      Markup 30..31 "\n"
+      Clause 31..65
+        Markup 31..37 "      "
+        AutomaticNumber 37..39 "#."
+        Markup 39..40 " "
+        Text 40..46 "Letter"
+        Markup 46..47 "\n"
+        Clause 47..65
+          Markup 47..56 "         "
+          AutomaticNumber 56..58 "#."
+          Markup 58..59 " "
+          Text 59..64 "Roman"
+          Markup 64..65 "\n"
+    Clause 65..80
+      Markup 65..68 "   "
+      LiteralNumber 68..71 "09."
+      Text 71..72 " "
+      Text 72..79 "Literal"
+      Markup 79..80 "\n"
+    Clause 80..100
+      Markup 80..83 "   "
+      AutomaticNumber 83..85 "#."
+      Markup 85..86 " "
+      Text 86..99 "After literal"
+      Markup 99..100 "\n"
+  Clause 100..108
+    AutomaticNumber 100..102 "#."
+    Markup 102..103 " "
+    Text 103..107 "Next"
+    Markup 107..108 "\n"

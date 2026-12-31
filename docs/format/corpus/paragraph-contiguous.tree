@@ -1,0 +1,11 @@
+Document 0..19
+  Paragraph 0..6
+    Text 0..5 "First"
+    Markup 5..6 "\n"
+  Paragraph 6..11
+    Text 6..10 "next"
+    Markup 10..11 "\n"
+  Blank 11..12 "\n"
+  Paragraph 12..19
+    Text 12..18 "second"
+    Markup 18..19 "\n"

@@ -1,0 +1,20 @@
+Document 0..63
+  Heading(1) 0..22
+    Markup 0..2 "# "
+    Text 2..21 "תנאי תשלום"
+    Markup 21..22 "\n"
+  Blank 22..23 "\n"
+  Paragraph 23..63
+    CrossReference 23..45
+      Markup 23..24 "["
+      LinkText 24..34
+        Text 24..34 "الدفع"
+      Markup 34..36 "]("
+      Target 36..44 "#payment"
+      Markup 44..45 ")"
+    Text 45..48 " و"
+    Bold 48..62
+      Markup 48..50 "**"
+      Text 50..60 "العقد"
+      Markup 60..62 "**"
+    Markup 62..63 "\n"

@@ -1,0 +1,24 @@
+Document 0..37
+  Paragraph 0..37
+    Link 0..36
+      Markup 0..1 "["
+      LinkText 1..11
+        Text 1..3 "A "
+        Escape 3..5
+          Markup 3..4 "\\"
+          Text 4..5 "]"
+        Text 5..11 " label"
+      Markup 11..13 "]("
+      Target 13..21 "doc\\(1\\)"
+      Markup 21..23 " \""
+      Title 23..34
+        Text 23..25 "A "
+        Escape 25..27
+          Markup 25..26 "\\"
+          Text 26..27 "\""
+        Text 27..32 "title"
+        Escape 32..34
+          Markup 32..33 "\\"
+          Text 33..34 "\""
+      Markup 34..36 "\")"
+    Markup 36..37 "\n"

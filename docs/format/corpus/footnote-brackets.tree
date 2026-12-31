@@ -1,0 +1,43 @@
+Document 0..96
+  Paragraph 0..58
+    Text 0..1 "A"
+    Footnote 1..55
+      Markup 1..12 "[footnote: "
+      Text 12..31 "see [1999] 2 AC 1, "
+      Code 31..34
+        Markup 31..32 "`"
+        CodeText 32..33 "]"
+        Markup 33..34 "`"
+      Text 34..36 ", "
+      Escape 36..38
+        Markup 36..37 "\\"
+        Text 37..38 "]"
+      Text 38..43 " and "
+      Formula 43..54
+        Markup 43..46 "{{="
+        FormulaBody 46..52 " 1 + 2"
+        Markup 52..54 "}}"
+      Markup 54..55 "]"
+    Text 55..57 " b"
+    Markup 57..58 "\n"
+  Paragraph 58..96
+    Text 58..59 "C"
+    Footnote 59..95
+      Markup 59..70 "[footnote: "
+      Styled 70..86
+        Markup 70..71 "["
+        Text 71..74 "red"
+        Attributes 74..86
+          Markup 74..82 "]{color="
+          Color(Some(red)) 82..85 "red"
+          Markup 85..86 "}"
+      Text 86..87 " "
+      CrossReference 87..94
+        Markup 87..88 "["
+        LinkText 88..89
+          Text 88..89 "x"
+        Markup 89..91 "]("
+        Target 91..93 "#y"
+        Markup 93..94 ")"
+      Markup 94..95 "]"
+    Markup 95..96 "\n"

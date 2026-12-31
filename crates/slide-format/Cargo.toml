@@ -1,0 +1,20 @@
+[package]
+name = "slide-format"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+folio-format = { path = "../folio-format" }
+serde = { version = "1", features = ["derive"] }
+unicode-segmentation = "1"
+
+[dev-dependencies]
+serde_json = "1"
+proptest = { version = "1", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

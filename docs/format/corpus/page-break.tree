@@ -1,0 +1,9 @@
+Document 0..26
+  Paragraph 0..6
+    Text 0..5 "First"
+    Markup 5..6 "\n"
+  PageBreak 6..19
+    Markup 6..19 "[page break]\n"
+  Paragraph 19..26
+    Text 19..25 "Second"
+    Markup 25..26 "\n"

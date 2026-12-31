@@ -1,0 +1,26 @@
+Document 0..34
+  Table 0..34
+    HeaderRow 0..19
+      Markup 0..1 "|"
+      HeaderCell 1..8
+        Markup 1..3 "= "
+        Text 3..7 "Name"
+        Markup 7..8 " "
+      Markup 8..9 "|"
+      HeaderCell 9..17
+        Markup 9..11 "= "
+        Text 11..16 "Value"
+        Markup 16..17 " "
+      Markup 17..19 "|\n"
+    Row 19..34
+      Markup 19..20 "|"
+      Cell 20..27
+        Markup 20..21 " "
+        Text 21..26 "Alpha"
+        Markup 26..27 " "
+      Markup 27..28 "|"
+      Cell 28..32
+        Markup 28..29 " "
+        Text 29..31 "12"
+        Markup 31..32 " "
+      Markup 32..34 "|\n"

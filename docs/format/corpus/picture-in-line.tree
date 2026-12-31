@@ -1,0 +1,103 @@
+Document 0..244
+  Paragraph 0..38
+    Text 0..10 "Text with "
+    Picture 10..27
+      Markup 10..12 "!["
+      Alt 12..15
+        Text 12..15 "Alt"
+      Markup 15..17 "]("
+      Target 17..26 "image.png"
+      Markup 26..27 ")"
+    Text 27..37 " in prose."
+    Markup 37..38 "\n"
+  Paragraph 38..103
+    Picture 38..58
+      Markup 38..40 "!["
+      Alt 40..41
+        Text 40..41 "A"
+      Markup 41..43 "]("
+      Target 43..48 "a.png"
+      Markup 48..49 ")"
+      Attributes 49..58
+        Markup 49..50 "{"
+        Look 50..57 "box=2x1"
+        Markup 57..58 "}"
+    Text 58..59 " "
+    Picture 59..102
+      Markup 59..61 "!["
+      Alt 61..62
+        Text 61..62 "B"
+      Markup 62..64 "]("
+      Target 64..69 "b.png"
+      Markup 69..71 " \""
+      Title 71..76
+        Text 71..76 "Title"
+      Markup 76..78 "\")"
+      Attributes 78..102
+        Markup 78..79 "{"
+        Look 79..88 "box=0x1.5"
+        Markup 88..94 " crop="
+        Crop(1,2,3,4) 94..101 "1,2,3,4"
+        Markup 101..102 "}"
+    Markup 102..103 "\n"
+  Bullet 103..153
+    Markup 103..105 "- "
+    Picture 105..133
+      Markup 105..107 "!["
+      Alt 107..111
+        Text 107..111 "Tick"
+      Markup 111..113 "]("
+      Target 113..121 "tick.png"
+      Markup 121..122 ")"
+      Attributes 122..133
+        Markup 122..123 "{"
+        Look 123..132 "box=0.4x0"
+        Markup 132..133 "}"
+    Text 133..138 " Done"
+    Attributes 138..152
+      Markup 138..146 " {align="
+      Alignment(Some(Right)) 146..151 "right"
+      Markup 151..152 "}"
+    Markup 152..153 "\n"
+  Table 153..244
+    HeaderRow 153..203
+      Markup 153..154 "|"
+      HeaderCell 154..201
+        Markup 154..156 "= "
+        Picture 156..182
+          Markup 156..158 "!["
+          Alt 158..162
+            Text 158..162 "Logo"
+          Markup 162..164 "]("
+          Target 164..172 "logo.png"
+          Markup 172..173 ")"
+          Attributes 173..182
+            Markup 173..174 "{"
+            Look 174..181 "box=3x0"
+            Markup 181..182 "}"
+        Text 182..188 " Alder"
+        Attributes 188..200
+          Markup 188..196 " {width="
+          Width(40) 196..199 "40%"
+          Markup 199..200 "}"
+        Markup 200..201 " "
+      Markup 201..203 "|\n"
+    Row 203..244
+      Markup 203..204 "|"
+      Cell 204..242
+        Markup 204..205 " "
+        Text 205..209 "Text"
+        Footnote 209..241
+          Markup 209..220 "[footnote: "
+          Text 220..224 "See "
+          Picture 224..239
+            Markup 224..226 "!["
+            Alt 226..229
+              Text 226..229 "map"
+            Markup 229..231 "]("
+            Target 231..238 "map.png"
+            Markup 238..239 ")"
+          Text 239..240 "."
+          Markup 240..241 "]"
+        Markup 241..242 " "
+      Markup 242..244 "|\n"

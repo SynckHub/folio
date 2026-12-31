@@ -1,0 +1,46 @@
+Document 0..254
+  Heading(1) 0..17
+    Markup 0..2 "# "
+    Text 2..16 "Supplier terms"
+    Markup 16..17 "\n"
+  Blank 17..18 "\n"
+  Paragraph 18..78
+    Text 18..26 "See the "
+    CrossReference 26..51
+      Markup 26..27 "["
+      LinkText 27..40
+        Text 27..40 "payment terms"
+      Markup 40..42 "]("
+      Target 42..50 "#payment"
+      Markup 50..51 ")"
+    Text 51..77 " for the invoice deadline."
+    Markup 77..78 "\n"
+  Blank 78..79 "\n"
+  PageBreak 79..92
+    Markup 79..92 "[page break]\n"
+  Blank 92..93 "\n"
+  Heading(2) 93..115
+    Markup 93..96 "## "
+    Text 96..103 "Payment"
+    Attributes 103..114
+      Markup 103..106 " {#"
+      Label 106..113 "payment"
+      Markup 113..114 "}"
+    Markup 114..115 "\n"
+  Blank 115..116 "\n"
+  Paragraph 116..171
+    Text 116..170 "Payment is due within 30 days of receiving an invoice."
+    Markup 170..171 "\n"
+  Blank 171..172 "\n"
+  Heading(2) 172..202
+    Markup 172..175 "## "
+    Text 175..186 "Termination"
+    Attributes 186..201
+      Markup 186..189 " {#"
+      Label 189..200 "termination"
+      Markup 200..201 "}"
+    Markup 201..202 "\n"
+  Blank 202..203 "\n"
+  Paragraph 203..254
+    Text 203..253 "Either party may terminate with 30 days’ notice."
+    Markup 253..254 "\n"

@@ -1,0 +1,89 @@
+Document 0..200
+  Paragraph 0..30
+    Styled 0..16
+      Markup 0..1 "["
+      Text 1..4 "One"
+      Attributes 4..16
+        Markup 4..12 "]{color="
+        Color(Some(red)) 12..15 "red"
+        Markup 15..16 "}"
+    Styled 16..29
+      Markup 16..17 "["
+      Text 17..20 "two"
+      Attributes 20..29
+        Markup 20..27 "]{size="
+        Size(8) 27..28 "8"
+        Markup 28..29 "}"
+    Markup 29..30 "\n"
+  Paragraph 30..88
+    Bold 30..58
+      Markup 30..32 "**"
+      Styled 32..51
+        Markup 32..33 "["
+        Text 33..37 "bold"
+        Attributes 37..51
+          Markup 37..45 "]{color="
+          Color(Some(green)) 45..50 "green"
+          Markup 50..51 "}"
+      Text 51..56 " more"
+      Markup 56..58 "**"
+    Text 58..63 " and "
+    Highlight 63..87
+      Markup 63..65 "=="
+      Styled 65..85
+        Markup 65..66 "["
+        Italic 66..72
+          Markup 66..67 "*"
+          Text 67..71 "both"
+          Markup 71..72 "*"
+        Attributes 72..85
+          Markup 72..80 "]{color="
+          Color(Some(blue)) 80..84 "blue"
+          Markup 84..85 "}"
+      Markup 85..87 "=="
+    Markup 87..88 "\n"
+  Paragraph 88..143
+    Styled 88..142
+      Markup 88..89 "["
+      Text 89..91 "a "
+      Link 91..118
+        Markup 91..92 "["
+        LinkText 92..96
+          Text 92..96 "link"
+        Markup 96..98 "]("
+        Target 98..117 "https://example.com"
+        Markup 117..118 ")"
+      Text 118..123 " and "
+      Code 123..129
+        Markup 123..124 "`"
+        CodeText 124..128 "code"
+        Markup 128..129 "`"
+      Attributes 129..142
+        Markup 129..136 "]{font="
+        Font(Arial) 136..141 "Arial"
+        Markup 141..142 "}"
+    Markup 142..143 "\n"
+  Paragraph 143..200
+    Styled 143..167
+      Markup 143..144 "["
+      Field 144..152
+        Markup 144..146 "{{"
+        FieldName 146..150 "name"
+        Markup 150..152 "}}"
+      Attributes 152..167
+        Markup 152..160 "]{color="
+        Color(Some(purple)) 160..166 "purple"
+        Markup 166..167 "}"
+    Footnote 167..199
+      Markup 167..178 "[footnote: "
+      Text 178..180 "A "
+      Styled 180..197
+        Markup 180..181 "["
+        Text 181..185 "note"
+        Attributes 185..197
+          Markup 185..193 "]{color="
+          Color(Some(red)) 193..196 "red"
+          Markup 196..197 "}"
+      Text 197..198 "."
+      Markup 198..199 "]"
+    Markup 199..200 "\n"

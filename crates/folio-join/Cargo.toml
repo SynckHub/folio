@@ -1,0 +1,36 @@
+[package]
+name = "folio-join"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+base64 = "0.22"
+chacha20poly1305 = "0.11"
+folio-package = { path = "../folio-package" }
+folio-room = { path = "../folio-room" }
+getrandom = "0.4"
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
+publish.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "net", "rt", "sync", "time"] }
+tokio-tungstenite = { version = "0.30", features = ["rustls-tls-native-roots"] }
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+url = { version = "2", features = ["serde"] }
+
+[dev-dependencies]
+axum = { version = "0.8", features = ["ws"] }
+folio-format = { path = "../folio-format" }
+folio-server = { path = "../folio-server" }
+sheet-core = { path = "../sheet-core" }
+sheet-format = { path = "../sheet-format" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread"] }
+
+[lints]
+workspace = true

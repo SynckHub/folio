@@ -1,0 +1,8 @@
+Document 0..22
+  Paragraph 0..22
+    Bold 0..13
+      Markup 0..2 "**"
+      Text 2..11 "one __two"
+      Markup 11..13 "**"
+    Text 13..21 " three__"
+    Markup 21..22 "\n"

@@ -1,0 +1,32 @@
+Document 0..179
+  Paragraph 0..56
+    Text 0..55 "Next line[footnote: \u{85}] and no-break space[footnote:\u{a0}]"
+    Markup 55..56 "\n"
+  Paragraph 56..105
+    Text 56..104 "A bare CR[footnote: \r] and a break[footnote: \\ ]"
+    Markup 104..105 "\n"
+  Paragraph 105..137
+    Text 105..119 "Text beside it"
+    Footnote 119..136
+      Markup 119..130 "[footnote: "
+      Text 130..135 "\u{85}a\u{a0}"
+      Markup 135..136 "]"
+    Markup 136..137 "\n"
+  Table 137..179
+    Row 137..179
+      Markup 137..138 "|"
+      Cell 138..156
+        Markup 138..139 " "
+        Text 139..149 "[footnote:"
+        LineBreak 149..152 " \\ "
+        LineBreak 152..154 "\\ "
+        Text 154..155 "]"
+        Markup 155..156 " "
+      Markup 156..157 "|"
+      Cell 157..177
+        Markup 157..158 " "
+        Text 158..168 "[footnote:"
+        LineBreak 168..171 " \\ "
+        Text 171..176 "\u{3000} ]"
+        Markup 176..177 " "
+      Markup 177..179 "|\n"

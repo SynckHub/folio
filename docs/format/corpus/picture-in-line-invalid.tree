@@ -1,0 +1,46 @@
+Document 0..135
+  Paragraph 0..88
+    Text 0..29 "An ![Alt](has space.png) and "
+    Picture 29..53
+      Markup 29..31 "!["
+      Alt 31..34
+        Text 31..34 "Alt"
+      Markup 34..36 "]("
+      Target 36..41 "a.png"
+      Markup 41..42 ")"
+      Attributes 42..53
+        Markup 42..43 "{"
+        Unknown 43..52 "width=20%"
+        Markup 52..53 "}"
+    Text 53..58 " and "
+    Picture 58..71
+      Markup 58..60 "!["
+      Alt 60..63
+        Text 60..63 "Alt"
+      Markup 63..65 "]("
+      Target 65..70 "a.png"
+      Markup 70..71 ")"
+    Text 71..87 " {box=2x1} here."
+    Markup 87..88 "\n"
+  Paragraph 88..135
+    Text 88..90 "A "
+    Picture 90..103
+      Markup 90..92 "!["
+      Alt 92..95
+        Text 92..95 "Alt"
+      Markup 95..97 "]("
+      Target 97..102 "a.png"
+      Markup 102..103 ")"
+    Text 103..114 "{this} and "
+    Escape 114..116
+      Markup 114..115 "\\"
+      Text 115..116 "!"
+    Link 116..128
+      Markup 116..117 "["
+      LinkText 117..120
+        Text 117..120 "Alt"
+      Markup 120..122 "]("
+      Target 122..127 "a.png"
+      Markup 127..128 ")"
+    Text 128..134 " here."
+    Markup 134..135 "\n"

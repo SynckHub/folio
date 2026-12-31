@@ -1,0 +1,31 @@
+# Board Minutes
+
+**Company:** {{meeting.company}}
+**Date:** {{meeting.date}}
+**Chair:** {{meeting.chair}}
+**Secretary:** {{meeting.secretary}}
+
+## Attendance
+
+|= Name |= Role |= Present as |
+| {{meeting.chair}} | Chair and director | Member |
+| Niko Verlan | Operations director | Member |
+| Iona Sorel | Finance director | Member |
+| {{meeting.secretary}} | Secretary | Minute-taker |
+
+The Chair confirmed that notice had been given and a quorum was present. The directors declared any interests relating to the agenda before considering the resolutions.
+
+## Governance structure
+
+![The board oversees Operations and Finance](assets/board-org-chart.png "Reporting lines reviewed at the meeting") {width=82%}
+
+## Resolutions
+
+#. **Operating plan.** The board approved the proposed operating plan and asked the Operations Director to present progress against its milestones at the next meeting.
+#. **Delegated authority.** The board approved the reporting lines shown above and asked the Secretary to circulate a revised delegation register for approval.
+#. **Financial reporting.** The board resolved that the Finance Director will circulate a monthly cash forecast and bring any material variance to the Chair’s attention.
+
+The Secretary will circulate these minutes for approval and retain the signed copy with the Company’s records.
+
+**Approved by {{meeting.chair}}:** ........................................
+**Date:** ........................................

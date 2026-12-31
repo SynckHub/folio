@@ -1,0 +1,20 @@
+Document 0..39
+  Paragraph 0..18
+    Italic 0..10
+      Markup 0..1 "*"
+      Text 1..9 "one *two"
+      Markup 9..10 "*"
+    Text 10..17 " three*"
+    Markup 17..18 "\n"
+  Blank 18..19 "\n"
+  Paragraph 19..39
+    Bold 19..26
+      Markup 19..21 "**"
+      Text 21..24 "one"
+      Markup 24..26 "**"
+    Text 26..29 "two"
+    Bold 29..38
+      Markup 29..31 "**"
+      Text 31..36 "three"
+      Markup 36..38 "**"
+    Markup 38..39 "\n"

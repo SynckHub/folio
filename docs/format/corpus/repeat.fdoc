@@ -1,0 +1,12 @@
+::: for each seller in "Every seller"
+[[[seller.Name]]]{color=red}, [[seller.Share count]] of [[x]], [[Seller.Name]], [[seller.]] and `[[seller.Name]]`
+:::
+- An item
+  :::  for each line in Prices!A1:C5  
+  | [[line.What it is]] | b |
+  ::: 
+  :::x
+:::: for each seller in Sellers
+::: for each a b in Sellers
+::: for each seller in {Sellers}
+ ::: for each seller in Sellers

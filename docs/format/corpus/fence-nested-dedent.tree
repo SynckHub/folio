@@ -1,0 +1,13 @@
+Document 0..37
+  Bullet 0..27
+    Markup 0..2 "- "
+    Text 2..8 "Parent"
+    Markup 8..9 "\n"
+    CodeFence 9..27
+      Markup 9..14 "  ```"
+      Markup 14..15 "\n"
+      CodeText 15..27 "  # literal\n"
+  Heading(1) 27..37
+    Markup 27..29 "# "
+    Text 29..36 "Outside"
+    Markup 36..37 "\n"

@@ -1,0 +1,26 @@
+Document 0..58
+  Clause 0..9
+    LiteralNumber 0..2 "1."
+    Text 2..3 " "
+    Text 3..8 "First"
+    Markup 8..9 "\n"
+  Clause 9..18
+    LiteralNumber 9..12 "12."
+    Text 12..13 " "
+    Text 13..17 "Next"
+    Markup 17..18 "\n"
+  Clause 18..30
+    LiteralNumber 18..21 "4.2"
+    Text 21..22 " "
+    Text 22..29 "Payment"
+    Markup 29..30 "\n"
+  Clause 30..45
+    LiteralNumber 30..35 "4.2.1"
+    Text 35..36 " "
+    Text 36..44 "Schedule"
+    Markup 44..45 "\n"
+  Clause 45..58
+    LiteralNumber 45..49 "4.2."
+    Text 49..50 " "
+    Text 50..57 "Closing"
+    Markup 57..58 "\n"

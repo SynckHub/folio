@@ -1,0 +1,11 @@
+Broken "::: slide\n# It never ends\n"
+Slide
+  Title
+    "This one does"
+Broken "::: page\nWhat is this?\n:::\n"
+Broken "::: slide {fill=red\n:::\n"
+Broken "::: slide\n"
+1: it has no end: write a line with only `:::`
+6: `page` is not known here: write `slide` or `look`
+9: the words between `{` and `}` cannot be read
+11: it has no end: write a line with only `:::`

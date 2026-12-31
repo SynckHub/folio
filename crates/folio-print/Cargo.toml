@@ -1,0 +1,22 @@
+[package]
+name = "folio-print"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono = { version = "0.4", default-features = false }
+folio-format = { path = "../folio-format" }
+hayro = { version = "=0.9.0", default-features = false }
+hypher = { git = "https://github.com/typst/hypher", rev = "181f0a97bdb938b42f5557cf48cd57a38d24ae77" }
+image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+krilla = { version = "=0.8.2", default-features = false, features = ["raster-images"] }
+slide-format = { path = "../slide-format" }
+parley = { version = "=0.13.0", features = ["complex-scripts"] }
+unicode-segmentation = "=1.13.3"
+
+[lints]
+workspace = true

@@ -1,0 +1,5 @@
+[contents] {levels=1}
+[contents] {only=documents
+[contents]{levels=2}
+- Item
+  [contents] {levels=2}

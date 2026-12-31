@@ -1,0 +1,4 @@
+Document 0..24
+  Paragraph 0..24
+    Text 0..23 "Literal\rcarriage return"
+    Markup 23..24 "\n"

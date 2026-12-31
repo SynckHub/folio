@@ -1,0 +1,19 @@
+Document 0..75
+  Clause 0..38
+    AutomaticNumber 0..2 "#."
+    Markup 2..3 " "
+    Text 3..8 "Valid"
+    Attributes 8..37
+      Markup 8..16 " {start="
+      Start(18446744073709551615) 16..36 "18446744073709551615"
+      Markup 36..37 "}"
+    Markup 37..38 "\n"
+  Clause 38..75
+    AutomaticNumber 38..40 "#."
+    Markup 40..41 " "
+    Text 41..45 "Text"
+    Attributes 45..74
+      Markup 45..47 " {"
+      Unknown 47..73 "start=18446744073709551616"
+      Markup 73..74 "}"
+    Markup 74..75 "\n"

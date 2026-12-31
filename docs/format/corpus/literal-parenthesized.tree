@@ -1,0 +1,26 @@
+Document 0..60
+  Clause 0..10
+    LiteralNumber 0..3 "(a)"
+    Text 3..4 " "
+    Text 4..9 "First"
+    Markup 9..10 "\n"
+  Clause 10..27
+    LiteralNumber 10..14 "(iv)"
+    Text 14..15 " "
+    Text 15..26 "Lower Roman"
+    Markup 26..27 "\n"
+  Clause 27..37
+    LiteralNumber 27..30 "(A)"
+    Text 30..31 " "
+    Text 31..36 "Upper"
+    Markup 36..37 "\n"
+  Clause 37..49
+    LiteralNumber 37..41 "(12)"
+    Text 41..42 " "
+    Text 42..48 "Digits"
+    Markup 48..49 "\n"
+  Clause 49..60
+    LiteralNumber 49..53 "(A9)"
+    Text 53..54 " "
+    Text 54..59 "Mixed"
+    Markup 59..60 "\n"

@@ -1,0 +1,4 @@
+# A workspace of its own, for running IronCalc's tests from here.
+[workspace]
+resolver = "2"
+members = ["base", "xlsx"]

@@ -1,0 +1,131 @@
+Document 0..521
+  Heading(1) 0..42
+    Markup 0..2 "# "
+    Text 2..26 "Share Purchase Agreement"
+    Attributes 26..41
+      Markup 26..34 " {align="
+      Alignment(Some(Center)) 34..40 "center"
+      Markup 40..41 "}"
+    Markup 41..42 "\n"
+  Blank 42..43 "\n"
+  Paragraph 43..133
+    Text 43..69 "This agreement is made on "
+    Field 69..82
+      Markup 69..71 "{{"
+      FieldName 71..80 "sale.date"
+      Markup 80..82 "}}"
+    Text 82..91 " between "
+    Field 91..109
+      Markup 91..93 "{{"
+      FieldName 93..107 "parties.seller"
+      Markup 107..109 "}}"
+    Text 109..114 " and "
+    Field 114..131
+      Markup 114..116 "{{"
+      FieldName 116..129 "parties.buyer"
+      Markup 129..131 "}}"
+    Text 131..132 "."
+    Markup 132..133 "\n"
+  Blank 133..134 "\n"
+  Clause 134..302
+    AutomaticNumber 134..136 "#."
+    Markup 136..137 " "
+    Text 137..141 "Sale"
+    Attributes 141..149
+      Markup 141..144 " {#"
+      Label 144..148 "sale"
+      Markup 148..149 "}"
+    Markup 149..150 "\n"
+    Clause 150..210
+      Markup 150..153 "   "
+      AutomaticNumber 153..155 "#."
+      Markup 155..156 " "
+      Text 156..173 "The Seller sells "
+      Field 173..188
+        Markup 173..175 "{{"
+        FieldName 175..186 "sale.shares"
+        Markup 186..188 "}}"
+      Text 188..209 " shares to the Buyer."
+      Markup 209..210 "\n"
+    Clause 210..302
+      Markup 210..213 "   "
+      AutomaticNumber 213..215 "#."
+      Markup 215..216 " "
+      Text 216..229 "The price is "
+      Formula 229..265
+        Markup 229..232 "{{="
+        FormulaBody 232..263 " sale.price | words_and_figures"
+        Markup 263..265 "}}"
+      Text 265..266 "."
+      Footnote 266..301
+        Markup 266..277 "[footnote: "
+        Text 277..300 "The price excludes VAT."
+        Markup 300..301 "]"
+      Markup 301..302 "\n"
+  Clause 302..366
+    AutomaticNumber 302..304 "#."
+    Markup 304..305 " "
+    Text 305..315 "Completion"
+    Markup 315..316 "\n"
+    Paragraph 316..366
+      Markup 316..319 "   "
+      Text 319..355 "Completion takes place under clause "
+      CrossReference 355..364
+        Markup 355..356 "["
+        Markup 356..358 "]("
+        Target 358..363 "#sale"
+        Markup 363..364 ")"
+      Text 364..365 "."
+      Markup 365..366 "\n"
+  Blank 366..367 "\n"
+  Table 367..443
+    HeaderRow 367..402
+      Markup 367..368 "|"
+      HeaderCell 368..376
+        Markup 368..370 "= "
+        Text 370..375 "Party"
+        Markup 375..376 " "
+      Markup 376..377 "|"
+      HeaderCell 377..400
+        Markup 377..379 "= "
+        Text 379..385 "Shares"
+        Attributes 385..399
+          Markup 385..393 " {align="
+          Alignment(Some(Right)) 393..398 "right"
+          Markup 398..399 "}"
+        Markup 399..400 " "
+      Markup 400..402 "|\n"
+    Row 402..443
+      Markup 402..403 "|"
+      Cell 403..423
+        Markup 403..404 " "
+        Field 404..422
+          Markup 404..406 "{{"
+          FieldName 406..420 "parties.seller"
+          Markup 420..422 "}}"
+        Markup 422..423 " "
+      Markup 423..424 "|"
+      Cell 424..441
+        Markup 424..425 " "
+        Field 425..440
+          Markup 425..427 "{{"
+          FieldName 427..438 "sale.shares"
+          Markup 438..440 "}}"
+        Markup 440..441 " "
+      Markup 441..443 "|\n"
+  Blank 443..444 "\n"
+  Figure 444..521
+    Markup 444..446 "!["
+    Alt 446..461
+      Text 446..461 "Signature block"
+    Markup 461..463 "]("
+    Target 463..483 "assets/signature.png"
+    Markup 483..485 " \""
+    Caption 485..506
+      Text 485..506 "Signed by the parties"
+    Markup 506..508 "\")"
+    Attributes 508..520
+      Markup 508..516 " {width="
+      Width(40) 516..519 "40%"
+      Markup 519..520 "}"
+    Markup 520..521 "\n"

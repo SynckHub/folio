@@ -1,0 +1,14 @@
+| a | b {from=S} |
+| c {from=S} | d |
+
+| a {from=} | b |
+
+| a {from=Open by client} | b |
+
+| a {from="Open} | b |
+
+| a {from=S from=T} | b |
+
+| a {from=" S"} | b |
+
+A line {from=S}

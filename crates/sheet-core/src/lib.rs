@@ -1,0 +1,84 @@
+//! A workbook that calculates: the engine, tables, reports, checks, edits and
+//! undo. It has no interface. The application and the `folio` command both use
+//! it, so that a person and an agent always get the same result.
+
+mod answers;
+mod asks;
+mod axis;
+mod book;
+mod buttons;
+mod change;
+mod check;
+mod comments;
+mod compare;
+mod doc;
+mod documents;
+mod edge;
+mod edit;
+mod effect;
+mod example;
+mod fields;
+mod filters;
+mod formula;
+mod found;
+mod limits;
+mod look;
+mod notes;
+mod numbers;
+pub mod over;
+mod paste;
+pub mod pivot;
+mod records;
+mod report;
+mod rules;
+mod saved;
+mod screen;
+mod seek;
+mod sparkline;
+mod spot;
+mod sql;
+mod things;
+mod to_cells;
+mod trace;
+mod view;
+mod watch;
+mod words;
+
+pub use answers::{Answered, NewAnswer, Question, State, Wanted, in_brackets as names_read};
+pub use asks::{Among, Ask, Period, leaves_out, values_left_out};
+pub use axis::{Axis, Run};
+pub use book::{Book, Moment, Result, Trial};
+pub use buttons::button_text;
+pub use change::{BookChange, BookState, common};
+pub use check::{Finding, Trouble};
+pub use comments::About;
+pub use compare::{Change, Part as Changed, compare};
+pub use doc::{Anchor, Block, Column, Doc, Grid, Id, Kind, Report, Section, Tab, Table, Thread};
+pub use documents::{Document, Papers, Reader};
+pub use edit::{By, Edge, Filling, Series, question_name};
+pub use effect::Effect;
+pub use fields::FieldUse;
+pub use filters::{Filter, Filtered, number_in_formula};
+pub use formula::{Part, Piece, is_function, part, pieces, quote, unquote};
+pub use found::{Is, NewFound, Paper, Searched, Sought};
+pub use ironcalc_base::{Sparkline, SparklineKind, formatter::format::Mark};
+pub use limits::{Limit, LimitKind};
+pub use look::{GENERAL, Usual, look_of, plain_style, style_of};
+pub use notes::Noted;
+pub use paste::{Clip, Copied, LineLook, Math, Outside, Paste, Pasted, What};
+pub use records::RecordUse;
+pub use report::number_text;
+pub use rules::{Conditional, Of, Sign, formula_at, look_of_head};
+pub use saved::{Difference, today};
+pub use screen::{Line, Totals, Way, Which, function_names};
+pub use sparkline::{Stroke, UNDER, strokes};
+pub use spot::{Passage, Spot};
+pub use sql::{Answer, shows_a_date};
+pub use things::OnCells;
+pub use trace::Place;
+pub use view::{Shown, ShownKind, formatted};
+pub use watch::GONE;
+pub use words::{column_in_formula, in_brackets};
+
+#[cfg(test)]
+mod tests;

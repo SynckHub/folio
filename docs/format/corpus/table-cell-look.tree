@@ -1,0 +1,149 @@
+Document 0..419
+  Table 0..240
+    HeaderRow 0..104
+      Markup 0..1 "|"
+      HeaderCell 1..47
+        Markup 1..3 "= "
+        Text 3..7 "Item"
+        Attributes 7..46
+          Markup 7..14 " {fill="
+          Fill(Some(accent)) 14..20 "accent"
+          Markup 20..27 " color="
+          Color(Some(#ffffff)) 27..32 "white"
+          Markup 32..39 " align="
+          Alignment(Some(Center)) 39..45 "center"
+          Markup 45..46 "}"
+        Markup 46..47 " "
+      Markup 47..48 "|"
+      HeaderCell 48..102
+        Markup 48..50 "= "
+        Text 50..54 "2026"
+        Attributes 54..101
+          Markup 54..62 " {width="
+          Width(20) 62..65 "20%"
+          Markup 65..73 " bottom="
+          Border(Bottom, Some(double accent)) 73..88 "\"double accent\""
+          Markup 88..95 " align="
+          Alignment(Some(Right)) 95..100 "right"
+          Markup 100..101 "}"
+        Markup 101..102 " "
+      Markup 102..104 "|\n"
+    Row 104..187
+      Markup 104..105 "|"
+      Cell 105..145
+        Markup 105..106 " "
+        Text 106..111 "Total"
+        Attributes 111..144
+          Markup 111..118 " {fill="
+          Fill(Some(#eeeeee)) 118..122 "#eee"
+          Markup 122..127 " top="
+          Border(Top, Some(thin)) 127..131 "thin"
+          Markup 131..139 " bottom="
+          Border(Bottom, None) 139..143 "none"
+          Markup 143..144 "}"
+        Markup 144..145 " "
+      Markup 145..146 "|"
+      Cell 146..185
+        Markup 146..147 " "
+        Text 147..149 "12"
+        Attributes 149..184
+          Markup 149..158 " {border="
+          Border(All, Some(thin #888888)) 158..172 "\"thin #888888\""
+          Markup 172..178 " left="
+          Border(Left, Some(thick)) 178..183 "thick"
+          Markup 183..184 "}"
+        Markup 184..185 " "
+      Markup 185..187 "|\n"
+    Row 187..240
+      Markup 187..188 "|"
+      Cell 188..206
+        Attributes 188..205
+          Markup 188..195 " {fill="
+          Fill(Some(accent-20)) 195..204 "accent-20"
+          Markup 204..205 "}"
+        Markup 205..206 " "
+      Markup 206..207 "|"
+      Cell 207..238
+        Markup 207..208 " "
+        Styled 208..224
+          Markup 208..209 "["
+          Text 209..212 "red"
+          Attributes 212..224
+            Markup 212..220 "]{color="
+            Color(Some(red)) 220..223 "red"
+            Markup 223..224 "}"
+        Attributes 224..237
+          Markup 224..232 " {color="
+          Color(Some(grey)) 232..236 "gray"
+          Markup 236..237 "}"
+        Markup 237..238 " "
+      Markup 238..240 "|\n"
+  Blank 240..241 "\n"
+  Table 241..396
+    Row 241..320
+      Markup 241..242 "|"
+      Cell 242..270
+        Markup 242..243 " "
+        Text 243..248 "Twice"
+        Attributes 248..269
+          Markup 248..250 " {"
+          Unknown 250..258 "top=thin"
+          Markup 258..263 " top="
+          Border(Top, Some(thick)) 263..268 "thick"
+          Markup 268..269 "}"
+        Markup 269..270 " "
+      Markup 270..271 "|"
+      Cell 271..289
+        Markup 271..272 " "
+        Text 272..277 "Style"
+        Attributes 277..288
+          Markup 277..279 " {"
+          Unknown 279..287 "top=wavy"
+          Markup 287..288 "}"
+        Markup 288..289 " "
+      Markup 289..290 "|"
+      Cell 290..318
+        Markup 290..291 " "
+        Text 291..297 "Colour"
+        Attributes 297..317
+          Markup 297..299 " {"
+          Unknown 299..316 "fill=\"light blue\""
+          Markup 316..317 "}"
+        Markup 317..318 " "
+      Markup 318..320 "|\n"
+    Row 320..396
+      Markup 320..321 "|"
+      Cell 321..354
+        Markup 321..322 " "
+        Text 322..336 "Tone in words "
+        Styled 336..353
+          Markup 336..337 "["
+          Text 337..338 "x"
+          Attributes 338..353
+            Markup 338..346 "]{color="
+            Color(Some(accent)) 346..352 "accent"
+            Markup 352..353 "}"
+        Markup 353..354 " "
+      Markup 354..355 "|"
+      Cell 355..371
+        Markup 355..356 " "
+        Text 356..360 "Size"
+        Attributes 360..370
+          Markup 360..362 " {"
+          Unknown 362..369 "size=12"
+          Markup 369..370 "}"
+        Markup 370..371 " "
+      Markup 371..372 "|"
+      Cell 372..394
+        Markup 372..373 " "
+        Text 373..393 "Quote {top=thin red}"
+        Markup 393..394 " "
+      Markup 394..396 "|\n"
+  Blank 396..397 "\n"
+  Paragraph 397..419
+    Text 397..407 "Not a cell"
+    Attributes 407..418
+      Markup 407..414 " {fill="
+      Fill(Some(red)) 414..417 "red"
+      Markup 417..418 "}"
+    Markup 418..419 "\n"

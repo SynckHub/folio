@@ -1,0 +1,14 @@
+::: look {size=16 line-spacing=0.96 paragraph-spacing=0 color=#333333}
+:::
+
+::: slide
+# Words with room
+[text] {margin=6 line-spacing=1.5 at=1,2 box=4x2}
+  The same on each side
+[text] {margin=4,6,4,30 paragraph-spacing=12.5 shape=rounded at=6,2 box=4x2}
+  Beside an icon
+[text] {margin=4,6 line-spacing=9 paragraph-spacing=-1}
+  What cannot be
+[table] {margin=6 line-spacing=1}
+  | A | B |
+:::

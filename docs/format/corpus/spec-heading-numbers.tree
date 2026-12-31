@@ -1,0 +1,39 @@
+Document 0..81
+  Heading(1) 0..9
+    Markup 0..2 "# "
+    Text 2..8 "Report"
+    Markup 8..9 "\n"
+  Heading(2) 9..21
+    Markup 9..12 "## "
+    AutomaticNumber 12..14 "#."
+    Markup 14..15 " "
+    Text 15..20 "Scope"
+    Markup 20..21 "\n"
+  Heading(3) 21..35
+    Markup 21..25 "### "
+    AutomaticNumber 25..27 "#."
+    Markup 27..28 " "
+    Text 28..34 "Method"
+    Markup 34..35 "\n"
+  Clause 35..43
+    AutomaticNumber 35..37 "#."
+    Markup 37..38 " "
+    Text 38..42 "Step"
+    Markup 42..43 "\n"
+  Heading(3) 43..57
+    Markup 43..47 "### "
+    AutomaticNumber 47..49 "#."
+    Markup 49..50 " "
+    Text 50..56 "Limits"
+    Markup 56..57 "\n"
+  Heading(2) 57..71
+    Markup 57..60 "## "
+    AutomaticNumber 60..62 "#."
+    Markup 62..63 " "
+    Text 63..70 "Results"
+    Markup 70..71 "\n"
+  Clause 71..81
+    AutomaticNumber 71..73 "#."
+    Markup 73..74 " "
+    Text 74..80 "Clause"
+    Markup 80..81 "\n"
