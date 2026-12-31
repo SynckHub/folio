@@ -1,14 +1,22 @@
 # SynckHub Folio
 
-The free, open-source office suite for macOS and Windows.
+**Your whole office in one app.** Documents, sheets and presentations live in one file and share their numbers: change
+a figure in the sheet, and the report and the slide change too.
 
-One app for documents, sheets and presentations. One `.folio` file, a folio, holds any number of
-them, and they share their numbers and names: a table of a sheet stands in a document or on a
-slide, and changes with it. What is written is [plain text](docs/format/spec.md) inside, so that
-any tool, person or AI agent can read it and compare two versions. Folio opens and saves Word,
-Excel and PowerPoint files, and works without an account or a network.
+![A document in Folio, with its printed pages beside it](docs/pictures/document.png)
 
-[Download Folio](https://github.com/synckhub/folio/releases/latest).
+[Download it for macOS or Windows](https://github.com/synckhub/folio/releases/latest). It is free, and needs no account.
+
+- **Write a number once.** Names, dates and prices are fields, and a table of a sheet can stand in a document or on a
+  slide. Change it in one place, and it changes everywhere.
+- **Clauses that count themselves.** Move a paragraph, and the numbers and every reference to them follow.
+- **Word, Excel and PowerPoint.** Open their files, and save yours as Word, Excel, PowerPoint or PDF.
+- **See what changed.** Track changes, comment, and compare two versions.
+- **Your own Claude or ChatGPT.** Ask it to change something. It suggests, and you decide.
+- **Plain text inside.** A `.folio` file is [text that any program can read](docs/format/spec.md), so what you write
+  never depends on Folio. People, scripts and AI agents can work on it with the `folio` command.
+
+See more of it at [synckhub.com/folio](https://synckhub.com/folio/).
 
 ## The code
 
