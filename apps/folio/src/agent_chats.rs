@@ -1,16 +1,23 @@
 //! What the conversations with the assistant are about in Folio: the folios
 //! that the person gave them, and documents that are in none.
-use std::{path::PathBuf, rc::Rc};
+use std::{
+    path::{Path, PathBuf},
+    rc::Rc,
+};
 
 use gpui_kit::{prelude::*, *};
 use shell::{
-    agent::{self, About, AgentTools, Attachment, ChatWorkspace, Chats, Question, Talk, Topic},
+    agent::{
+        self, About, Action, AgentTools, Attachment, ChatWorkspace, Chats, Lent, Loan, Question,
+        Talk, Topic,
+    },
     icons::{COLOR_DOCUMENT, COLOR_FOLIO},
     settings_view::ASSISTANTS,
 };
 
 use crate::{
     agent_request::Asker,
+    agent_tools,
     agent_ui::FolioTools,
     documents::{Mode, path_stem},
     workspace::{Panel, Workspace},
@@ -71,6 +78,27 @@ impl ChatWorkspace for Workspace {
 
     fn chats_mut(&mut self) -> &mut Chats<Subject> {
         &mut self.chats
+    }
+
+    fn lent(&self) -> Lent {
+        Lent {
+            app: "folio",
+            tools: agent_tools::lent,
+            action: Action::of_tool,
+        }
+    }
+
+    fn lend(
+        &mut self,
+        talk: WeakEntity<Talk>,
+        about: Vec<Subject>,
+        folder: &Path,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Result<(Box<dyn Loan>, String), String> {
+        let is_front = |front: &Subject| about.iter().any(|one| one.is(front));
+        let first = self.topic_in_front(cx).filter(is_front);
+        self.lend_folios(self.asker(talk, first), about, folder, window, cx)
     }
 
     fn agent_visible(&self, cx: &App) -> bool {
@@ -135,13 +163,8 @@ impl ChatWorkspace for Workspace {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let front = self.tabs.active().filter(|_| self.active_view().is_none());
-        let asker = Asker {
-            talk: talk.downgrade(),
-            front: front.filter(|_| is_front).map(Entity::downgrade),
-            first: self.topic_in_front(cx).filter(|_| is_front),
-        };
-        self.answer(asker, window, cx);
+        let first = self.topic_in_front(cx).filter(|_| is_front);
+        self.answer(self.asker(talk.downgrade(), first), window, cx);
     }
 
     fn set_up_assistants(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -150,6 +173,15 @@ impl ChatWorkspace for Workspace {
 }
 
 impl Workspace {
+    fn asker(&self, talk: WeakEntity<Talk>, first: Option<Subject>) -> Asker {
+        let front = self.tabs.active().filter(|_| self.active_view().is_none());
+        Asker {
+            talk,
+            front: front.filter(|_| first.is_some()).map(Entity::downgrade),
+            first,
+        }
+    }
+
     /// The part in front that an assistant can work on.
     fn part_in_front(&self) -> Option<EntityId> {
         let sheets = self.tabs.active_sheet().map(|(book, _)| book);

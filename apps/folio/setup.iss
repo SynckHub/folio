@@ -11,6 +11,10 @@ Root: HKCU; Subkey: "Software\Classes\Folio.Document\shell\open\command"; ValueT
 Root: HKCU; Subkey: "Software\Classes\folio"; ValueType: string; ValueData: "URL:Folio"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\folio"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
 Root: HKCU; Subkey: "Software\Classes\folio\shell\open\command"; ValueType: string; ValueData: """{app}\folio.exe"" ""%1"""
+; What the browser brings a sign-in back with.
+Root: HKCU; Subkey: "Software\Classes\synckhub-folio"; ValueType: string; ValueData: "URL:Folio"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\synckhub-folio"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKCU; Subkey: "Software\Classes\synckhub-folio\shell\open\command"; ValueType: string; ValueData: """{app}\folio.exe"" ""%1"""
 Root: HKCU; Subkey: "Software\Classes\.folio"; ValueType: string; ValueData: "Folio.Document"; Flags: uninsdeletevalue uninsdeletekeyifempty
 Root: HKCU; Subkey: "Software\Classes\.fdoc"; ValueType: string; ValueData: "Folio.Document"; Flags: uninsdeletevalue uninsdeletekeyifempty
 Root: HKCU; Subkey: "Software\Classes\.fsheet"; ValueType: string; ValueData: "Folio.Document"; Flags: uninsdeletevalue uninsdeletekeyifempty

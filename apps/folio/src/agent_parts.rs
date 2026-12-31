@@ -20,7 +20,8 @@ type Listed = Vec<(String, String)>;
 
 /// What waits for the person below an answer.
 pub(crate) struct Waiting {
-    talk: WeakEntity<Talk>,
+    /// None if the person asked elsewhere. It waits in every conversation then.
+    talk: Option<WeakEntity<Talk>>,
     subject: Subject,
     what: What,
 }
@@ -84,7 +85,7 @@ impl Workspace {
         };
         let mut wait = |what| {
             self.waiting_parts.push(Waiting {
-                talk: talk.clone(),
+                talk: talk.upgrade().map(|talk| talk.downgrade()),
                 subject: subject.clone(),
                 what,
             });
@@ -105,14 +106,18 @@ impl Workspace {
 
     /// The next request of a conversation says something new about the parts.
     pub(crate) fn forget_waiting_parts(&mut self, talk: &WeakEntity<Talk>) {
-        self.waiting_parts
-            .retain(|one| one.talk != *talk && one.talk.upgrade().is_some());
+        let is_here = talk.upgrade().is_some();
+        self.waiting_parts.retain(|one| match &one.talk {
+            Some(asked) => asked != talk && asked.upgrade().is_some(),
+            None => is_here,
+        });
     }
 
     pub(crate) fn part_questions(&self, cx: &Context<Self>) -> Vec<Question> {
         let talk = self.talk().downgrade();
         let waiting = self.waiting_parts.iter().enumerate();
-        let waiting = waiting.filter(|(_, one)| one.talk == talk);
+        let waiting =
+            waiting.filter(|(_, one)| one.talk.as_ref().is_none_or(|asked| *asked == talk));
         let questions = waiting.map(|(index, one)| {
             let workspace = cx.weak_entity();
             let decide = Rc::new(move |yes, window: &mut Window, cx: &mut App| {
@@ -122,19 +127,20 @@ impl Workspace {
             });
             match &one.what {
                 What::Delete { name, .. } => Question {
-                    title: about("explorer-remove-document-prompt", name),
                     detail: Some(tr("explorer-remove-document-detail")),
-                    no: Some(tr("agent-keep-part")),
-                    yes: tr("explorer-remove-document"),
-                    decide,
+                    ..Question::plain(
+                        about("explorer-remove-document-prompt", name),
+                        Some(tr("agent-keep-part")),
+                        tr("explorer-remove-document"),
+                        decide,
+                    )
                 },
-                What::Undo(_) => Question {
-                    title: about("agent-parts-changed", &one.subject.name),
-                    detail: None,
-                    no: None,
-                    yes: tr("agent-undo-parts"),
+                What::Undo(_) => Question::plain(
+                    about("agent-parts-changed", &one.subject.name),
+                    None,
+                    tr("agent-undo-parts"),
                     decide,
-                },
+                ),
             }
         });
         questions.collect()
@@ -192,9 +198,9 @@ impl Workspace {
                 Err(error) => return self.file_error(&root, error, cx),
             },
         };
-        let _ = waiting
-            .talk
-            .update(cx, |talk, cx| talk.note(Entry::Activity(said), cx));
+        if let Some(talk) = waiting.talk.and_then(|talk| talk.upgrade()) {
+            talk.update(cx, |talk, cx| talk.note(Entry::Activity(said), cx));
+        }
         cx.notify();
     }
 

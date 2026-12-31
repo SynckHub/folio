@@ -75,7 +75,10 @@ mod workspace_search;
 mod zoom;
 
 use gpui_kit::{prelude::*, *};
-use shell::{app::Request, history, metrics, palette, restart, scrollbar, statistics, updates};
+use shell::{
+    account::Account, app::Request, history, metrics, palette, restart, scrollbar, statistics,
+    updates,
+};
 use std::path::PathBuf;
 
 use crate::{
@@ -90,6 +93,9 @@ const RELEASE: updates::Release = updates::Release {
     key: option_env!("APP_UPDATE_PUBLIC_KEY"),
     feed: "https://github.com/synckhub/folio/releases/latest/download/appcast-windows-x64.xml",
 };
+
+/// Folio's name at SynckHub, and the start of the links that bring a sign-in back.
+const CLIENT: &str = "synckhub-folio";
 
 /// What the statistics say of this copy, besides what the shell knows.
 fn traits(cx: &App) -> statistics::Traits {
@@ -174,7 +180,10 @@ fn main() -> Result<()> {
         let paths: Vec<_> = urls
             .iter()
             .filter_map(|url| {
-                let link = || url.starts_with("folio:").then(|| PathBuf::from(url));
+                let is_link = url
+                    .split_once(':')
+                    .is_some_and(|(scheme, _)| ["folio", CLIENT].contains(&scheme));
+                let link = || is_link.then(|| PathBuf::from(url));
                 shell::app::file_url_path(url).or_else(link)
             })
             .collect();
@@ -223,6 +232,7 @@ fn main() -> Result<()> {
         if foreground {
             shell::agent::Assistants::go_live(cx);
             other_agents::OtherAgents::go_live(cx);
+            Account::go_live(CLIENT, tr("app-name"), &directory, cx);
         }
         register_fonts(cx).expect("register bundled Folio fonts");
         let window_size = metrics::WINDOW;
@@ -268,7 +278,7 @@ fn main() -> Result<()> {
                         workspace.send_what_waits(window, cx);
                     }
                     while let Ok(Request::Open(paths)) = queued.try_recv() {
-                        for path in paths {
+                        for path in Account::without_links(paths, cx) {
                             workspace.open_path(path, window, cx);
                         }
                     }
@@ -365,7 +375,7 @@ fn main() -> Result<()> {
                                     }
                                     match request {
                                         Request::Open(paths) => {
-                                            for path in paths {
+                                            for path in Account::without_links(paths, cx) {
                                                 workspace.open_path(path, window, cx);
                                             }
                                         }

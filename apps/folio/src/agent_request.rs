@@ -2,7 +2,12 @@
 //! assistant gets a copy of all of the folios of the conversation, and what it
 //! changes there comes back: into the documents as suggestions, and into the
 //! sheets and the presentations at once.
-use std::{io, path::Path, rc::Rc, sync::Arc};
+use std::{
+    io,
+    path::{Path, PathBuf},
+    rc::Rc,
+    sync::Arc,
+};
 
 use async_channel::Receiver;
 use fluent_bundle::FluentArgs;
@@ -14,7 +19,7 @@ use serde_json::{Value, json};
 use sheet_format::Package;
 use sheet_view::Done;
 use shell::agent::{
-    ChatWorkspace as _, Entry, Event, Message, Talk, Topic as _, Turn, ask, clock, ready,
+    ChatWorkspace as _, Entry, Event, Loan, Message, Talk, Topic as _, Turn, ask, clock, ready,
 };
 
 use crate::{
@@ -28,7 +33,7 @@ use crate::{
     },
     agent_ui::Given,
     documents::{DocumentView, Location},
-    l10n::tr_args,
+    l10n::{tr, tr_args},
     links::saved_documents,
     preferences::Settings,
     workspace::Workspace,
@@ -110,6 +115,98 @@ impl Work {
     fn contents(&self) -> Vec<&Contents> {
         self.folios.iter().map(|one| &one.copy.contents).collect()
     }
+
+    /// Puts the copy where its tools find it, for an assistant with this name.
+    fn write(&mut self, by: &str, folder: &Path) -> Result<(), String> {
+        for (index, folio) in self.folios.iter_mut().enumerate() {
+            by.clone_into(&mut folio.copy.contents.by);
+            let place = place_of(folder, index);
+            folio.copy.write(&place).map_err(copy_failed)?;
+        }
+        Ok(())
+    }
+
+    /// Brings what was changed in the copy since the last time into the open folios.
+    fn bring_back(
+        &mut self,
+        workspace: &WeakEntity<Workspace>,
+        asker: &Asker,
+        folder: &Path,
+        cx: &mut AsyncWindowContext,
+    ) -> Result<(), String> {
+        let Self { folios, holder } = self;
+        for (index, folio) in folios.iter_mut().enumerate() {
+            let place = place_of(folder, index);
+            let new = folio.copy.read_back(&place).map_err(copy_failed)?;
+            let edits = sheet_view::new_lines(&place, EDITS, &mut folio.taken);
+            let edits = edits.map_err(copy_failed)?;
+            let _ = workspace.update_in(cx, |workspace, window, cx| {
+                workspace.take_back(asker, folio, holder, (new, edits), window, cx);
+            });
+        }
+        Ok(())
+    }
+
+    /// Does what the tools ask of the window. What they wrote before is on the screen by now.
+    fn answer(
+        &self,
+        workspace: &WeakEntity<Workspace>,
+        folder: &Path,
+        question: &Question,
+        cx: &mut AsyncWindowContext,
+    ) -> Result<(), String> {
+        let said = workspace.update_in(cx, |workspace, window, cx| {
+            let known: Vec<_> = self.folios.iter().map(FolioWork::known).collect();
+            workspace.answer_on_screen(question, &known, window, cx)
+        });
+        let said = said.unwrap_or_else(|error| Err(error.to_string()));
+        agent_screen::answer(folder, question, &said).map_err(copy_failed)
+    }
+}
+
+/// What the person's Assistant works on in a run.
+struct Folios {
+    workspace: WeakEntity<Workspace>,
+    asker: Asker,
+    work: Work,
+    folder: PathBuf,
+}
+
+impl Loan for Folios {
+    fn attend(
+        &mut self,
+        over: bool,
+        cx: &mut AsyncWindowContext,
+    ) -> Result<Option<SharedString>, String> {
+        let question = agent_screen::question(&self.folder);
+        if over || question.is_some() {
+            self.work
+                .bring_back(&self.workspace, &self.asker, &self.folder, cx)?;
+        }
+        if let Some(question) = question {
+            self.work
+                .answer(&self.workspace, &self.folder, &question, cx)?;
+        }
+        Ok(None)
+    }
+
+    fn end(self: Box<Self>, cx: &mut AsyncWindowContext) {
+        let Self {
+            workspace,
+            asker,
+            work,
+            ..
+        } = *self;
+        let _ = workspace.update(cx, |workspace, cx| {
+            let told = workspace.end_work(&asker, work, cx);
+            let _ = asker.talk.update(cx, |talk, cx| {
+                for entry in told {
+                    talk.note(entry, cx);
+                }
+            });
+            cx.notify();
+        });
+    }
 }
 
 fn copy_failed(error: io::Error) -> String {
@@ -123,7 +220,9 @@ impl Workspace {
     /// writing.
     pub(crate) fn answer(&mut self, asker: Asker, window: &mut Window, cx: &mut Context<Self>) {
         self.forget_waiting_parts(&asker.talk);
-        let work = match self.copy_for(&asker, window, cx) {
+        self.follow_topics(cx);
+        let about = self.chats.about(asker.talk.entity_id()).to_vec();
+        let work = match self.copy_for(&asker, about, window, cx) {
             Ok(work) => work,
             Err(message) => {
                 let error = Some(Entry::Error(message.into()));
@@ -137,13 +236,7 @@ impl Workspace {
         let Some(talk) = asker.talk.upgrade() else {
             return;
         };
-        if let Some(tab) = asker.front.as_ref().and_then(WeakEntity::upgrade) {
-            // It takes over from a request that was made elsewhere, whose
-            // suggestions so far are in the copy.
-            tab.update(cx, |view, _| {
-                view.agent_holder = Rc::downgrade(&work.holder)
-            });
-        }
+        self.take_over(&asker, &work, cx);
         let request = Request {
             workspace: cx.weak_entity(),
             asker,
@@ -157,15 +250,52 @@ impl Workspace {
         });
     }
 
-    /// A copy of the folios that the conversation is about.
+    /// Gives the person's Assistant a copy of these for a run.
+    pub(crate) fn lend_folios(
+        &mut self,
+        asker: Asker,
+        about: Vec<Subject>,
+        folder: &Path,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Result<(Box<dyn Loan>, String), String> {
+        self.forget_waiting_parts(&asker.talk);
+        let mut work = self.copy_for(&asker, about, window, cx)?;
+        work.write(&tr("agent-by"), folder)?;
+        self.take_over(&asker, &work, cx);
+        let contents = work.contents();
+        let mut guide = guide(&contents);
+        // Whoever asked from elsewhere did not say what is open here.
+        if let [one] = contents.as_slice() {
+            guide += &format!("\nIts name is “{}”.\n", one.name);
+        }
+        let lent = Folios {
+            workspace: cx.weak_entity(),
+            asker,
+            work,
+            folder: folder.to_owned(),
+        };
+        Ok((Box::new(lent), guide))
+    }
+
+    /// The document in front shows the suggestions of this request from now on. Those so far
+    /// of one that was made elsewhere are in the copy.
+    fn take_over(&self, asker: &Asker, work: &Work, cx: &mut Context<Self>) {
+        if let Some(tab) = asker.front.as_ref().and_then(WeakEntity::upgrade) {
+            tab.update(cx, |view, _| {
+                view.agent_holder = Rc::downgrade(&work.holder)
+            });
+        }
+    }
+
+    /// A copy of the folios that a request is about.
     fn copy_for(
         &mut self,
         asker: &Asker,
+        mut about: Vec<Subject>,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Result<Work, String> {
-        self.follow_topics(cx);
-        let mut about = self.chats.about(asker.talk.entity_id()).to_vec();
         let first = asker.first.as_ref();
         about.sort_by_key(|one| !first.is_some_and(|first| first.is(one)));
         let mut folios: Vec<FolioWork> = Vec::new();
@@ -724,16 +854,8 @@ impl Workspace {
         self.forget_unshown_book(id, window, cx);
     }
 
-    /// Say in the conversation what came of the request, and go on with what
-    /// the person said since.
-    fn end_answer(
-        &mut self,
-        asker: &Asker,
-        work: Work,
-        outcome: Result<(), String>,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
+    /// Says what came of a request, and leaves to the person what is theirs to decide.
+    fn end_work(&mut self, asker: &Asker, work: Work, cx: &App) -> Vec<Entry> {
         let mut told = Vec::new();
         for folio in &work.folios {
             let Contents {
@@ -780,6 +902,20 @@ impl Workspace {
         for folio in work.folios {
             self.leave_parts(&asker.talk, &folio.subject, folio.parts);
         }
+        told
+    }
+
+    /// Say in the conversation what came of the request, and go on with what
+    /// the person said since.
+    fn end_answer(
+        &mut self,
+        asker: &Asker,
+        work: Work,
+        outcome: Result<(), String>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let told = self.end_work(asker, work, cx);
         let error = outcome.err().map(|message| Entry::Error(message.into()));
         let again = asker.talk.update(cx, |talk, cx| {
             talk.conversation.entries.extend(told);
@@ -820,11 +956,7 @@ impl Request {
             let by = cx.update(|_, cx| sheet_view::answerer(cx));
             let by = by.unwrap_or_default();
             let folder = tempfile::tempdir().map_err(copy_failed)?;
-            for (index, folio) in work.folios.iter_mut().enumerate() {
-                folio.copy.contents.by.clone_from(&by);
-                let place = place_of(folder.path(), index);
-                folio.copy.write(&place).map_err(copy_failed)?;
-            }
+            work.write(&by, folder.path())?;
             let served = served(&work.contents());
             let mut turn: Turn = ask(&assistant, prompt, &choice, folder, messages, served)?;
             let place = turn.folder().to_owned();
@@ -843,25 +975,10 @@ impl Request {
                     talk.take(events.into_iter().flatten().collect(), cx)
                 });
                 if is_over || question.is_some() || edited.unwrap_or_default() {
-                    let Work { folios, holder } = &mut work;
-                    for (index, folio) in folios.iter_mut().enumerate() {
-                        let place = place_of(turn.folder(), index);
-                        let new = folio.copy.read_back(&place).map_err(copy_failed)?;
-                        let edits = sheet_view::new_lines(&place, EDITS, &mut folio.taken);
-                        let edits = edits.map_err(copy_failed)?;
-                        let _ = workspace.update_in(cx, |workspace, window, cx| {
-                            workspace.take_back(&asker, folio, holder, (new, edits), window, cx);
-                        });
-                    }
+                    work.bring_back(&workspace, &asker, &place, cx)?;
                 }
                 if let Some(question) = question {
-                    // What it wrote before is on the screen by now.
-                    let said = workspace.update_in(cx, |workspace, window, cx| {
-                        let known: Vec<_> = work.folios.iter().map(FolioWork::known).collect();
-                        workspace.answer_on_screen(&question, &known, window, cx)
-                    });
-                    let said = said.unwrap_or_else(|error| Err(error.to_string()));
-                    agent_screen::answer(&place, &question, &said).map_err(copy_failed)?;
+                    work.answer(&workspace, &place, &question, cx)?;
                 }
                 if is_over {
                     return Ok(());

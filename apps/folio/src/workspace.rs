@@ -359,6 +359,7 @@ impl Workspace {
                 workspace.check_documents(window, cx);
                 workspace.look_for_assistants(true, cx);
                 crate::synckhub::look_for(cx);
+                shell::account::Account::look(cx);
                 workspace.try_rooms();
             }
             cx.notify();
@@ -373,6 +374,7 @@ impl Workspace {
         cx.observe_global::<crate::other_agents::OtherAgents>(|_, cx| cx.notify())
             .detach();
         workspace.start_talk(window, cx);
+        workspace.follow_assistant(window, cx);
         shell::workspace::keep_focus(&workspace.focus, Self::focus_document, window, cx);
         workspace.focus_document(window, cx);
         workspace

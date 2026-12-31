@@ -124,15 +124,19 @@ pub fn ask(folder: &Path, tool: &str, arguments: &Value) -> Result<String> {
     Err("The window did not answer. Go on without it.".to_owned())
 }
 
+/// What the tools ask, if they do now.
+pub fn question(folder: &Path) -> Option<Question> {
+    let path = folder.join(QUESTION);
+    let text = fs::read(&path).ok()?;
+    let _ = fs::remove_file(&path);
+    serde_json::from_slice(&text).ok()
+}
+
 /// The next question of the tools.
 pub async fn next_question(folder: &Path, executor: &BackgroundExecutor) -> Question {
-    let path = folder.join(QUESTION);
     loop {
-        if let Ok(text) = fs::read(&path) {
-            let _ = fs::remove_file(&path);
-            if let Ok(question) = serde_json::from_slice(&text) {
-                return question;
-            }
+        if let Some(question) = question(folder) {
+            return question;
         }
         executor.timer(LOOK).await;
     }

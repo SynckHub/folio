@@ -21,7 +21,7 @@ use sheet_links::{
     windows::{self, Windows},
 };
 use sheet_tools::PART;
-use shell::agent::{Action, Served};
+use shell::agent::{Action, Served, Tool};
 use slide_format::Deck;
 
 use crate::{agent_check, agent_screen, explorer::properties::page_label};
@@ -389,6 +389,32 @@ impl Has {
         });
         both.collect()
     }
+}
+
+/// What Folio lends to the person's Assistant: the tools for every kind of part. Those that
+/// change something say so.
+pub fn lent() -> Vec<Tool> {
+    let all = Has {
+        documents: true,
+        slides: true,
+        sheets: true,
+        parts: true,
+        changes: true,
+        folios: true,
+    };
+    let tools = all.definitions().into_iter().map(|mut tool| {
+        let name = tool["name"].as_str().unwrap_or_default().to_owned();
+        Tool {
+            kind: match name.as_str() {
+                "edit" | "set" | "parts" => "WRITE",
+                _ => "READ",
+            },
+            description: tool["description"].as_str().unwrap_or_default().to_owned(),
+            input_schema: tool["inputSchema"].take(),
+            name,
+        }
+    });
+    tools.collect()
 }
 
 /// The tools that reach these folios.

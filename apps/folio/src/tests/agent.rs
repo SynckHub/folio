@@ -1320,10 +1320,45 @@ fn what_an_agent_adds_and_says_is_found_again(cx: &mut TestAppContext) {
     assert_eq!(kept(), 1);
     click(cx, window, "agent-new");
     update(cx, window, &workspace, |workspace, window, cx| {
-        let file = workspace.chats.kept.as_ref().unwrap()[0].file.clone();
-        workspace.forget_talk(&file, window, cx);
+        let place = workspace.chats.kept.as_ref().unwrap()[0].place.clone();
+        workspace.forget_talk(&place, window, cx);
     });
     assert_eq!(kept(), 0);
+}
+
+/// What the person's Assistant changes in a run waits for the person, as what an assistant of
+/// this computer does.
+#[cfg(unix)]
+#[gpui_kit::test]
+fn what_is_lent_comes_back_as_suggestions(cx: &mut TestAppContext) {
+    let dir = tempfile::tempdir().unwrap();
+    let path = fixture(dir.path(), "Draft.folio", SOURCE.as_bytes());
+    let (window, workspace) = open_workspace(cx, &dir.path().join("data"));
+    open_document(cx, window, &workspace, &path);
+    let copy = tempfile::tempdir().unwrap();
+    let lent = update(cx, window, &workspace, |workspace, window, cx| {
+        let about = workspace.open_topics(cx);
+        workspace.lend(
+            gpui_kit::WeakEntity::new_invalid(),
+            about,
+            copy.path(),
+            window,
+            cx,
+        )
+    });
+    let (mut loan, guide) = lent.unwrap();
+    assert!(guide.contains("Draft"), "{guide}");
+    let edit = serde_json::json!({"folio": "Draft", "old_text": "New York", "new_text": "English"});
+    call_tools(copy.path(), &[("edit", edit)]);
+    let mut context = cx
+        .update_window(window, |_, window, cx| window.to_async(cx))
+        .unwrap();
+    loan.attend(true, &mut context).unwrap();
+    loan.end(&mut context);
+    active(cx, &workspace, |view, cx| {
+        assert_eq!(view.editor.read(cx).bytes(), SOURCE.as_bytes());
+        assert_eq!(view.suggestions.pending().count(), 1);
+    });
 }
 
 /// A conversation reaches the folios that it was given, also those that are not
