@@ -879,43 +879,63 @@ fn reviewed(
     (read(&now), asked)
 }
 
+/// To keep all that they did is as if nobody was asked, and to refuse all of it is as if they did
+/// nothing.
+fn check_review(mine: &[Choice], theirs: &[Choice]) {
+    let base = Deck::parse(SLIDES);
+    let after = |edits: &[Choice]| {
+        let edits = edits.iter();
+        let deck = edits.fold(base.clone(), |deck, choice| edit(&deck, *choice));
+        let mut deck = Deck::parse(&deck.text());
+        deck.keep_ids(&base);
+        deck
+    };
+    let (mine, theirs) = (after(mine), after(theirs));
+    let (files, _) = reviewed(&base, &mine, &theirs, false, Kept::Theirs);
+    let (all, _) = reviewed(&base, &mine, &theirs, true, Kept::Theirs);
+    assert_eq!(all.text(), files.text());
+    let (none, asked) = reviewed(&base, &mine, &theirs, true, Kept::Mine);
+    // Empty lines are not asked about, nor lines in a look, which say nothing.
+    let lines = |deck: &Deck| -> Vec<String> {
+        let text = deck.text();
+        let mut is_look = false;
+        let lines = text.lines().filter(|line| {
+            let is_said = !is_look && !line.trim().is_empty();
+            is_look = line.starts_with("::: look") || is_look && *line != ":::";
+            is_said
+        });
+        // A title and a text can be written in two ways.
+        let lines = lines.map(|line| line.trim_start().trim_start_matches("# "));
+        let lines = lines.filter(|line| !["[title]", "[text]"].contains(line));
+        lines.map(str::to_owned).collect()
+    };
+    assert!(
+        lines(&none) == lines(&mine),
+        "{}\n{}\n{}\n{}",
+        mine.text(),
+        theirs.text(),
+        none.text(),
+        asked.join("\n")
+    );
+}
+
+#[test]
+fn a_review_of_what_stands_after_the_last_slide() {
+    // They wrote a line there, and I deleted the slide.
+    check_review(&[(161, 16520, 0, 0)], &[(38, 0, 14156, 1959)]);
+    // They put an empty line there, and I another slide.
+    check_review(&[(32, 33500, 0, 0)], &[(70, 0, 42998, 8589)]);
+}
+
 proptest! {
     #![proptest_config(ProptestConfig { failure_persistence: None, ..ProptestConfig::with_cases(cases(300)) })]
 
-    /// To keep all that they did is as if nobody was asked, and to refuse all of it is as if they
-    /// did nothing.
     #[test]
     fn a_review_asks_about_all_that_they_did(
         mine in prop::collection::vec(any::<Choice>(), 0..3),
         theirs in prop::collection::vec(any::<Choice>(), 1..3),
     ) {
-        let base = Deck::parse(SLIDES);
-        let after = |edits: &[Choice]| {
-            let mut deck = edits.iter().fold(base.clone(), |deck, choice| edit(&deck, *choice));
-            deck = Deck::parse(&deck.text());
-            deck.keep_ids(&base);
-            deck
-        };
-        let (mine, theirs) = (after(&mine), after(&theirs));
-        let (files, _) = reviewed(&base, &mine, &theirs, false, Kept::Theirs);
-        let (all, _) = reviewed(&base, &mine, &theirs, true, Kept::Theirs);
-        prop_assert_eq!(all.text(), files.text());
-        let (none, asked) = reviewed(&base, &mine, &theirs, true, Kept::Mine);
-        // Empty lines are not asked about, nor lines in a look, which say nothing.
-        let lines = |deck: &Deck| -> Vec<String> {
-            let text = deck.text();
-            let mut is_look = false;
-            let lines = text.lines().filter(|line| {
-                let is_said = !is_look && !line.trim().is_empty();
-                is_look = line.starts_with("::: look") || is_look && *line != ":::";
-                is_said
-            });
-            // A title and a text can be written in two ways.
-            let lines = lines.map(|line| line.trim_start().trim_start_matches("# "));
-            let lines = lines.filter(|line| !["[title]", "[text]"].contains(line));
-            lines.map(str::to_owned).collect()
-        };
-        prop_assert!(lines(&none) == lines(&mine), "{}\n{}\n{}\n{}", mine.text(), theirs.text(), none.text(), asked.join("\n"));
+        check_review(&mine, &theirs);
     }
 }
 

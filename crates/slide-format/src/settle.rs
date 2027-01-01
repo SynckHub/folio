@@ -447,9 +447,17 @@ impl Deck {
         }
         let [base, mine, theirs] = [self, mine, theirs].map(|deck| lines(deck, between));
         for id in both {
-            let (Some(base), Some(mine), Some(theirs)) =
-                (base.get(&id), mine.get(&id), theirs.get(&id))
-            else {
+            let (Some(base), Some(theirs)) = (base.get(&id), theirs.get(&id)) else {
+                continue;
+            };
+            // The text after a part stays when the part goes, and has another end when a part comes
+            // after it. That is not what I did to the text.
+            let is_as_before = between && !own_ones.contains(&id);
+            let Some(mine) = (if is_as_before {
+                Some(base)
+            } else {
+                mine.get(&id)
+            }) else {
                 continue;
             };
             let place = was.get(&id).map_or("Slides", |named| &named.place);
