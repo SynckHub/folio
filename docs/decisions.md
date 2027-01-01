@@ -18,3 +18,9 @@ earlier one says so. Those before 1.0.0 are in the format and the code itself.
   [synckhub/shared](https://github.com/synckhub/shared). Each app has its own version and is released alone.
 - **An app takes one commit of `shared`,** which its `Cargo.toml` names. A change there is finished when Folio and
   SynckHub PDF both use it, the same day, so that the apps stay alike.
+
+## 3 · The installed app is called SynckHub Folio (1 Jan 2027)
+
+- **On a Mac and on Windows the app has its full name,** as all the apps of SynckHub do: in Applications, in the
+  Start menu and among the default apps. It is found beside them, and "Folio" alone says nothing of whose it is.
+- **In the app it is Folio,** and so are its files, its command and where it keeps its data.

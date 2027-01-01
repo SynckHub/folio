@@ -1,7 +1,7 @@
 use std::{env, fs, io, path::PathBuf};
 
 fn main() -> io::Result<()> {
-    windows_resources::embed("Folio", "icon/Folio.ico");
+    windows_resources::embed("SynckHub Folio", "icon/Folio.ico");
     let source = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../templates");
     println!("cargo:rerun-if-changed={}", source.display());
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());

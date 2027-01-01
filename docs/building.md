@@ -8,7 +8,7 @@ Use the Rust toolchain pinned in `rust-toolchain.toml` and select Xcode with
 ```sh
 cargo run --locked -p folio
 script/shared bundle-macos
-open target/bundle/Folio.app
+open "target/bundle/SynckHub Folio.app"
 ```
 
 The script builds one release executable for the Rust host architecture and
@@ -21,8 +21,8 @@ Finder can show a `.folio` directory as one document after the app launches.
 To check the metadata and reveal a template package:
 
 ```text
-$ plutil -lint target/bundle/Folio.app/Contents/Info.plist
-target/bundle/Folio.app/Contents/Info.plist: OK
+$ plutil -lint "target/bundle/SynckHub Folio.app/Contents/Info.plist"
+target/bundle/SynckHub Folio.app/Contents/Info.plist: OK
 $ open -R "$PWD/templates/Services Agreement.folio"
 ```
 
@@ -32,7 +32,7 @@ Folio's archive type conforms to Apple's [ZIP type][zip]. The app also registers
 as an alternate editor for [plain text][plain-text] and [Markdown][markdown].
 
 Finder opens documents through the bundle's file-open handler. To check from a
-terminal, run `open -a "$PWD/target/bundle/Folio.app" "templates/Mutual NDA.folio"`.
+terminal, run `open -a "$PWD/target/bundle/SynckHub Folio.app" "templates/Mutual NDA.folio"`.
 The Folio executable also accepts one or more paths as command-line arguments.
 To regenerate the macOS and Windows icons from the CC0 SVG, run
 `apps/folio/render-icons-macos`.
@@ -67,7 +67,7 @@ something in `vendor` of `shared` is not seen until then.
 Agents and scripts work on documents and sheets with `folio`; `folio guide` says how,
 and `folio mcp` serves the same as tools over the Model Context Protocol. The app's own
 program has that name too, so the command stands beside it: at
-`Folio.app/Contents/Helpers/folio` on a Mac and in `bin\folio.exe` in the folder of the
+`SynckHub Folio.app/Contents/Helpers/folio` on a Mac and in `bin\folio.exe` in the folder of the
 app on Windows. **Settings → Agent → Let other agents use Folio** adds it to the terminal, and
 its tools to Claude Code and Codex. `script/shared install-macos` links it in `~/.local/bin`.
 
