@@ -636,7 +636,18 @@ fn two_people_at_once() {
         line.attributes.set("to", Some(&format!("{bank}.left")));
         slide.add(line);
     }
-    let cases: [(&str, Edit, Edit, &dyn Fn(&str) -> String); 11] = [
+    fn exchange_names(deck: &mut Deck) {
+        let slide = deck.slide_mut(0).unwrap();
+        let ids = ["buyer", "seller"].map(|text| id(slide, text));
+        slide.set(ids[0], "name", Some("seller"));
+        slide.set(ids[1], "name", Some("buyer"));
+    }
+    fn names_exchanged(text: &str) -> String {
+        text.replace("name=buyer", "name=other")
+            .replace("name=seller", "name=buyer")
+            .replace("name=other", "name=seller")
+    }
+    let cases: [(&str, Edit, Edit, &dyn Fn(&str) -> String); 13] = [
         (
             "both drag it",
             |deck| drag(deck, 0, "buyer", 7.25),
@@ -656,6 +667,24 @@ fn two_people_at_once() {
                     "at=7.25,6 box=3x1 shape=rounded fill=red",
                 )
             },
+        ),
+        (
+            "one drags something, and the other gives two things the name of each other",
+            |deck| drag(deck, 0, "bank", 7.25),
+            exchange_names,
+            &|text| names_exchanged(&text.replace("at=8,5", "at=7.25,6")),
+        ),
+        (
+            "one has the arrow go somewhere else, and the other gives the things other names",
+            |deck| {
+                let slide = deck.slide_mut(0).unwrap();
+                let all = slide.root.all().into_iter();
+                let mut lines = all.filter(|thing| thing.kind == Kind::Line);
+                let line = lines.next().unwrap().id;
+                assert!(slide.stretch(line, [None, Some(End::At(9., 7.))]));
+            },
+            exchange_names,
+            &|text| names_exchanged(text).replace("to=seller.left", "to=9,7"),
         ),
         (
             "one drags it, and the other deletes it",
@@ -925,6 +954,12 @@ fn a_review_of_what_stands_after_the_last_slide() {
     check_review(&[(161, 16520, 0, 0)], &[(38, 0, 14156, 1959)]);
     // They put an empty line there, and I another slide.
     check_review(&[(32, 33500, 0, 0)], &[(70, 0, 42998, 8589)]);
+}
+
+/// They put an empty line in the slide where I joined two things, which are each other since then.
+#[test]
+fn a_review_leaves_an_arrow_where_it_goes() {
+    check_review(&[(216, 22473, 39217, 9704)], &[(6, 0, 31783, 2983)]);
 }
 
 proptest! {

@@ -81,7 +81,7 @@ impl Deck {
         let is_empty =
             |set: &Set| set.words.is_empty() && set.less.is_empty() && set.head.is_none();
         other.set.retain(|set| !is_empty(set));
-        other.forget_ends();
+        other.forget_groups();
     }
 
     fn refuse_set(

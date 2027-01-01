@@ -75,7 +75,7 @@ impl Deck {
             work.set(set);
         }
         for hold in &change.holds {
-            work.hold(hold);
+            work.hold(hold, change.says_end(hold));
         }
         for words in &change.words {
             work.write(words);
@@ -609,8 +609,14 @@ impl Work {
         }
     }
 
-    fn hold(&mut self, hold: &Hold) {
-        if self.home.contains_key(&hold.line) {
+    /// Where the line `is_said` to go there it does, whatever the name is now. Otherwise somebody
+    /// else can have said where it goes, and then it has another name.
+    fn hold(&mut self, hold: &Hold, is_said: bool) {
+        let has_name = || {
+            let end = end_of(self.thing(hold.line)?, ENDS[usize::from(hold.to)])?;
+            Some(end.name()? == self.thing(hold.on)?.name()?)
+        };
+        if self.home.contains_key(&hold.line) && (is_said || has_name() == Some(true)) {
             self.holds.insert((hold.line, hold.to), hold.on);
         }
     }

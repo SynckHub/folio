@@ -420,7 +420,7 @@ impl Deck {
             change
                 .set
                 .retain(|set| !set.words.is_empty() || !set.less.is_empty() || set.head.is_some());
-            change.forget_ends();
+            change.forget_groups();
         }
     }
 

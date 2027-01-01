@@ -35,7 +35,8 @@ pub struct DeckChange {
     pub(crate) gone: Vec<Gone>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub(crate) set: Vec<Set>,
-    /// What the ends of lines hold on to, as two things can get one name at the same time.
+    /// What the ends of lines hold on to, as two things can get one name at the same time, and
+    /// another thing can get the name that a line says.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub(crate) holds: Vec<Hold>,
     /// Things that have the group of another one, for the same reason.
@@ -155,23 +156,26 @@ impl DeckChange {
         *self == Self::default()
     }
 
-    /// What is not set any more holds on to what somebody else said, and has their group.
-    pub(crate) fn forget_ends(&mut self) {
-        let mut says: HashMap<Id, Attributes> = HashMap::new();
-        for set in &self.set {
-            says.insert(set.id, Attributes::read(&set.words));
-        }
+    /// What is not set any more has the group that somebody else said.
+    pub(crate) fn forget_groups(&mut self) {
+        let has_group = |set: &&Set| Attributes::read(&set.words).has("group");
+        let said = self.set.iter().filter(has_group).map(|set| set.id);
         let new = self
             .put
             .iter()
             .flat_map(|put| std::iter::once(&put.id).chain(&put.ids));
-        let new: HashSet<Id> = new.copied().collect();
-        let is_said = |id: &Id, name: &str| {
-            new.contains(id) || says.get(id).is_some_and(|words| words.has(name))
-        };
-        self.holds
-            .retain(|hold| is_said(&hold.line, ENDS[usize::from(hold.to)]));
-        self.groups.retain(|(id, _)| is_said(id, "group"));
+        let said: HashSet<Id> = said.chain(new.copied()).collect();
+        self.groups.retain(|(id, _)| said.contains(id));
+    }
+
+    /// Whether it says itself where this end goes. Otherwise only the thing is another one that
+    /// has the name there.
+    pub(crate) fn says_end(&self, hold: &Hold) -> bool {
+        let name = ENDS[usize::from(hold.to)];
+        let mut sets = self.set.iter().filter(|set| set.id == hold.line);
+        let mut new = self.put.iter().filter(|put| put.text.is_some());
+        sets.any(|set| Attributes::read(&set.words).has(name))
+            || new.any(|put| put.id == hold.line || put.ids.contains(&hold.line))
     }
 
     /// Leaves the words that `theirs` changed too to that one. Between people what both typed
@@ -355,6 +359,14 @@ fn merge_lines(own: &[&Lines], now: &[String], lines: &mut Vec<String>) {
     lines.extend_from_slice(&now[end..]);
 }
 
+/// The things that the two ends of a line hold on to.
+fn held(line: &Thing, slide: &Slide) -> [Option<Id>; 2] {
+    let Some(ends) = line.line_ends() else {
+        return [None; 2];
+    };
+    ends.map(|end| Some(slide.named(end.name()?)?.id))
+}
+
 /// What an attribute of a line or a thing says, if a change said it.
 fn said(
     put: &Attributes,
@@ -363,18 +375,13 @@ fn said(
     change: &mut DeckChange,
     groups: &mut Vec<Id>,
 ) {
-    if thing.kind == Kind::Line
-        && let Some(ends) = thing.line_ends()
-    {
-        for (name, end) in ENDS.into_iter().zip(&ends) {
-            let on = end.name().and_then(|name| slide.named(name));
-            if let Some(on) = on.filter(|_| put.has(name)) {
-                change.holds.push(Hold {
-                    line: thing.id,
-                    to: name == "to",
-                    on: on.id,
-                });
-            }
+    for (name, on) in ENDS.into_iter().zip(held(thing, slide)) {
+        if let Some(on) = on.filter(|_| put.has(name)) {
+            change.holds.push(Hold {
+                line: thing.id,
+                to: name == "to",
+                on,
+            });
         }
     }
     if put.get("group").is_some() {
@@ -709,11 +716,25 @@ impl Deck {
                         if !is_new && !had.contains(&thing.id) {
                             said(&thing.attributes, thing, slide, change, &mut groups);
                         }
-                        let Some(now) = things.get(&thing.id) else {
+                        let Some(was) = things.get(&thing.id) else {
                             continue;
                         };
-                        let (words, less) = now.attributes.difference(&thing.attributes);
-                        let head = (now.kind != thing.kind).then(|| thing.kind.head());
+                        let (words, less) = was.attributes.difference(&thing.attributes);
+                        let head = (was.kind != thing.kind).then(|| thing.kind.head());
+                        // Another thing can have the name that a line holds on to.
+                        let on = held(was, now).into_iter().zip(held(thing, slide));
+                        for (name, (was, on)) in ENDS.into_iter().zip(on) {
+                            if let (Some(was), Some(on)) = (was, on)
+                                && was != on
+                                && !Attributes::read(&words).has(name)
+                            {
+                                change.holds.push(Hold {
+                                    line: thing.id,
+                                    to: name == "to",
+                                    on,
+                                });
+                            }
+                        }
                         if !words.is_empty() || !less.is_empty() || head.is_some() {
                             if had.contains(&thing.id) {
                                 let put = Attributes::read(&words);
@@ -727,7 +748,7 @@ impl Deck {
                             });
                         }
                         let words =
-                            Words::between(thing.id, &strs(&now.lines), &strs(&thing.lines));
+                            Words::between(thing.id, &strs(&was.lines), &strs(&thing.lines));
                         change.words.extend(words);
                     }
                     for id in &groups {
@@ -828,7 +849,7 @@ impl Deck {
         }
         back.set
             .retain(|set| !set.words.is_empty() || !set.less.is_empty() || set.head.is_some());
-        back.forget_ends();
+        back.forget_groups();
         back
     }
 
