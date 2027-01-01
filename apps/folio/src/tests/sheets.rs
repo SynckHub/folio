@@ -783,3 +783,75 @@ fn a_sheet_shows_its_printed_pages(cx: &mut TestAppContext) {
     settle(cx);
     assert_eq!(printed(cx), (None, None));
 }
+
+/// Alt by itself, or Option on a Mac, and then each letter.
+fn type_letters(cx: &mut TestAppContext, window: AnyWindowHandle, letters: &str) {
+    let mut of_window = gpui_kit::VisualTestContext::from_window(window, cx);
+    of_window.simulate_modifiers_change(Modifiers::alt());
+    of_window.simulate_modifiers_change(Modifiers::none());
+    cx.simulate_keystrokes(window, letters);
+}
+
+#[gpui_kit::test]
+fn letters_after_alt_work_in_the_ribbon_without_a_look_at_it(cx: &mut TestAppContext) {
+    let directory = tempfile::tempdir().unwrap();
+    let path = deal(directory.path());
+    let (window, workspace) = open_workspace(cx, &directory.path().join("data"));
+    show(cx, window, &workspace, &path, "Price.fsheet");
+    type_price(cx, window, &workspace, "15");
+    cx.simulate_keystrokes(window, "up");
+    let keys_show = |cx: &mut TestAppContext| {
+        cx.update_window(window, |_, window, cx| {
+            shell::ribbon_keys::is_on(window, cx)
+        })
+        .unwrap()
+    };
+    // The black one is the first, and blue is beside it.
+    type_letters(cx, window, "h f c right right enter");
+    assert!(!keys_show(cx));
+    type_letters(cx, window, "h b a");
+    type_letters(cx, window, "h 1");
+    // The arrows go back to the cells, and a letter is text again.
+    cx.simulate_keystrokes(window, "down");
+    cx.simulate_input(window, "h");
+    cx.simulate_keystrokes(window, "enter");
+    // What is no letter of anything does nothing, and Esc goes back a step.
+    type_letters(cx, window, "h q v escape");
+    assert!(keys_show(cx));
+    cx.simulate_keystrokes(window, "escape");
+    assert!(keys_show(cx));
+    cx.simulate_keystrokes(window, "escape");
+    assert!(!keys_show(cx));
+    cx.dispatch_action(window, commands::Save);
+    cx.run_until_parked();
+    let text = sheet_text(&path, "Price");
+    let look = "B1 {color=#0000ff border=thin}";
+    assert!(text.contains(look), "{text}");
+    let cells = "| Price | **15**\n| Twice | h\n";
+    assert!(text.contains(cells), "{text}");
+
+    // Alt that was down for the mouse asks for nothing.
+    let mut of_window = gpui_kit::VisualTestContext::from_window(window, cx);
+    of_window.simulate_modifiers_change(Modifiers::alt());
+    of_window.simulate_click(gpui_kit::point(px(400.), px(400.)), Modifiers::alt());
+    of_window.simulate_modifiers_change(Modifiers::none());
+    assert!(!keys_show(cx));
+
+    // The ribbon of a document in the same window has those of Word, and its folded row comes.
+    update(cx, window, &workspace, |workspace, window, cx| {
+        workspace.change_settings(|settings| settings.ribbon_collapsed = true, window, cx);
+        workspace.open_path(path.clone(), window, cx);
+    });
+    cx.run_until_parked();
+    type_letters(cx, window, "h l 2");
+    cx.dispatch_action(window, commands::Save);
+    cx.run_until_parked();
+    assert_eq!(
+        folio_package::Folio::open(&path)
+            .unwrap()
+            .main_text()
+            .unwrap(),
+        "## Price: {{price}}\n"
+    );
+    cx.read(|cx| assert!(cx.global::<Settings>().ribbon_collapsed));
+}

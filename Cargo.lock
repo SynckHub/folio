@@ -79,7 +79,7 @@ dependencies = [
 [[package]]
 name = "accesskit_macos"
 version = "0.26.3"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "accesskit 0.24.1",
  "accesskit_consumer 0.38.0",
@@ -207,7 +207,7 @@ dependencies = [
 [[package]]
 name = "agent"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "async-channel",
  "futures-lite",
@@ -1741,7 +1741,7 @@ dependencies = [
 [[package]]
 name = "craft-pdf"
 version = "0.1.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "aes",
  "bytemuck",
@@ -2053,7 +2053,7 @@ dependencies = [
 [[package]]
 name = "dictation"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "async-channel",
  "fetch",
@@ -2489,7 +2489,7 @@ checksum = "6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599"
 [[package]]
 name = "fetch"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "block2 0.6.2",
  "objc2 0.6.5",
@@ -3539,7 +3539,7 @@ dependencies = [
 [[package]]
 name = "gpui-fast"
 version = "0.1.24"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 
 [[package]]
 name = "gpui-fast-apple"
@@ -4116,7 +4116,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_windows"
 version = "0.3.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "accesskit 0.24.1",
  "accesskit_windows 0.34.0",
@@ -4405,7 +4405,7 @@ dependencies = [
 [[package]]
 name = "hayro"
 version = "0.7.1"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "bytemuck",
  "hayro-interpret 0.7.0",
@@ -4448,7 +4448,7 @@ checksum = "adbed896e99325bc312778bb9c9c289d795d51c12775c44dd5e4352f679c7e46"
 [[package]]
 name = "hayro-cmap"
 version = "0.1.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "brotli",
  "hayro-postscript 0.1.0",
@@ -4482,7 +4482,7 @@ dependencies = [
 [[package]]
 name = "hayro-interpret"
 version = "0.7.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "bitflags 2.13.2",
  "encoding_rs",
@@ -4528,7 +4528,7 @@ dependencies = [
 [[package]]
 name = "hayro-jbig2"
 version = "0.3.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "fearless_simd 0.4.1",
  "hayro-ccitt 0.3.0",
@@ -4565,7 +4565,7 @@ dependencies = [
 [[package]]
 name = "hayro-postscript"
 version = "0.1.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 
 [[package]]
 name = "hayro-postscript"
@@ -4576,11 +4576,11 @@ checksum = "bc2d80da85f31c3fdc0366431f44cfd645a9da1e242ed1f4a61f213d9765660f"
 [[package]]
 name = "hayro-syntax"
 version = "0.7.2"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "flate2",
  "hayro-ccitt 0.3.0",
- "hayro-jbig2 0.3.0 (git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4)",
+ "hayro-jbig2 0.3.0 (git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e)",
  "hayro-jpeg2000 0.3.5",
  "memchr",
  "rustc-hash 2.1.3",
@@ -5482,7 +5482,7 @@ dependencies = [
 [[package]]
 name = "languages"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "objc2-foundation 0.3.2",
  "windows 0.62.2",
@@ -6933,7 +6933,7 @@ source = "git+https://github.com/storytold/pdfcraft?rev=04ca55ba5130260adc259347
 [[package]]
 name = "pdfcraft-render"
 version = "0.24.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "bytemuck",
  "craft-pdf",
@@ -7433,7 +7433,7 @@ dependencies = [
 [[package]]
 name = "publish"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "chrono",
  "fluent-bundle",
@@ -8694,7 +8694,7 @@ dependencies = [
 [[package]]
 name = "shell"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "agent",
  "async-channel",
@@ -9413,7 +9413,7 @@ dependencies = [
 [[package]]
 name = "tinyasr"
 version = "0.1.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 
 [[package]]
 name = "tinystr"
@@ -10922,7 +10922,7 @@ dependencies = [
 [[package]]
 name = "windows-resources"
 version = "0.0.0"
-source = "git+https://github.com/synckhub/shared?rev=b55597abfb4431f61c43c878b693464256b004c4#b55597abfb4431f61c43c878b693464256b004c4"
+source = "git+https://github.com/synckhub/shared?rev=75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e#75d3acc7bcccbec39342a978bd4dcc3abf4e2a3e"
 dependencies = [
  "embed-resource",
 ]

@@ -17,6 +17,7 @@ use shell::{
     metrics,
     palette::{CommandFamily, Palette},
     ribbon::{RibbonRow, after, dropdown, tick},
+    ribbon_keys::{Does, RibbonKey, item, menu_label, own_item},
     widgets::{CommandIcon, button, color_item, icon},
 };
 
@@ -26,6 +27,7 @@ use crate::{
     commands::Command,
     formats::Style as NumberStyle,
     l10n::{tr, tr_with},
+    ribbon_keys::{self, Key},
     shapes::{shape_icon, shape_name},
     swatches::{COLORS, FILLS, HUES, swatches, toned},
     typed::Habits,
@@ -79,7 +81,7 @@ impl RibbonTab {
         }
     }
 
-    fn groups(self) -> &'static [&'static [Item]] {
+    pub(crate) fn groups(self) -> &'static [&'static [Item]] {
         use Choice::*;
         use Item::{Icon, List, Named};
         match self {
@@ -341,14 +343,23 @@ pub(crate) const LINE_UPS: [&[Command]; 3] = [
 ];
 
 #[derive(Clone, Copy)]
-enum Item {
+pub(crate) enum Item {
     Icon(Command),
     Named(Command),
     List(Choice),
 }
 
+impl Item {
+    pub(crate) fn id(self) -> &'static str {
+        match self {
+            Self::Icon(command) | Self::Named(command) => command.name(),
+            Self::List(choice) => choice.name().0,
+        }
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Choice {
+pub(crate) enum Choice {
     PasteWays,
     Font,
     Size,
@@ -455,7 +466,7 @@ impl Choice {
     }
 
     /// The commands of its list, in groups.
-    fn commands(self) -> &'static [&'static [Command]] {
+    pub(crate) fn commands(self) -> &'static [&'static [Command]] {
         match self {
             Self::PasteWays => Command::PASTES,
             Self::Border => &[
@@ -782,6 +793,62 @@ impl Now {
             things: Rc::new(view.things_now()),
         }
     }
+
+    fn has(&self, list: Choice) -> bool {
+        match list {
+            Choice::OfThing(list) => self.things.has(list),
+            Choice::LineUp => self.things.are_several(),
+            _ => !self.is_plain,
+        }
+    }
+}
+
+/// The letters of a tab, after those of the tab itself. Without a tab they are of the page.
+pub fn keys(
+    view: &Entity<BookView>,
+    tab: Option<RibbonTab>,
+    of_tab: &'static str,
+    cx: &App,
+) -> Vec<RibbonKey> {
+    let now = Now::of(view.read(cx), cx);
+    let keys = ribbon_keys::of(tab).map(|(keys, key)| {
+        let (id, does) = match key {
+            Key::Do(command) => (command.name(), Some(Does::action(command.action()))),
+            Key::List(list) | Key::Part(list) => {
+                (list.name().0, now.has(list).then_some(Does::Menu))
+            }
+        };
+        let keys = format!("{of_tab}{keys}").into();
+        RibbonKey { keys, id, does }
+    });
+    keys.collect()
+}
+
+/// The letters of a tab for a check of the window, and whether they do something at once.
+pub fn all_keys(tab: RibbonTab) -> impl Iterator<Item = (String, bool)> {
+    ribbon_keys::of(Some(tab)).map(|(keys, key)| (keys, matches!(key, Key::Do(_))))
+}
+
+/// The list that these letters of a tab open.
+pub fn key_menu(
+    view: &Entity<BookView>,
+    tab: RibbonTab,
+    keys: &str,
+    menu: PopupMenu,
+    p: Palette,
+    window: &mut Window,
+    cx: &mut Context<PopupMenu>,
+) -> PopupMenu {
+    let mut all = ribbon_keys::of(Some(tab));
+    let list = all.find_map(|(own, key)| match key {
+        Key::List(list) | Key::Part(list) if own == keys => Some(list),
+        _ => None,
+    });
+    let Some(list) = list else {
+        return menu;
+    };
+    let now = Now::of(view.read(cx), cx);
+    items(list, menu, &now, &view.downgrade(), p, window, cx)
 }
 
 /// The row of a tab, for the ribbon of the window.
@@ -805,21 +872,24 @@ pub fn ribbon(view: &Entity<BookView>, tab: RibbonTab, p: Palette, cx: &App) -> 
     RibbonRow {
         id: tab as usize,
         groups: Box::new(controls),
-        control_ids: None,
+        ids: (groups.iter())
+            .map(|group| group.iter().map(|item| item.id()).collect())
+            .collect(),
+        menu: None,
         overflow_menu: Rc::new(move |shown, menu, window, cx| {
             let mut menu = menu.action_context(focus.clone());
             for (index, group) in after(groups, shown).into_iter().enumerate() {
                 if index > 0 {
                     menu = menu.separator();
                 }
-                for item in group {
-                    menu = match *item {
+                for control in group {
+                    menu = match *control {
                         Item::Icon(command) | Item::Named(command) => {
-                            menu.item(command.ribbon_item(p))
+                            menu.item(item(command.name(), command.ribbon_item(p), cx))
                         }
                         Item::List(Choice::OfThing(list)) if !now.things.has(list) => menu,
                         Item::List(choice) => {
-                            let label = choice.label(&now);
+                            let label = menu_label(choice.name().0, choice.label(&now), cx);
                             let (now, view) = (now.clone(), view.clone());
                             menu.submenu(label, window, cx, move |menu, window, cx| {
                                 items(choice, menu, &now, &view, p, window, cx)
@@ -1036,11 +1106,7 @@ fn list(
                 .border(metrics::SEPARATOR)
                 .border_color(p.border)
         })
-        .disabled(match menu {
-            Choice::OfThing(list) => !now.things.has(list),
-            Choice::LineUp => !now.things.are_several(),
-            _ => now.is_plain,
-        })
+        .disabled(!now.has(menu))
         .accessibility_label(label.clone())
         .tooltip(label)
         .child(
@@ -1128,36 +1194,40 @@ fn items(
                 })
         }
         Choice::Color | Choice::Fill => {
-            let (attribute, colors, none) = match menu {
-                Choice::Color => (Attribute::Color, COLORS, "automatic-color"),
-                _ => (Attribute::Fill, FILLS, "no-fill"),
+            let (attribute, colors, none, none_key) = match menu {
+                Choice::Color => (Attribute::Color, COLORS, "automatic-color", "a"),
+                _ => (Attribute::Fill, FILLS, "no-fill", "n"),
             };
             let now = match menu {
                 Choice::Color => now.color,
                 _ => now.fill,
             };
             let choose = view.clone();
-            let menu_view = menu_view
-                .item(look(PopupMenuItem::new(tr(none)), attribute, "none".into()))
-                .item(swatches(colors, now, p, move |color, cx| {
+            let none = look(PopupMenuItem::new(tr(none)), attribute, "none".into());
+            let menu_view = menu_view.item(own_item(none_key, none, cx)).item(swatches(
+                colors,
+                now,
+                p,
+                move |color, cx| {
                     let _ = choose.update(cx, |view, cx| view.set_look(attribute, color, cx));
-                }));
+                },
+            ));
             let (ask, take) = (view.clone(), view.clone());
+            let screen = shell::screen_color::item(move |color, _, cx| {
+                let _ = take.update(cx, |view, cx| view.set_look(attribute, color, cx));
+            });
+            let other = PopupMenuItem::new(tr("other-color")).on_click(move |_, window, cx| {
+                let _ = ask.update(cx, |view, cx| {
+                    view.ask_color(attribute, window, cx);
+                });
+            });
             menu_view
                 .separator()
-                .item(shell::screen_color::item(move |color, _, cx| {
-                    let _ = take.update(cx, |view, cx| view.set_look(attribute, color, cx));
-                }))
-                .item(
-                    PopupMenuItem::new(tr("other-color")).on_click(move |_, window, cx| {
-                        let _ = ask.update(cx, |view, cx| {
-                            view.ask_color(attribute, window, cx);
-                        });
-                    }),
-                )
+                .item(own_item("e", screen, cx))
+                .item(own_item("m", other, cx))
         }
         Choice::Border => {
-            let mut menu_view = command_items(menu, menu_view, now, p).separator();
+            let mut menu_view = command_items(menu, menu_view, now, p, cx).separator();
             let (pen, of_style, of_color) = (now.pen.clone(), view.clone(), view.clone());
             menu_view = menu_view.submenu(tr("line-pattern"), window, cx, move |menu, _, _| {
                 LINES.into_iter().fold(menu, |menu, (style, label)| {
@@ -1185,16 +1255,21 @@ fn items(
         }
         Choice::Looks => menu.commands()[0].iter().fold(menu_view, |menu, command| {
             let view = view.clone();
-            let item = ready_item(*command, p, cx);
-            menu.item(item.on_click(move |_, window, cx| {
+            let ready = item(command.name(), ready_item(*command, p, cx), cx);
+            menu.item(ready.on_click(move |_, window, cx| {
                 let _ = view.update(cx, |view, cx| view.run(*command, window, cx));
             }))
         }),
         Choice::TableLook => table_looks(menu_view, now, view, p, window, cx),
         Choice::OfThing(list) => thing_items(list, menu_view, &now.things, view, window, cx),
         Choice::Total => TOTALS.into_iter().fold(menu_view, |menu, (value, label)| {
-            let item = PopupMenuItem::new(tr(label)).checked(now.total == value);
-            menu.item(look(item, Attribute::Total, value.into()))
+            let total = PopupMenuItem::new(tr(label)).checked(now.total == value);
+            let total = look(total, Attribute::Total, value.into());
+            let key = match value {
+                "min" => "i",
+                _ => &value[..1],
+            };
+            menu.item(own_item(key, total, cx))
         }),
         Choice::Shapes => {
             let menu_view = menu_view.scrollable(true).max_h(px(420.));
@@ -1205,7 +1280,9 @@ fn items(
             ];
             let menu_view = commands
                 .iter()
-                .fold(menu_view, |menu, command| menu.item(command.ribbon_item(p)))
+                .fold(menu_view, |menu, command| {
+                    menu.item(item(command.name(), command.ribbon_item(p), cx))
+                })
                 .separator();
             slide_format::Shape::ALL
                 .into_iter()
@@ -1233,11 +1310,12 @@ fn items(
                 for command in *group {
                     let Some(format) = command.number_format(now.habits) else {
                         let view = view.clone();
-                        let item = PopupMenuItem::new(match command {
+                        let named = PopupMenuItem::new(match command {
                             Command::FormatCells => tr("more-formats"),
                             _ => command.label(),
                         });
-                        menu_view = menu_view.item(item.on_click(move |_, window, cx| {
+                        let named = item(command.name(), named, cx);
+                        menu_view = menu_view.item(named.on_click(move |_, window, cx| {
                             let _ = view.update(cx, |view, cx| view.run(*command, window, cx));
                         }));
                         continue;
@@ -1254,12 +1332,11 @@ fn items(
                     .text;
                     let sample = sample.trim().to_owned();
                     let view = view.clone();
-                    menu_view =
-                        menu_view.item(item_with(command.label(), sample.into(), p, cx).on_click(
-                            move |_, window, cx| {
-                                let _ = view.update(cx, |view, cx| view.run(*command, window, cx));
-                            },
-                        ));
+                    let shown = item_with(command.label(), sample.into(), p, cx);
+                    let shown = item(command.name(), shown, cx);
+                    menu_view = menu_view.item(shown.on_click(move |_, window, cx| {
+                        let _ = view.update(cx, |view, cx| view.run(*command, window, cx));
+                    }));
                 }
             }
             menu_view
@@ -1277,11 +1354,17 @@ fn items(
                 ))
             })
         }
-        _ => command_items(menu, menu_view, now, p),
+        _ => command_items(menu, menu_view, now, p, cx),
     }
 }
 
-fn command_items(menu: Choice, mut menu_view: PopupMenu, now: &Now, p: Palette) -> PopupMenu {
+fn command_items(
+    menu: Choice,
+    mut menu_view: PopupMenu,
+    now: &Now,
+    p: Palette,
+    cx: &App,
+) -> PopupMenu {
     for (index, group) in menu.commands().iter().enumerate() {
         if index > 0 {
             menu_view = menu_view.separator();
@@ -1289,7 +1372,8 @@ fn command_items(menu: Choice, mut menu_view: PopupMenu, now: &Now, p: Palette) 
         for command in *group {
             let says_state = matches!(menu, Choice::Freeze | Choice::Paper);
             let is_on = says_state && now.on.contains(command);
-            menu_view = menu_view.item(command.ribbon_item(p).checked(is_on));
+            let shown = command.ribbon_item(p).checked(is_on);
+            menu_view = menu_view.item(item(command.name(), shown, cx));
         }
     }
     menu_view

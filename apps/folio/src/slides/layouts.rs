@@ -7,7 +7,7 @@ use gpui_kit::{
     prelude::*,
     *,
 };
-use shell::{l10n::key, widgets::menu_grid};
+use shell::{l10n::key, ribbon_keys, widgets::menu_grid};
 use slide_format::{Deck, Kind, Slide, Thing};
 
 use super::write::Caret;
@@ -158,7 +158,12 @@ pub(crate) fn layout_menu(
         let [r, g, b] = accent;
         rgb(u32::from_be_bytes([0, r, g, b])).into()
     };
+    let choose: Rc<dyn Fn(Layout, &mut Window, &mut App)> = Rc::new(choose);
+    let of_keys = choose.clone();
+    let take: Rc<dyn Fn(usize, &mut Window, &mut App)> =
+        Rc::new(move |at, window, cx| of_keys(Layout::ALL[at], window, cx));
     let layouts = PopupMenuItem::element(move |_, cx| {
+        let marked = ribbon_keys::grid(ACROSS, Layout::ALL.len(), take.clone(), cx);
         let rows = Layout::ALL.chunks(ACROSS).enumerate();
         let rows = rows.map(|(row, layouts)| {
             let layouts = layouts.iter().enumerate();
@@ -178,6 +183,7 @@ pub(crate) fn layout_menu(
                         .w(px(PICTURE.0) + metrics::S6 * 2.)
                         .rounded(metrics::RADIUS)
                         .hover(|layout| layout.bg(p.hover))
+                        .when(marked == Some(index), |layout| layout.bg(p.selection))
                         .flex()
                         .flex_col()
                         .items_center()

@@ -24,3 +24,9 @@ earlier one says so. Those before 1.0.0 are in the format and the code itself.
 - **On a Mac and on Windows the app has its full name,** as all the apps of SynckHub do: in Applications, in the
   Start menu and among the default apps. It is found beside them, and "Folio" alone says nothing of whose it is.
 - **In the app it is Folio,** and so are its files, its command and where it keeps its data.
+
+## 4 · The letters after Alt are those of the program one comes from (1 Jan 2027)
+
+- **Sheets have the letters of Excel, documents those of Word and presentations those of PowerPoint,** also where
+  the same letters do different things: Alt H L is the styles in a document and the layout in a presentation.
+- **What has them and how is in `shared`** (its decision 3).

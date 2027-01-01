@@ -27,6 +27,7 @@ mod paint;
 mod panels;
 mod review;
 mod ribbon;
+mod ribbon_keys;
 mod shape;
 mod shapes;
 mod sheets;
@@ -51,7 +52,7 @@ pub use files::{
 };
 pub use look::Look;
 pub use panels::{Panel, panel};
-pub use ribbon::{RibbonTab, ribbon};
+pub use ribbon::{RibbonTab, all_keys, key_menu, keys, ribbon};
 pub use shapes::{shape_icon, shape_name};
 pub use sheets::new_grid;
 pub use status::status;

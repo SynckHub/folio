@@ -31,8 +31,13 @@ use shell::ribbon::{
     ControlGroups, Ends, RibbonFrame, RibbonRow, RibbonTab, after, dropdown, header, page_controls,
     ribbon_end, tick,
 };
+use shell::ribbon_keys::{self, Does, RibbonKey};
 
 use shell::widgets::picture_item;
+
+mod keys;
+
+use keys::Front;
 
 use crate::{
     chrome::{
@@ -1813,7 +1818,7 @@ impl RibbonState {
         }))
     }
 
-    fn command_item(&self, command: Command, checked: bool, p: Palette) -> PopupMenuItem {
+    fn command_item(&self, command: Command, checked: bool, p: Palette, cx: &App) -> PopupMenuItem {
         if command == Justify && self.slides.is_none() {
             let focus = self.focus.clone();
             return PopupMenuItem::element(move |window, cx| {
@@ -1848,7 +1853,7 @@ impl RibbonState {
             .disabled(true);
         }
         let disabled = self.disabled(command);
-        match command.icon(p) {
+        let item = match command.icon(p) {
             Some(icon) => {
                 let item = icon.in_ribbon(p).disabled(disabled);
                 item.item(short_label(command)).action(command.action())
@@ -1856,8 +1861,8 @@ impl RibbonState {
             None => command
                 .popup_item(short_label(command), p)
                 .disabled(disabled),
-        }
-        .checked(checked)
+        };
+        ribbon_keys::item(command.name(), item.checked(checked), cx)
     }
 
     /// A size of text, to choose or to write.
@@ -2061,11 +2066,17 @@ impl RibbonState {
         kinds.iter().fold(menu, |menu, &kind| {
             let state = self.clone();
             menu.submenu(
-                self.with_current(kind),
+                ribbon_keys::menu_label(kind.key(), self.with_current(kind), cx),
                 window,
                 cx,
                 move |menu, window, cx| state.menu(kind, menu, p, window, cx),
             )
+        })
+    }
+
+    fn commands(&self, menu: PopupMenu, choices: &[Command], p: Palette, cx: &App) -> PopupMenu {
+        choices.iter().fold(menu, |menu, &command| {
+            menu.item(self.command_item(command, self.selected(command), p, cx))
         })
     }
 
@@ -2077,25 +2088,24 @@ impl RibbonState {
         window: &mut Window,
         cx: &mut Context<PopupMenu>,
     ) -> PopupMenu {
-        let commands = |menu, choices: &[Command]| {
-            choices.iter().fold(menu, |menu: PopupMenu, &command| {
-                menu.item(self.command_item(command, self.selected(command), p))
-            })
-        };
         match kind {
             Menu::Styles => [Normal, Heading1, Heading2, Heading3, Quote]
                 .into_iter()
                 .fold(menu, |menu, command| {
-                    menu.item(
-                        PopupMenuItem::new(command.label())
-                            .action(command.action())
-                            .checked(self.style_label() == command.label())
-                            .disabled(self.disabled(command)),
-                    )
+                    let item = PopupMenuItem::new(command.label())
+                        .action(command.action())
+                        .checked(self.style_label() == command.label())
+                        .disabled(self.disabled(command));
+                    menu.item(ribbon_keys::item(command.name(), item, cx))
                 }),
-            Menu::Case => commands(menu, &[SentenceCase, LowerCase, UpperCase, WordsCase]),
-            Menu::Numbering => commands(
-                commands(
+            Menu::Case => self.commands(
+                menu,
+                &[SentenceCase, LowerCase, UpperCase, WordsCase],
+                p,
+                cx,
+            ),
+            Menu::Numbering => self.commands(
+                self.commands(
                     menu.check_side(Side::Right),
                     &[
                         NumberedList,
@@ -2106,9 +2116,13 @@ impl RibbonState {
                         MakeNumbersAutomatic,
                         CheckNumbering,
                     ],
+                    p,
+                    cx,
                 )
                 .separator(),
                 &[MoveClauseUp, MoveClauseDown, PromoteClause, DemoteClause],
+                p,
+                cx,
             ),
             Menu::Alignment | Menu::PictureAlign => {
                 let menu =
@@ -2119,16 +2133,17 @@ impl RibbonState {
                                 command,
                                 self.alignment(kind) == Some(command),
                                 p,
+                                cx,
                             ))
                         });
                 if kind == Menu::Alignment {
                     let is_chosen = self.alignment(kind) == Some(Justify);
-                    menu.item(self.command_item(Justify, is_chosen, p))
+                    menu.item(self.command_item(Justify, is_chosen, p, cx))
                 } else {
                     menu
                 }
             }
-            Menu::TableInsert => commands(
+            Menu::TableInsert => self.commands(
                 menu,
                 &[
                     TableInsertRowAbove,
@@ -2136,12 +2151,23 @@ impl RibbonState {
                     TableInsertColumnLeft,
                     TableInsertColumnRight,
                 ],
+                p,
+                cx,
             ),
-            Menu::TableDelete => commands(menu, &[TableDeleteRow, TableDeleteColumn, TableDelete]),
-            Menu::TableMerge => commands(menu, &[TableMergeRight, TableMergeDown, TableSplit]),
-            Menu::TableAlignment => commands(
+            Menu::TableDelete => self.commands(
+                menu,
+                &[TableDeleteRow, TableDeleteColumn, TableDelete],
+                p,
+                cx,
+            ),
+            Menu::TableMerge => {
+                self.commands(menu, &[TableMergeRight, TableMergeDown, TableSplit], p, cx)
+            }
+            Menu::TableAlignment => self.commands(
                 menu.check_side(Side::Right),
                 &[TableAlignLeft, TableAlignCenter, TableAlignRight],
+                p,
+                cx,
             ),
             Menu::Color => {
                 let current = self.look.color;
@@ -2260,7 +2286,7 @@ impl RibbonState {
                 let menu = Command::TEXT_WIDTHS
                     .iter()
                     .fold(menu, |menu, &(command, width)| {
-                        menu.item(self.command_item(command, current == width, p))
+                        menu.item(self.command_item(command, current == width, p, cx))
                     });
                 let menu = match current {
                     Measured::Own(_) => {
@@ -2310,18 +2336,25 @@ impl RibbonState {
                     Menu::Watermark,
                 ];
                 let menu = self.submenus(menu, &kinds, p, window, cx).separator();
-                let menu = commands(menu, &[EditHeader, EditFooter]);
-                commands(menu.separator(), &[PageSettings])
+                let menu = self.commands(menu, &[EditHeader, EditFooter], p, cx);
+                self.commands(menu.separator(), &[PageSettings], p, cx)
             }
-            Menu::Pages => commands(
-                commands(menu, &[InsertPageBreak]).separator(),
+            Menu::Pages => self.commands(
+                self.commands(menu, &[InsertPageBreak], p, cx).separator(),
                 &[InsertCoverPage, InsertContentsPage, InsertContents],
+                p,
+                cx,
             ),
             Menu::HeaderFooter => {
-                let menu = commands(menu, &[EditHeader, EditFooter]);
+                let menu = self.commands(menu, &[EditHeader, EditFooter], p, cx);
                 let menu = self.submenus(menu, &[Menu::PageNumbers], p, window, cx);
-                let menu = commands(menu.separator(), &[DesignHeader, DesignFooter]);
-                commands(menu.separator(), &[DesignLetterhead, DesignFirstFooter])
+                let menu = self.commands(menu.separator(), &[DesignHeader, DesignFooter], p, cx);
+                self.commands(
+                    menu.separator(),
+                    &[DesignLetterhead, DesignFirstFooter],
+                    p,
+                    cx,
+                )
             }
             Menu::LineNumbers => {
                 let menu = self.property_menu(kind, menu, p, cx);
@@ -2337,30 +2370,36 @@ impl RibbonState {
                 &[false, true],
                 self.own_pages.landscape,
                 orientation_label,
+                &["p", "l"],
                 |doc, landscape| {
                     let pages = doc.pages();
                     doc.set_pages(OwnPages { landscape, ..pages });
                 },
+                cx,
             ),
             Menu::Columns => self.pages_menu(
                 menu,
                 &Columns::ALL,
                 self.own_pages.columns,
                 columns_label,
+                &["o", "t", "h"],
                 |doc, columns| {
                     let pages = doc.pages();
                     doc.set_pages(OwnPages { columns, ..pages });
                 },
+                cx,
             ),
             Menu::Notes => self.pages_menu(
                 menu,
                 &[NotePlace::Page, NotePlace::End],
                 self.own_pages.notes,
                 notes_label,
+                &["p", "e"],
                 |doc, notes| {
                     let pages = doc.pages();
                     doc.set_pages(OwnPages { notes, ..pages });
                 },
+                cx,
             ),
             Menu::Cover => {
                 let choices = [
@@ -2369,9 +2408,16 @@ impl RibbonState {
                     Some(Cover::Middle),
                     Some(Cover::Bottom),
                 ];
-                self.pages_menu(menu, &choices, self.cover, cover_label, |doc, value| {
-                    doc.set_cover(value)
-                })
+                let keys = ["n", "t", "m", "b"];
+                self.pages_menu(
+                    menu,
+                    &choices,
+                    self.cover,
+                    cover_label,
+                    &keys,
+                    |doc, value| doc.set_cover(value),
+                    cx,
+                )
             }
             Menu::Margins => {
                 let menu = self.property_menu(kind, menu, p, cx).separator();
@@ -2455,10 +2501,10 @@ impl RibbonState {
                     })
             }
             Menu::Compare => compare_commands().fold(menu, |menu, command| {
-                menu.item(self.command_item(command, false, p))
+                menu.item(self.command_item(command, false, p, cx))
             }),
-            Menu::Accept => commands(menu, &[AcceptChange, AcceptAllChanges]),
-            Menu::Reject => commands(menu, &[RejectChange, RejectAllChanges]),
+            Menu::Accept => self.commands(menu, &[AcceptChange, AcceptAllChanges], p, cx),
+            Menu::Reject => self.commands(menu, &[RejectChange, RejectAllChanges], p, cx),
             Menu::Show => [
                 ToggleMarkup,
                 ToggleLineNumbers,
@@ -2467,15 +2513,19 @@ impl RibbonState {
             ]
             .into_iter()
             .fold(menu, |menu, command| {
-                menu.item(
-                    PopupMenuItem::new(short_label(command))
-                        .action(command.action())
-                        .checked(self.selected(command))
-                        .disabled(self.disabled(command)),
-                )
+                let item = PopupMenuItem::new(short_label(command))
+                    .action(command.action())
+                    .checked(self.selected(command))
+                    .disabled(self.disabled(command));
+                menu.item(ribbon_keys::item(command.name(), item, cx))
             }),
-            Menu::Fold => commands(menu, &[Command::Fold, Unfold, FoldAllHeadings, UnfoldAll]),
-            Menu::New => commands(
+            Menu::Fold => self.commands(
+                menu,
+                &[Command::Fold, Unfold, FoldAllHeadings, UnfoldAll],
+                p,
+                cx,
+            ),
+            Menu::New => self.commands(
                 menu,
                 &[
                     NewFolio,
@@ -2484,19 +2534,22 @@ impl RibbonState {
                     NewSheet,
                     NewPresentation,
                 ],
+                p,
+                cx,
             ),
             Menu::Open => {
-                let menu = commands(menu, &[OpenFile, OpenFolder]);
+                let menu = self.commands(menu, &[OpenFile, OpenFolder], p, cx);
                 let menu = if crate::synckhub::is_installed(cx) {
                     let item = picture_item(COLOR_SYNCKHUB, OpenFromSynckHub.label());
-                    menu.item(item.action(OpenFromSynckHub.action()))
+                    let item = item.action(OpenFromSynckHub.action());
+                    menu.item(ribbon_keys::item(OpenFromSynckHub.name(), item, cx))
                 } else {
                     menu
                 };
-                commands(menu, &[OpenShared])
+                self.commands(menu, &[OpenShared], p, cx)
             }
-            Menu::Export if self.sheet => commands(menu, &[ExportPdf, ExportCsv]),
-            Menu::Export if self.is_slides => commands(menu, &[ExportPdf]),
+            Menu::Export if self.sheet => self.commands(menu, &[ExportPdf, ExportCsv], p, cx),
+            Menu::Export if self.is_slides => self.commands(menu, &[ExportPdf], p, cx),
             Menu::Thing(thing) => self.thing_menu(thing, menu, p, cx),
             Menu::Shapes => {
                 let (lines, shapes) = (slides::Drawn::LINES, slides::Drawn::shapes());
@@ -2539,19 +2592,25 @@ impl RibbonState {
                 None => menu,
             },
             Menu::CellLines => match &self.document {
-                Some(view) => tables::lines_menu(menu, view, |glyph, label| {
-                    let icon = CommandIcon::new(glyph, CommandFamily::Neutral, p);
-                    icon.in_ribbon(p).item(label)
-                }),
+                Some(view) => {
+                    let row = |glyph, label| {
+                        let icon = CommandIcon::new(glyph, CommandFamily::Neutral, p);
+                        icon.in_ribbon(p).item(label)
+                    };
+                    tables::lines_menu(menu, view, row, cx)
+                }
                 None => menu,
             },
             Menu::ColumnWidth => match &self.document {
                 Some(view) => tables::width_menu(menu, view, cx),
                 None => menu,
             },
-            Menu::TableSelect => {
-                commands(menu, &[TableSelectRow, TableSelectColumn, TableSelectAll])
-            }
+            Menu::TableSelect => self.commands(
+                menu,
+                &[TableSelectRow, TableSelectColumn, TableSelectAll],
+                p,
+                cx,
+            ),
             Menu::NewSlide | Menu::Layout => {
                 let document = self.document.clone();
                 let accent = self.slides.as_ref().map_or([0; 3], |slides| slides.accent);
@@ -2584,20 +2643,24 @@ impl RibbonState {
                 })
             }
             Menu::Arrange => {
-                let menu = commands(menu, &[BringToFront, BringForward]);
-                let menu = commands(menu, &[SendBackward, SendToBack]).separator();
+                let menu = self.commands(menu, &[BringToFront, BringForward], p, cx);
+                let menu = self
+                    .commands(menu, &[SendBackward, SendToBack], p, cx)
+                    .separator();
                 let menu = self.submenus(menu, &[Menu::LineUp], p, window, cx);
-                let menu = commands(menu, &[RotateRight, RotateLeft]);
-                let menu = commands(menu, &[FlipAcross, FlipDown]).separator();
-                let menu = commands(menu, &[GroupThings, UngroupThings]);
-                commands(menu.separator(), &[BackToLayout])
+                let menu = self.commands(menu, &[RotateRight, RotateLeft], p, cx);
+                let menu = self
+                    .commands(menu, &[FlipAcross, FlipDown], p, cx)
+                    .separator();
+                let menu = self.commands(menu, &[GroupThings, UngroupThings], p, cx);
+                self.commands(menu.separator(), &[BackToLayout], p, cx)
             }
             Menu::LineUp => {
-                let menu = commands(menu, &LINE_UPS[..3]).separator();
-                let menu = commands(menu, &LINE_UPS[3..6]).separator();
-                let menu = commands(menu, &LINE_UPS[6..]).separator();
+                let menu = self.commands(menu, &LINE_UPS[..3], p, cx).separator();
+                let menu = self.commands(menu, &LINE_UPS[3..6], p, cx).separator();
+                let menu = self.commands(menu, &LINE_UPS[6..], p, cx).separator();
                 let to_slide = self.slides.as_ref().is_some_and(|slides| slides.to_slide);
-                menu.item(self.command_item(AlignToSlide, to_slide, p))
+                menu.item(self.command_item(AlignToSlide, to_slide, p, cx))
             }
             Menu::Design => {
                 let kinds = [
@@ -2636,9 +2699,12 @@ impl RibbonState {
                         menu.item(set("slides-remove-logo", "logo", None))
                     })
             }
-            Menu::Export => commands(
-                commands(menu, &[ExportPdf, ExportWordChanges]).separator(),
+            Menu::Export => self.commands(
+                self.commands(menu, &[ExportPdf, ExportWordChanges], p, cx)
+                    .separator(),
                 &[ReadyToSend, MailMerge],
+                p,
+                cx,
             ),
         }
     }
@@ -2823,7 +2889,9 @@ impl RibbonState {
         choices: &[T],
         current: T,
         label: fn(T) -> SharedString,
+        keys: &[&str],
         set: fn(&mut FolioDocument, T),
+        cx: &App,
     ) -> PopupMenu {
         let menu = match &self.one_of_several {
             Some(name) => {
@@ -2833,11 +2901,13 @@ impl RibbonState {
             }
             None => menu,
         };
-        choices.iter().fold(menu, |menu, &choice| {
-            let workspace = self.workspace.clone();
-            let document = self.document.clone();
-            menu.item(
-                PopupMenuItem::new(label(choice))
+        choices
+            .iter()
+            .zip(keys)
+            .fold(menu, |menu, (&choice, keys)| {
+                let workspace = self.workspace.clone();
+                let document = self.document.clone();
+                let item = PopupMenuItem::new(label(choice))
                     .checked(current == choice)
                     .on_click(move |_, window, cx| {
                         let Some(document) = document.as_ref().and_then(WeakEntity::upgrade) else {
@@ -2851,9 +2921,9 @@ impl RibbonState {
                             let change = |doc: &mut FolioDocument| set(doc, choice);
                             workspace.set_document_pages(&root, &file, change, window, cx);
                         });
-                    }),
-            )
-        })
+                    });
+                menu.item(ribbon_keys::own_item(keys, item, cx))
+            })
     }
 
     fn property_menu(&self, kind: Menu, menu: PopupMenu, p: Palette, cx: &App) -> PopupMenu {
@@ -2913,14 +2983,12 @@ impl RibbonState {
                 group
                     .iter()
                     .fold(menu.separator(), |menu, control| match *control {
-                        Run(command) => {
-                            menu.item(self.command_item(command, self.selected(command), p).when(
-                                command.glyph().is_none(),
-                                |item| {
+                        Run(command) => menu.item(
+                            self.command_item(command, self.selected(command), p, cx)
+                                .when(command.glyph().is_none(), |item| {
                                     item.icon(menu_icon_slot(gpui_kit::component::Icon::empty()))
-                                },
-                            ))
-                        }
+                                }),
+                        ),
                         Dropdown(kind) => {
                             let state = self.clone();
                             let icon =
@@ -2931,7 +2999,7 @@ impl RibbonState {
                                     });
                             menu.submenu_with_icon(
                                 Some(icon),
-                                self.with_current(kind),
+                                ribbon_keys::menu_label(kind.key(), self.with_current(kind), cx),
                                 window,
                                 cx,
                                 move |menu, window, cx| state.menu(kind, menu, p, window, cx),
@@ -2984,6 +3052,24 @@ fn field_search(search: &Entity<InputState>, p: Palette, cx: &App) -> AnyElement
                 .cleanable(true),
         )
         .into_any_element()
+}
+
+/// The tab that a sheet itself fills.
+fn of_sheet(tab: Ribbon) -> Option<sheet_view::RibbonTab> {
+    match tab {
+        Ribbon::Home => Some(sheet_view::RibbonTab::Home),
+        Ribbon::Insert => Some(sheet_view::RibbonTab::Insert),
+        Ribbon::Format => Some(sheet_view::RibbonTab::Format),
+        Ribbon::Formulas => Some(sheet_view::RibbonTab::Formulas),
+        Ribbon::Data => Some(sheet_view::RibbonTab::Data),
+        Ribbon::Review => Some(sheet_view::RibbonTab::Review),
+        Ribbon::View => Some(sheet_view::RibbonTab::View),
+        Ribbon::Table => Some(sheet_view::RibbonTab::Table),
+        Ribbon::Report => Some(sheet_view::RibbonTab::Report),
+        Ribbon::Chart => Some(sheet_view::RibbonTab::Chart),
+        Ribbon::Shape => Some(sheet_view::RibbonTab::Shape),
+        _ => None,
+    }
 }
 
 impl Workspace {
@@ -3065,7 +3151,7 @@ impl Workspace {
         } else {
             self.open_ribbon(tab, cx);
         }
-        if cx.global::<Settings>().ribbon_collapsed {
+        if cx.global::<Settings>().ribbon_collapsed && !ribbon_keys::is_on(window, cx) {
             self.change_settings(|settings| settings.ribbon_collapsed = false, window, cx);
         }
     }
@@ -3199,7 +3285,125 @@ impl Workspace {
         }
     }
 
-    pub(crate) fn ribbon(&self, p: Palette, cx: &Context<Self>) -> AnyElement {
+    /// The letters that Alt shows in the ribbon now.
+    pub(crate) fn ribbon_keys(&self, cx: &Context<Self>) -> Vec<RibbonKey> {
+        let mut all = Vec::new();
+        if self.tabs.active_tab().is_none() && self.ribbon != Ribbon::File {
+            return all;
+        }
+        for (tab, command) in self.ribbon_tabs(cx) {
+            let action: Rc<dyn Action> = command.action().into();
+            all.push(RibbonKey {
+                keys: keys::of_tab(tab).into(),
+                id: action.name(),
+                does: Some(Does::Tab(Some(action))),
+            });
+            if let Some((own, view)) = of_sheet(tab).zip(self.active_view()) {
+                all.extend(sheet_view::keys(view, Some(own), keys::of_tab(tab), cx));
+            }
+            self.add_keys(Some(tab), &mut all, cx);
+        }
+        if self.tabs.showing_auxiliary() || self.tabs.showing_unavailable() {
+            return all;
+        }
+        let pages = keys::of_tab(Ribbon::Output);
+        all.push(RibbonKey {
+            keys: pages.into(),
+            id: "output",
+            does: Some(Does::Tab(None)),
+        });
+        if let Some(view) = self.active_view() {
+            all.extend(sheet_view::keys(view, None, pages, cx));
+        }
+        self.add_keys(Some(Ribbon::Output), &mut all, cx);
+        self.add_keys(None, &mut all, cx);
+        all
+    }
+
+    fn front(&self, cx: &App) -> Front {
+        let is_slides = |id| self.slides_state(id, cx).is_some();
+        match self.tabs.active_tab() {
+            Some(TabId::Sheet(..)) => Front::Sheet,
+            Some(TabId::Document(id)) if is_slides(id) => Front::Slides,
+            _ => Front::Document,
+        }
+    }
+
+    /// The letters of a tab, or those of no tab.
+    fn keys_of(&self, tab: Option<Ribbon>, cx: &App) -> Vec<(String, Control)> {
+        let front = self.front(cx);
+        let Some(tab) = tab else {
+            return keys::of_none(front);
+        };
+        let mut all = keys::of(front, tab);
+        if (front, tab) == (Front::Document, Ribbon::Home) {
+            // The user can put in Home what has its letters in another tab.
+            let home = cx.global::<Settings>().home_controls.0.iter();
+            let own: Vec<_> = home
+                .filter(|control| all.iter().all(|(_, usual)| usual != *control))
+                .enumerate()
+                .filter_map(|(index, &control)| Some((keys::of_own(index)?, control)))
+                .collect();
+            all.extend(own);
+        }
+        all
+    }
+
+    fn add_keys(&self, tab: Option<Ribbon>, all: &mut Vec<RibbonKey>, cx: &Context<Self>) {
+        let state = RibbonState::new(self, tab.unwrap_or(Ribbon::Format), cx);
+        let keys = self.keys_of(tab, cx);
+        all.extend(keys.into_iter().map(|(keys, control)| {
+            let does = match control {
+                Run(command) => Some(Does::action(command.action())),
+                Dropdown(menu) => (!menu.disabled(&state)).then_some(Does::Menu),
+                Control::FieldSearch => state.field_search.clone().map(|search| {
+                    Does::Run(Rc::new(move |window, cx| {
+                        search.focus_handle(cx).focus(window, cx);
+                    }))
+                }),
+            };
+            let (keys, id) = (keys.into(), control.id());
+            RibbonKey { keys, id, does }
+        }));
+    }
+
+    /// What the letters open in the ribbon.
+    fn key_menus(&self, p: Palette, cx: &Context<Self>) -> ribbon_keys::MenuOf {
+        let workspace = cx.weak_entity();
+        Rc::new(move |typed, menu, window, cx| {
+            let Some(this) = workspace.upgrade() else {
+                return menu;
+            };
+            let is_in = |tab: &Ribbon| typed.starts_with(keys::of_tab(*tab));
+            let tabs = this
+                .read(cx)
+                .ribbon_tabs(cx)
+                .into_iter()
+                .map(|(tab, _)| tab);
+            let tab = tabs.chain([Ribbon::Output]).find(is_in);
+            let view = this.read(cx).active_view().cloned();
+            if let Some((tab, view)) = tab.zip(view)
+                && let Some(of_sheet) = of_sheet(tab)
+            {
+                let own = &typed[keys::of_tab(tab).len()..];
+                if sheet_view::all_keys(of_sheet).any(|(keys, _)| keys == own) {
+                    return sheet_view::key_menu(&view, of_sheet, own, menu, p, window, cx);
+                }
+            }
+            let found = this.update(cx, |this, cx| {
+                let keys = this.keys_of(tab, cx);
+                let (_, control) = keys.into_iter().find(|(keys, _)| keys == typed)?;
+                let tab = tab.unwrap_or(Ribbon::Format);
+                Some((control, RibbonState::new(this, tab, cx)))
+            });
+            match found {
+                Some((Dropdown(kind), state)) => state.menu(kind, menu, p, window, cx),
+                _ => menu,
+            }
+        })
+    }
+
+    pub(crate) fn ribbon(&self, p: Palette, window: &Window, cx: &Context<Self>) -> AnyElement {
         let collapsed = cx.global::<Settings>().ribbon_collapsed;
         let names = self.ribbon_tabs(cx);
         let workspace = cx.weak_entity();
@@ -3245,30 +3449,18 @@ impl Workspace {
             color: p.accent_ink,
             controls: self.page_controls(p, cx),
             ends,
-            row: (!collapsed).then(|| self.ribbon_row(self.active_ribbon(cx), p, cx)),
+            row: (!collapsed || ribbon_keys::is_on(window, cx))
+                .then(|| self.ribbon_row(self.active_ribbon(cx), p, cx)),
         }
         .render(p, cx)
     }
 
     fn ribbon_row(&self, tab: Ribbon, p: Palette, cx: &Context<Self>) -> RibbonRow {
-        let of_sheet = match tab {
-            Ribbon::Home => Some(sheet_view::RibbonTab::Home),
-            Ribbon::Insert => Some(sheet_view::RibbonTab::Insert),
-            Ribbon::Format => Some(sheet_view::RibbonTab::Format),
-            Ribbon::Formulas => Some(sheet_view::RibbonTab::Formulas),
-            Ribbon::Data => Some(sheet_view::RibbonTab::Data),
-            Ribbon::Review => Some(sheet_view::RibbonTab::Review),
-            Ribbon::View => Some(sheet_view::RibbonTab::View),
-            Ribbon::Table => Some(sheet_view::RibbonTab::Table),
-            Ribbon::Report => Some(sheet_view::RibbonTab::Report),
-            Ribbon::Chart => Some(sheet_view::RibbonTab::Chart),
-            Ribbon::Shape => Some(sheet_view::RibbonTab::Shape),
-            _ => None,
-        };
-        if let Some((tab, view)) = of_sheet.zip(self.active_view()) {
+        if let Some((tab, view)) = of_sheet(tab).zip(self.active_view()) {
             let mut row = sheet_view::ribbon(view, tab, p, cx);
             // Its tools are measured apart from those of a document.
             row.id += SHEET_ROWS;
+            row.menu = Some(self.key_menus(p, cx));
             let more = match tab {
                 sheet_view::RibbonTab::Insert => SHEET_INSERT,
                 sheet_view::RibbonTab::Review => SHEET_REVIEW,
@@ -3305,13 +3497,11 @@ impl Workspace {
                     0
                 },
             groups,
-            control_ids: (state.tab == Ribbon::Home && state.slides.is_none()).then(|| {
-                state
-                    .groups()
-                    .into_iter()
-                    .map(|group| group.iter().map(|control| control.id()).collect())
-                    .collect()
-            }),
+            ids: (state.groups().into_iter())
+                .map(|group| group.iter().map(|control| control.id()).collect())
+                .collect(),
+            // Beside the text, the ribbon of that shows them.
+            menu: (tab != Ribbon::Output || self.output_fills(cx)).then(|| self.key_menus(p, cx)),
             overflow_menu: Rc::new(move |shown, menu, window, cx| {
                 state.overflow_menu(&after(&state.groups(), shown), menu, p, window, cx)
             }),
@@ -3330,7 +3520,10 @@ impl Workspace {
         let state = Rc::new(RibbonState::new(self, self.active_ribbon(cx), cx));
         let mut short = RibbonState::clone(&state);
         short.short = true;
-        let count = (row.groups)(false, cx).iter().map(Vec::len).sum::<usize>();
+        let count = row.ids.iter().map(Vec::len).sum::<usize>();
+        let ids = more.iter();
+        let ids = ids.map(|group| group.iter().map(|control| control.id()).collect());
+        row.ids.extend(ids);
         let long = state.clone();
         let own = std::mem::replace(&mut row.groups, Box::new(|_, _| Vec::new()));
         row.groups = Box::new(move |is_short, cx| {
@@ -3395,7 +3588,9 @@ impl Workspace {
                     .min_w(Pixels::ZERO)
                     .truncate()
                     .font_weight(FontWeight::MEDIUM)
-                    .child(tr("output")),
+                    .relative()
+                    .child(tr("output"))
+                    .child(ribbon_keys::OfTab("output")),
             )
             .child(
                 div()
@@ -3469,10 +3664,13 @@ fn glyph_grid(
     p: Palette,
     choose: impl Fn(usize, &mut Window, &mut App) + 'static,
 ) -> PopupMenuItem {
-    const ACROSS: f32 = 6.;
+    const ACROSS: u8 = 6;
     let pressed = Rc::new(std::cell::Cell::new(0));
     let taken = pressed.clone();
+    let choose: Rc<dyn Fn(usize, &mut Window, &mut App)> = Rc::new(choose);
+    let chosen = choose.clone();
     PopupMenuItem::element(move |_, cx| {
+        let marked = ribbon_keys::grid(ACROSS.into(), glyphs.len(), chosen.clone(), cx);
         let side = metrics::control(cx);
         let glyphs = glyphs.iter().enumerate();
         let glyphs = glyphs.map(|(index, (glyph, label, is_chosen))| {
@@ -3486,7 +3684,9 @@ fn glyph_grid(
                 .items_center()
                 .justify_center()
                 .rounded(metrics::RADIUS)
-                .when(*is_chosen, |glyph| glyph.bg(p.selection))
+                .when(marked.map_or(*is_chosen, |at| at == index), |glyph| {
+                    glyph.bg(p.selection)
+                })
                 .hover(|glyph| glyph.bg(p.hover))
                 .tooltip(move |window, cx| tooltip(label.clone(), cx).build(window, cx))
                 .on_mouse_down(MouseButton::Left, move |_, _, _| pressed.set(index))
@@ -3496,8 +3696,13 @@ fn glyph_grid(
                         .render(cx),
                 )
         });
-        shell::widgets::menu_grid(cx)
-            .child(div().w(side * ACROSS).flex().flex_wrap().children(glyphs))
+        shell::widgets::menu_grid(cx).child(
+            div()
+                .w(side * f32::from(ACROSS))
+                .flex()
+                .flex_wrap()
+                .children(glyphs),
+        )
     })
     .on_click(move |_, window, cx| choose(taken.take(), window, cx))
 }

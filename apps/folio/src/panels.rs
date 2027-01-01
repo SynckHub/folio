@@ -258,7 +258,7 @@ impl Workspace {
             top: if output_alone {
                 Top::Ribbon(self.output_header(p, cx))
             } else if self.tabs.active_tab().is_some() || self.ribbon == Ribbon::File {
-                Top::Ribbon(self.ribbon(p, cx))
+                Top::Ribbon(self.ribbon(p, window, cx))
             } else {
                 Top::Controls(self.ribbon_ends(false, p, cx), self.page_controls(p, cx))
             },

@@ -364,6 +364,9 @@ impl Workspace {
             cx.notify();
         })
         .detach();
+        for letters in shell::ribbon_keys::listen(window, cx, Self::ribbon_keys) {
+            letters.detach();
+        }
         shell::agent::Assistants::initialize(cx);
         cx.observe_global::<shell::agent::Assistants>(|_, cx| cx.notify())
             .detach();

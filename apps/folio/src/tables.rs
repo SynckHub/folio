@@ -26,6 +26,7 @@ use crate::{
     slides::{self, ThingMenu},
     ui_assets::regular,
 };
+use shell::ribbon_keys;
 
 /// The rows of a table without text. The first one is its header.
 fn empty_rows(rows: usize, columns: usize) -> Vec<String> {
@@ -160,7 +161,15 @@ pub(crate) fn size_menu(
 ) -> PopupMenu {
     let size = Rc::new(Cell::new((0, 0)));
     let chosen = size.clone();
+    let choose = Rc::new(choose);
+    let of_keys = choose.clone();
+    let take: Rc<dyn Fn(usize, &mut Window, &mut App)> = Rc::new(move |at, window, cx| {
+        of_keys(at / MOST.1 + 1, at % MOST.1 + 1, window, cx);
+    });
     let grid = PopupMenuItem::element(move |_, cx| {
+        if let Some(at) = ribbon_keys::grid(MOST.1, MOST.0 * MOST.1, take.clone(), cx) {
+            size.set((at / MOST.1 + 1, at % MOST.1 + 1));
+        }
         let (rows, columns) = size.get();
         let label = match (rows, columns) {
             (0, _) => tr("insert-table"),
@@ -259,6 +268,7 @@ pub(crate) fn lines_menu(
     menu: PopupMenu,
     view: &WeakEntity<DocumentView>,
     row: impl Fn(&'static str, SharedString) -> PopupMenuItem,
+    cx: &App,
 ) -> PopupMenu {
     let line = |style: LineStyle| Some(CellLine { style, color: None });
     let thin = line(LineStyle::THIN);
@@ -269,18 +279,21 @@ pub(crate) fn lines_menu(
                 thin,
                 key("slides-edges-all"),
                 regular::BORDER_ALL,
+                "a",
             ),
             (
                 Edges::Outside,
                 thin,
                 key("slides-edges-outside"),
                 regular::BORDER_OUTSIDE,
+                "s",
             ),
             (
                 Edges::Inside,
                 thin,
                 key("slides-edges-inside"),
                 regular::BORDER_INSIDE,
+                "i",
             ),
         ],
         &[
@@ -289,24 +302,28 @@ pub(crate) fn lines_menu(
                 thin,
                 key("slides-edges-top"),
                 regular::BORDER_TOP,
+                "p",
             ),
             (
                 Edges::Bottom,
                 thin,
                 key("slides-edges-bottom"),
                 regular::BORDER_BOTTOM,
+                "b",
             ),
             (
                 Edges::Left,
                 thin,
                 key("slides-edges-left"),
                 regular::BORDER_LEFT,
+                "l",
             ),
             (
                 Edges::Right,
                 thin,
                 key("slides-edges-right"),
                 regular::BORDER_RIGHT,
+                "r",
             ),
         ],
         &[
@@ -315,18 +332,21 @@ pub(crate) fn lines_menu(
                 line(LineStyle::THICK),
                 key("table-lines-thick"),
                 regular::BORDER_OUTSIDE,
+                "t",
             ),
             (
                 Edges::Bottom,
                 line(LineStyle::DOUBLE),
                 key("table-lines-double"),
                 regular::BORDER_TOP_BOTTOM_DOUBLE,
+                "d",
             ),
             (
                 Edges::All,
                 None,
                 key("table-lines-none"),
                 regular::BORDER_NONE,
+                "n",
             ),
         ],
     ];
@@ -340,14 +360,15 @@ pub(crate) fn lines_menu(
             };
             group
                 .iter()
-                .fold(menu, |menu, &(edges, line, label, glyph)| {
+                .fold(menu, |menu, &(edges, line, label, glyph, keys)| {
                     let view = view.clone();
                     let item = row(glyph, tr(label));
-                    menu.item(item.on_click(move |_, window, cx| {
+                    let item = item.on_click(move |_, window, cx| {
                         let _ = view.update(cx, |view, cx| {
                             view.look_of_cells(CellChange::Lines(edges, Some(line)), window, cx);
                         });
-                    }))
+                    });
+                    menu.item(ribbon_keys::own_item(keys, item, cx))
                 })
         })
 }
@@ -445,11 +466,12 @@ pub(crate) fn table_menu(
         fill_menu(menu, &of, folio_format::ACCENT, cx)
     });
     let of = view.clone();
-    let menu = menu.submenu(tr("table-lines"), window, cx, move |menu, _, _| {
-        lines_menu(menu, &of, |glyph, label| {
+    let menu = menu.submenu(tr("table-lines"), window, cx, move |menu, _, cx| {
+        let row = |glyph, label| {
             let icon = CommandIcon::new(glyph, CommandFamily::Neutral, p);
             PopupMenuItem::new(label).icon(icon.menu())
-        })
+        };
+        lines_menu(menu, &of, row, cx)
     });
     let of = view.clone();
     let menu = menu.submenu(tr("table-width"), window, cx, move |menu, _, cx| {

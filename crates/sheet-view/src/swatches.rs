@@ -7,6 +7,7 @@ use gpui_kit::{component::menu::PopupMenuItem, prelude::*, *};
 use shell::{
     metrics,
     palette::Palette,
+    ribbon_keys,
     widgets::{menu_grid, tooltip},
 };
 
@@ -59,7 +60,8 @@ pub(crate) fn toned(hue: &str, tone: Tone) -> String {
 
 /// The colours beside one another, of which a click takes one.
 ///
-/// The keys take the whole grid as one item, and then its first colour.
+/// The keys take the whole grid as one item, and then its first colour. After the letters of the
+/// ribbon the arrows go through the colours.
 pub(crate) fn swatches(
     usual: &[(&str, &str)],
     now: Option<Hsla>,
@@ -80,7 +82,11 @@ pub(crate) fn swatches(
     let colors: Rc<[(String, SharedString)]> = usual.chain(tones).collect();
     let pressed = Rc::new(Cell::new(0));
     let (shown, taken) = (Rc::clone(&colors), Rc::clone(&pressed));
+    let take: Rc<dyn Fn(usize, &mut Window, &mut App)> =
+        Rc::new(move |index, _, cx| choose(&colors[index].0, cx));
+    let chosen = Rc::clone(&take);
     PopupMenuItem::element(move |_, cx| {
+        let marked = ribbon_keys::grid(HUES.len(), shown.len(), Rc::clone(&chosen), cx);
         let side = px(20.);
         let rows = shown.chunks(HUES.len()).enumerate().map(|(row, colors)| {
             let marks = colors.iter().enumerate().map(|(at, (value, label))| {
@@ -96,9 +102,10 @@ pub(crate) fn swatches(
                     .border_1()
                     .border_color(p.border)
                     .bg(color)
-                    .when(now == Some(color), |mark| {
-                        mark.border_2().border_color(p.accent)
-                    })
+                    .when(
+                        marked.map_or(now == Some(color), |at| at == index),
+                        |mark| mark.border_2().border_color(p.accent),
+                    )
                     .hover(|mark| mark.border_color(p.accent))
                     .tooltip(move |window, cx| tooltip(label.clone(), cx).build(window, cx))
                     .on_mouse_down(MouseButton::Left, move |_, _, _| pressed.set(index))
@@ -118,5 +125,5 @@ pub(crate) fn swatches(
                 .children(rows.collect::<Vec<_>>()),
         )
     })
-    .on_click(move |_, _, cx| choose(&colors[taken.take()].0, cx))
+    .on_click(move |_, window, cx| take(taken.take(), window, cx))
 }

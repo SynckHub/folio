@@ -488,7 +488,7 @@ pub(super) fn stage(
                         cx.default_global::<Clicks>().0.push(click);
                     }
                 } else if let Some(_keys) = step.strip_prefix("keys=") {
-                    // `keys=f,e,enter`
+                    // `keys=alt,h,enter`
                     #[cfg(all(target_os = "macos", feature = "layout-capture"))]
                     cx.default_global::<Clicks>()
                         .0
@@ -630,7 +630,14 @@ pub(super) fn save_png(path: &std::path::Path, window: &mut Window, cx: &mut gpu
             Input::Keys(keys) => {
                 let keys: &'static str = keys.leak();
                 for key in keys.split(',') {
-                    let mut key = gpui_kit::Keystroke::parse(key).expect("a key");
+                    let mut key = match key {
+                        // By itself, for the letters of the ribbon.
+                        "alt" => gpui_kit::Keystroke {
+                            key: key.into(),
+                            ..Default::default()
+                        },
+                        _ => gpui_kit::Keystroke::parse(key).expect("a key"),
+                    };
                     if key.key.chars().count() == 1 && !key.modifiers.modified() {
                         key.key_char = Some(key.key.clone());
                     }
