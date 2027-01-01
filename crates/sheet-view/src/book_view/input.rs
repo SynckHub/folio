@@ -6,6 +6,7 @@ use gpui_kit::{prelude::*, *};
 use sheet_core::Way;
 
 use super::BookView;
+use crate::l10n::tr;
 
 gpui_kit::actions!(
     cell_editor,
@@ -65,6 +66,28 @@ pub(crate) fn bind_keys(cx: &mut App) {
         "enter" => Everywhere, "up" => JumpUp, "down" => JumpDown, "left" => JumpLeft,
         "right" => JumpRight
     }
+}
+
+/// What the keys do in the cells that is no command, and that nobody would guess.
+pub fn fixed_keys() -> Vec<(SharedString, &'static str)> {
+    let [far, first, last, everywhere] = match cfg!(target_os = "macos") {
+        true => ["cmd-right", "cmd-home", "cmd-end", "cmd-enter"],
+        false => ["ctrl-right", "ctrl-home", "ctrl-end", "ctrl-enter"],
+    };
+    let keys = [
+        ("keys-far", far),
+        ("keys-extend", "shift-right"),
+        ("keys-row-start", "home"),
+        ("keys-first-cell", first),
+        ("keys-last-cell", last),
+        ("keys-columns", "ctrl-space"),
+        ("keys-rows", "shift-space"),
+        ("keys-new-line", "alt-enter"),
+        ("keys-everywhere", everywhere),
+        ("keys-fix", "f4"),
+        ("keys-check", "space"),
+    ];
+    keys.map(|(label, keys)| (tr(label), keys)).into()
 }
 
 /// The keys of the cell that is being written.

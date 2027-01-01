@@ -73,6 +73,7 @@ pub(crate) use edits::sentence;
 use find::Find;
 pub(crate) use functions::function_help;
 pub(crate) use input::bind_keys;
+pub use input::fixed_keys;
 pub use languages::LanguageOf;
 pub(crate) use notes::SIGN;
 pub(crate) use outline::{Entry, Part};

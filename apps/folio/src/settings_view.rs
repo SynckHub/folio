@@ -89,14 +89,32 @@ impl Workspace {
     }
 
     fn shortcuts(&self, p: Palette, window: &Window, cx: &Context<Self>) -> Page<Settings> {
-        let menus = MENUS.iter().map(|(title, commands)| {
-            let commands = commands.iter().map(|command| Shortcut {
-                label: command.label(),
-                action: command.action(),
+        let mut shown = Vec::new();
+        let mut groups = Vec::new();
+        for (title, commands) in MENUS {
+            let commands = commands.iter().filter_map(|command| {
+                let action = command.action();
+                let binding =
+                    window.highest_precedence_binding_for_action_in(&*action, &self.focus);
+                let shortcut = Shortcut::of(command.label(), &*action, binding.as_ref())?;
+                shown.extend(command.of_sheet().map(|own| (own, shortcut.keys.clone())));
+                Some(shortcut)
             });
-            (tr(title), commands.collect())
+            groups.push((tr(title), commands.collect()));
+        }
+        // No sheet need be in front. What has the same keys in a document is there already.
+        let keymap = cx.key_bindings();
+        let keymap = keymap.borrow();
+        let of_sheets = sheet_view::Command::ALL.iter().filter_map(|command| {
+            let action = command.action();
+            let binding = keymap.bindings_for_action(&*action).next_back();
+            let shortcut = Shortcut::of(command.label(), &*action, binding)?;
+            (!shown.contains(&(*command, shortcut.keys.clone()))).then_some(shortcut)
         });
-        shortcuts(menus, "folio::Bold", &self.focus, p, window, cx)
+        let fixed = sheet_view::fixed_keys().into_iter();
+        let fixed = fixed.map(|(label, keys)| Shortcut::fixed(label, keys));
+        groups.push((tr("settings-sheets"), of_sheets.chain(fixed).collect()));
+        shortcuts(groups, "folio::Bold", p, cx)
     }
 }
 

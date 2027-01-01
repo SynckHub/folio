@@ -43,7 +43,8 @@ mod typed;
 
 pub use agent::{Done, add_line, answerer, is_request, new_lines, serve};
 pub use book_view::{
-    BookEvent, BookView, ClipboardCells, Fixed, LanguageOf, Other, Place, Places, spoken_cells,
+    BookEvent, BookView, ClipboardCells, Fixed, LanguageOf, Other, Place, Places, fixed_keys,
+    spoken_cells,
 };
 pub use chart::{WRITER as CHARTS, kind_name as chart_name};
 pub use commands::{Command, action, default_keymap, listen};
