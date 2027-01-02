@@ -1391,6 +1391,12 @@ fn agent_works_on_several_folios(cx: &mut TestAppContext) {
     let deal = deal(dir.path());
     let (window, workspace) = open_workspace(cx, &dir.path().join("data"));
     super::sheets::show(cx, window, &workspace, &deal, "Price.fsheet");
+    update(cx, window, &workspace, |workspace, window, cx| {
+        let front = workspace.topic_in_front(cx);
+        let about = [front.clone().unwrap()];
+        let beside = workspace.beside(&about, front, 20_000, window, cx);
+        assert!(beside.contains("=B1*2"), "{beside}");
+    });
     for (name, text) in [
         ("Secret.folio", "Another client\n"),
         ("Letter.folio", "Dear Ann\n"),
