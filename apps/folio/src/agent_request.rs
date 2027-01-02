@@ -28,8 +28,8 @@ use crate::{
     agent_parts::{Arranged, about},
     agent_screen::{self, Known, Question, next_question},
     agent_tools::{
-        Beside, Contents, Copy, EDITS, Edit, Kind, Part, PartChange, PartId, guide, place_of,
-        served, written_text,
+        Beside, Contents, Copy, EDITS, Edit, Kind, Part, PartChange, PartId, guide, message_guide,
+        place_of, served, written_text,
     },
     agent_ui::Given,
     documents::{DocumentView, Location},
@@ -276,6 +276,30 @@ impl Workspace {
             folder: folder.to_owned(),
         };
         Ok((Box::new(lent), guide))
+    }
+
+    /// What the person's Assistant reads beside a message about these, in `room` characters.
+    pub(crate) fn say_beside(
+        &mut self,
+        asker: &Asker,
+        about: Vec<Subject>,
+        room: usize,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> String {
+        // What is wrong with a folio is said when its tools are called.
+        let Ok(work) = self.copy_for(asker, about, window, cx) else {
+            return String::new();
+        };
+        let sheet = asker.first.as_ref().and_then(|_| {
+            let (book, sheet) = self.tabs.active_sheet()?;
+            let (name, _) = self.book(book)?.sheet(sheet, cx)?;
+            let view = self.active_view()?.clone();
+            let says = view.update(cx, |view, _| view.agent_sheet(&name));
+            Some((name.to_string(), says))
+        });
+        let copies: Vec<_> = work.folios.iter().map(|one| &one.copy).collect();
+        message_guide(&copies, sheet, room)
     }
 
     /// The document in front shows the suggestions of this request from now on. Those so far

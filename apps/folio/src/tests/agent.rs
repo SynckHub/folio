@@ -1327,20 +1327,35 @@ fn what_an_agent_adds_and_says_is_found_again(cx: &mut TestAppContext) {
 }
 
 /// What the person's Assistant changes in a run waits for the person, as what an assistant of
-/// this computer does.
+/// this computer does. It is in what they had in front when they asked, and not in what they
+/// turned to since.
 #[cfg(unix)]
 #[gpui_kit::test]
 fn what_is_lent_comes_back_as_suggestions(cx: &mut TestAppContext) {
+    use shell::agent::Topic as _;
     let dir = tempfile::tempdir().unwrap();
     let path = fixture(dir.path(), "Draft.folio", SOURCE.as_bytes());
     let (window, workspace) = open_workspace(cx, &dir.path().join("data"));
     open_document(cx, window, &workspace, &path);
+    let front = update(cx, window, &workspace, |workspace, window, cx| {
+        let front = workspace.topic_in_front(cx);
+        let about = [front.clone().unwrap()];
+        let beside = workspace.beside(&about, front.clone(), 20_000, window, cx);
+        assert!(beside.contains("New York"), "{beside}");
+        let beside = workspace.beside(&about, front.clone(), 6_000, window, cx);
+        assert!(beside.chars().count() <= 6_000, "{beside}");
+        front
+    });
+    let other = fixture(dir.path(), "Other.folio", SOURCE.as_bytes());
+    open_document(cx, window, &workspace, &other);
     let copy = tempfile::tempdir().unwrap();
     let lent = update(cx, window, &workspace, |workspace, window, cx| {
-        let about = workspace.open_topics(cx);
+        let mut about = workspace.open_topics(cx);
+        about.sort_by_key(|one| !one.is(front.as_ref().unwrap()));
         workspace.lend(
             gpui_kit::WeakEntity::new_invalid(),
             about,
+            front.clone(),
             copy.path(),
             window,
             cx,
@@ -1348,13 +1363,17 @@ fn what_is_lent_comes_back_as_suggestions(cx: &mut TestAppContext) {
     });
     let (mut loan, guide) = lent.unwrap();
     assert!(guide.contains("Draft"), "{guide}");
-    let edit = serde_json::json!({"folio": "Draft", "old_text": "New York", "new_text": "English"});
+    let edit = serde_json::json!({"old_text": "New York", "new_text": "English"});
     call_tools(copy.path(), &[("edit", edit)]);
     let mut context = cx
         .update_window(window, |_, window, cx| window.to_async(cx))
         .unwrap();
     loan.attend(true, &mut context).unwrap();
     loan.end(&mut context);
+    active(cx, &workspace, |view, _| {
+        assert_eq!(view.suggestions.pending().count(), 0);
+    });
+    open_document(cx, window, &workspace, &path);
     active(cx, &workspace, |view, cx| {
         assert_eq!(view.editor.read(cx).bytes(), SOURCE.as_bytes());
         assert_eq!(view.suggestions.pending().count(), 1);

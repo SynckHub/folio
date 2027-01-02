@@ -202,6 +202,18 @@ impl BookView {
         })
     }
 
+    /// The cells of a sheet with their results and formulas, for a message of the person.
+    pub fn agent_sheet(&mut self, name: &str) -> String {
+        let tab = self.book.doc().tabs.iter().find(|tab| tab.name == name);
+        let sections = tab.into_iter().flat_map(|tab| tab.sections());
+        let names: Vec<_> = sections.map(|one| sheet_core::quote(&one.name)).collect();
+        let shown = names.into_iter().filter_map(|name| {
+            let show = json!({"name": name, "formulas": true});
+            sheet_tools::call(&mut self.book, "show", &show).ok()
+        });
+        shown.collect::<Vec<_>>().join("\n")
+    }
+
     /// A new request marks what it changes, and not what an earlier one did.
     pub fn forget_changes(&mut self) {
         self.changed.clear();

@@ -92,13 +92,24 @@ impl ChatWorkspace for Workspace {
         &mut self,
         talk: WeakEntity<Talk>,
         about: Vec<Subject>,
+        front: Option<Subject>,
         folder: &Path,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Result<(Box<dyn Loan>, String), String> {
-        let is_front = |front: &Subject| about.iter().any(|one| one.is(front));
-        let first = self.topic_in_front(cx).filter(is_front);
-        self.lend_folios(self.asker(talk, first), about, folder, window, cx)
+        self.lend_folios(self.asker(talk, front), about, folder, window, cx)
+    }
+
+    fn beside(
+        &mut self,
+        about: &[Subject],
+        front: Option<Subject>,
+        room: usize,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> String {
+        let asker = self.asker(WeakEntity::new_invalid(), front);
+        self.say_beside(&asker, about.to_vec(), room, window, cx)
     }
 
     fn agent_visible(&self, cx: &App) -> bool {
@@ -174,10 +185,12 @@ impl ChatWorkspace for Workspace {
 
 impl Workspace {
     fn asker(&self, talk: WeakEntity<Talk>, first: Option<Subject>) -> Asker {
-        let front = self.tabs.active().filter(|_| self.active_view().is_none());
+        let part = first.as_ref().and_then(|first| first.part);
         Asker {
             talk,
-            front: front.filter(|_| first.is_some()).map(Entity::downgrade),
+            front: part
+                .and_then(|part| self.tabs.get(part))
+                .map(Entity::downgrade),
             first,
         }
     }

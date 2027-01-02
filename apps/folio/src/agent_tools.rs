@@ -27,6 +27,8 @@ use slide_format::Deck;
 use crate::{agent_check, agent_screen, explorer::properties::page_label};
 
 const DOCUMENT_GUIDE: &str = include_str!("agent_guide.txt");
+/// How the person's Assistant calls the tools it needs most.
+const CALLS: &str = include_str!("agent_calls.txt");
 const SHEETS_GUIDE: &str = include_str!("agent_sheets.txt");
 const SLIDES_GUIDE: &str = include_str!("agent_slides.txt");
 const DOCUMENT_FORMAT: &str = include_str!("agent_format.txt");
@@ -258,6 +260,23 @@ impl Contents {
         front.or_else(|| self.documents.iter().position(|one| !one.slides))
     }
 
+    /// The documents without the presentations.
+    fn documents_in_order(&self) -> Vec<usize> {
+        let mut all: Vec<_> = match self.order.is_empty() {
+            true => (0..self.documents.len()).collect(),
+            false => self
+                .order
+                .iter()
+                .filter_map(|part| match part {
+                    PartId::Text(index) => Some(*index),
+                    PartId::Sheet(_) => None,
+                })
+                .collect(),
+        };
+        all.retain(|index| !self.documents[*index].slides);
+        all
+    }
+
     fn has_slides(&self) -> bool {
         self.documents.iter().any(|one| one.slides)
     }
@@ -422,18 +441,67 @@ pub fn served(folios: &[&Contents]) -> Served {
     Has::of(folios).served()
 }
 
-/// What the assistant is told before the conversation about these folios. The
-/// first of them is the one that the person asked from.
-pub fn guide(folios: &[&Contents]) -> String {
+/// How to go about what the person has in front.
+fn first_guide(folios: &[&Contents]) -> &'static str {
     let has = Has::of(folios);
-    let first = folios[0];
-    let mut guide = String::from(match first.front.map(|front| &first.documents[front]) {
+    match folios[0].front.map(|front| &folios[0].documents[front]) {
         Some(front) if front.slides => SLIDES_GUIDE,
         Some(_) => DOCUMENT_GUIDE,
         None if has.sheets => SHEETS_GUIDE,
         None if has.documents => DOCUMENT_GUIDE,
         None => SLIDES_GUIDE,
-    });
+    }
+}
+
+/// What the person's Assistant reads beside a message, in `room` characters: how to call the
+/// tools, and what the part in front says. It is a document or a presentation of the first of
+/// these, or this sheet with its cells.
+pub fn message_guide(folios: &[&Copy], sheet: Option<(String, String)>, room: usize) -> String {
+    let contents: Vec<_> = folios.iter().map(|one| &one.contents).collect();
+    let (first, has) = (folios[0], Has::of(&contents));
+    let mut guide = format!("\n\n{}{CALLS}", first_guide(&contents));
+    if has.parts || has.folios {
+        guide += "\nTHE PARTS\n";
+        for one in &contents {
+            guide += &format!("The folio “{}”:\n{}", one.name, one.parts());
+        }
+    }
+    let left = |guide: &str| room.saturating_sub(guide.chars().count());
+    if let Some((name, cells)) = sheet {
+        guide += &format!("\nTHE SHEET “{name}” IN FRONT, AS `show` GIVES IT\n\n");
+        let left = left(&guide);
+        match cells.chars().count() > left {
+            true => {
+                let more = "\n[More follows: `show` it by its section.]";
+                let fits = left.saturating_sub(more.len());
+                guide.extend(cells.chars().take(fits));
+                guide += more;
+            }
+            false => guide += &cells,
+        }
+    } else if let Some(front) = contents[0].front {
+        let Part { name, slides, .. } = &contents[0].documents[front];
+        let kind = if *slides { "PRESENTATION" } else { "DOCUMENT" };
+        guide += &format!("\nTHE {kind} “{name}” IN FRONT, AS `read` GIVES IT\n\n");
+        // What it says at its end of the lines that follow fits too.
+        let size = left(&guide).saturating_sub(100);
+        match first.texts[front].trim().is_empty() {
+            true => guide += "It is empty.",
+            false => {
+                guide +=
+                    &read(&first.texts[front], &first.numbers(front), 1, size).unwrap_or_default()
+            }
+        }
+    }
+    guide
+}
+
+/// What the assistant is told before the conversation about these folios. The
+/// first of them is the one that the person asked from.
+pub fn guide(folios: &[&Contents]) -> String {
+    let has = Has::of(folios);
+    let first = folios[0];
+    let mut guide = first_guide(folios).to_owned();
     if has.documents && !folios.iter().all(|one| one.plain) {
         guide += DOCUMENT_FORMAT;
     }
@@ -598,6 +666,25 @@ fn together(mut document: Value, sheet: &Value) -> Value {
 }
 
 impl Copy {
+    /// The clause numbers that a document prints, by the index of their line.
+    fn numbers(&self, document: usize) -> HashMap<usize, String> {
+        if self.contents.plain || self.contents.documents[document].slides {
+            return HashMap::new();
+        }
+        let order = self.contents.documents_in_order();
+        let before = order.iter().take_while(|one| **one != document);
+        let parsed: Vec<_> = before
+            .chain([&document])
+            .map(|index| parse(&self.texts[*index]))
+            .collect();
+        let lists = match parsed.iter().all(|text| text.record_sources().is_empty()) {
+            true => Lists::new(),
+            false => links::lists(&Book::open(&self.sheets.tabs), &parsed),
+        };
+        let fields = self.fields.as_deref().cloned().unwrap_or_default();
+        agent_check::numbers(&parsed, &lists, &fields)
+    }
+
     pub fn write(&self, folder: &Path) -> io::Result<()> {
         fs::create_dir_all(folder)?;
         let contents = &self.contents;
@@ -827,7 +914,7 @@ impl Tools {
                     }
                 };
                 match (tool, text("text")) {
-                    ("read", _) => read(&text_there, &numbers, from),
+                    ("read", _) => read(&text_there, &numbers, from, PART),
                     (_, Some(wanted)) => {
                         let lines = match place {
                             Place::Document(index) if !self.is_slides(index) => {
@@ -1102,7 +1189,7 @@ impl Tools {
         }
         // They go on from one document to the next.
         let mut texts = Vec::new();
-        for index in self.documents_in_order() {
+        for index in self.contents.documents_in_order() {
             texts.push(self.text(index)?);
             if index == document {
                 break;
@@ -1115,25 +1202,6 @@ impl Tools {
             false => links::lists(&self.sheets()?.1, &parsed),
         };
         Ok(agent_check::numbers(&parsed, &lists, &fields))
-    }
-
-    /// The documents without the presentations.
-    fn documents_in_order(&self) -> Vec<usize> {
-        let Contents {
-            documents, order, ..
-        } = &self.contents;
-        let mut all: Vec<_> = match order.is_empty() {
-            true => (0..documents.len()).collect(),
-            false => order
-                .iter()
-                .filter_map(|part| match part {
-                    PartId::Text(index) => Some(*index),
-                    PartId::Sheet(_) => None,
-                })
-                .collect(),
-        };
-        all.retain(|index| !self.is_slides(*index));
-        all
     }
 
     /// The part with this name or file.
@@ -1665,7 +1733,8 @@ fn from_sheets(text: &str) -> Vec<(String, Vec<Vec<String>>)> {
 /// A text from a line on, and after it what is no part of it: the numbers that
 /// its clauses print, which an assistant that counts them often gets wrong, and
 /// where to read on.
-fn read(text: &str, numbers: &HashMap<usize, String>, from: usize) -> Result<String> {
+/// The text from a line on, as much of it as `most` bytes take.
+fn read(text: &str, numbers: &HashMap<usize, String>, from: usize, most: usize) -> Result<String> {
     let count = text.lines().count();
     if from > count.max(1) {
         return Err(format!("The last line is {count}."));
@@ -1677,7 +1746,7 @@ fn read(text: &str, numbers: &HashMap<usize, String>, from: usize) -> Result<Str
             format!("\n{number}: {start}")
         });
         let size = part.len() + clauses.len() + line.len() + clause.len();
-        if !part.is_empty() && size > PART {
+        if !part.is_empty() && size > most {
             next = Some(index + 1);
             break;
         }
